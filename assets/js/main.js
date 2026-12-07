@@ -150,7 +150,7 @@ export function productCard(p, i = 0, highlight = (s) => s) {
    INICIO
    ============================================================ */
 const ZONE_COPY = {
-  cervical: { title: "Columna cervical", text: "Cajas stand-alone con fijación integrada y prótesis de disco cervical." },
+  cervical: { title: "Columna cervical", text: "Cajas stand-alone con fijación integrada y tornillos cervicales posteriores." },
   toracica: { title: "Columna torácica", text: "Fijación pedicular e interespinosa para la región torácica." },
   lumbar: { title: "Columna lumbar y sacra", text: "Cajas para fusión ALIF, TLIF, PLIF y lateral, cajas expandibles, prótesis de disco lumbar, estabilización dinámica y fijación posterior." },
 };
@@ -235,9 +235,9 @@ const TECH = [
     right: [["Lordosis a elegir", "Ángulos de 5°, 10°, 15° y 20°."]],
   },
   {
-    slug: "cp-esp", word: "MOVILIDAD",
-    left: [["Núcleo móvil", "De poliuretano quirúrgico."], ["Hidroxiapatita", "Recubrimiento que mejora la integración con el hueso."]],
-    right: [["Alternativa a la fusión", "Conserva la movilidad natural del cuello."]],
+    slug: "mecta-c", word: "ESTABILIDAD",
+    left: [["Stand-alone", "Caja y placa anterior en un solo implante."], ["Placas a elegir", "Flush, Trio, Quattro e Hybrid."]],
+    right: [["Rígida o variable", "Versión morada de fijación rígida y azul variable."]],
   },
 ];
 
@@ -292,7 +292,7 @@ function initTech() {
 function initRail() {
   const rail = document.querySelector("[data-rail]");
   if (!rail) return;
-  const featured = ["px-titan", "mectalif-anterior", "mectalif-transforaminal", "cp-esp", "regatta", "megafix", "perfect-c", "orthoblast-ii", "surgi-max-ultra"];
+  const featured = ["px-titan", "mecta-c", "mectalif-anterior", "must-mc", "myspine-mc", "nextar-spine", "tipeek", "lp-esp", "regatta", "sonopet"];
   rail.innerHTML = featured.map((s, i) => productCard(PRODUCTS.find((p) => p.slug === s), i)).join("");
   paintAddButtons(rail);
   document.querySelectorAll("[data-rail-dir]").forEach((b) => b.addEventListener("click", () => {

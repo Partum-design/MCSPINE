@@ -489,8 +489,8 @@ export const EN = {
   "Descargar PDF": "Download PDF",
   // Catálogo 2026: marcas y documentos
   "Marcas principales": "Main brands",
-  "Tecnología suiza y alemana para columna": "Swiss and German spine technology",
-  "Medacta y Peter Brehm encabezan nuestro portafolio. Toca una marca para ver sus productos.": "Medacta and Peter Brehm lead our portfolio. Tap a brand to see its products.",
+  
+  "Peter Brehm y Medacta encabezan nuestro portafolio. Toca una marca para ver sus productos.": "Peter Brehm and Medacta lead our portfolio. Tap a brand to see its products.",
   "También distribuimos": "We also distribute",
   "Documentación técnica": "Technical documentation",
   "Imágenes del producto": "Product images",
