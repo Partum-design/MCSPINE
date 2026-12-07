@@ -78,10 +78,15 @@
 
     <section class="container catalog-brands" aria-labelledby="brands-title">
       <div class="catalog-brands__head">
-        <span class="label">Marcas destacadas</span>
-        <h2 id="brands-title" class="h3">Tecnología alemana y suiza para columna</h2>
+        <span class="label">Marcas principales</span>
+        <h2 id="brands-title" class="h3">Tecnología suiza y alemana para columna</h2>
+        <p class="catalog-brands__sub">Medacta y Peter Brehm encabezan nuestro portafolio. Toca una marca para ver sus productos.</p>
       </div>
-      <div class="catalog-brands__list" data-brands role="group" aria-label="Filtrar por marca"></div>
+      <div class="catalog-brands__list" data-brands role="group" aria-label="Filtrar por marca principal"></div>
+      <div class="brand-strip">
+        <span class="brand-strip__label">También distribuimos</span>
+        <div class="brand-strip__list" data-brands-more role="group" aria-label="Filtrar por otras marcas"></div>
+      </div>
     </section>
 
     <section class="container catalog" style="padding-bottom:2rem">
@@ -129,6 +134,7 @@
         <div class="p-modal__media">
           <span class="ghost-word ghost-word--ink" data-m-word aria-hidden="true"></span>
           <img data-m-img src="" alt="" width="250" height="250">
+          <div class="p-modal__thumbs" data-m-thumbs role="group" aria-label="Imágenes del producto" hidden></div>
           <div class="p-modal__nav">
             <button type="button" data-step="-1" aria-label="Producto anterior"><i class="ph ph-arrow-left"></i></button>
             <button type="button" data-step="1" aria-label="Producto siguiente"><i class="ph ph-arrow-right"></i></button>
@@ -142,6 +148,10 @@
           <h2 id="m-title" data-m-title></h2>
           <p class="p-modal__desc" data-m-desc></p>
           <ul class="p-modal__features" data-m-features></ul>
+          <section class="p-docs" data-m-docs-wrap hidden aria-labelledby="m-docs-title">
+            <h3 id="m-docs-title"><i class="ph ph-file-pdf" aria-hidden="true"></i>Documentación técnica</h3>
+            <div class="p-docs__list" data-m-docs></div>
+          </section>
           <div class="p-modal__actions">
             <button class="btn btn--accent btn--block" type="button" data-m-add data-add="" data-on-label="En tu cotización" data-off-label="Agregar a cotización"><i class="ph ph-plus"></i><span data-add-label>Agregar a cotización</span></button>
             <div class="row">

@@ -1878,3 +1878,76 @@ button.iso-seal:hover .iso-seal__cta, button.iso-seal:focus-visible .iso-seal__c
 .p-card__mark { height: 30px; }
 .p-card__mark img { max-width: 160px; }
 @media (max-width: 640px) { .p-card__mark { height: 22px; } .p-card__mark img { max-width: 116px; } }
+
+/* ============================================================
+   Catálogo 2026 · marcas, galería y documentación PDF
+   ============================================================ */
+.catalog-brands { grid-template-columns: minmax(220px, .75fr) 2fr; }
+.catalog-brands__sub { font-size: .88rem; color: var(--slate); max-width: 34ch; }
+.brand-feature { display: grid; gap: .5rem; align-content: start; }
+.brand-feature .brand-card { width: 100%; position: relative; background: linear-gradient(135deg, #fff, var(--paper)); border-color: rgba(13,37,70,.08); }
+.brand-card__go { margin-left: auto; font-size: 1.1rem; color: var(--accent); opacity: .5; transition: opacity .3s, transform .4s var(--ease); }
+.brand-card:hover .brand-card__go { opacity: 1; transform: translate(2px, -2px); }
+.brand-feature__tag { font-size: .82rem; color: var(--slate); padding: 0 .3rem; }
+.brand-feature__docs { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 .2rem; }
+.brand-feature__docs a { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-ink); font-size: .78rem; font-weight: 600; transition: background-color .3s, color .3s; }
+.brand-feature__docs a:hover { background: var(--accent); color: #fff; }
+
+.brand-strip { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem 1.2rem; padding-top: 1rem; border-top: 1px solid rgba(13,37,70,.08); }
+.brand-strip__label { font-family: var(--font-tech); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
+.brand-strip__list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.brand-chip { position: relative; display: inline-flex; align-items: center; gap: .55rem; height: 46px; padding: 0 .55rem 0 .9rem; border-radius: 14px; background: var(--paper); border: 1px solid transparent; transition: border-color .3s, background-color .3s, transform .4s var(--ease), box-shadow .4s var(--ease); }
+.brand-chip img { height: 24px; width: auto; max-width: 110px; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter .3s, opacity .3s; }
+.brand-chip__word { font-family: var(--font-display); font-weight: 600; font-size: .95rem; letter-spacing: .02em; color: var(--ink-2); white-space: nowrap; }
+.brand-chip__count { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 .3rem; border-radius: var(--r-pill); background: #fff; font-size: .72rem; font-weight: 700; color: var(--slate); }
+.brand-chip:hover { background: #fff; border-color: rgba(13,37,70,.12); transform: translateY(-2px); }
+.brand-chip:hover img, .brand-chip[aria-pressed="true"] img { filter: none; opacity: 1; }
+.brand-chip[aria-pressed="true"] { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.brand-chip[aria-pressed="true"] .brand-chip__count { background: var(--accent); color: #fff; }
+
+/* Tarjeta: logotipo pequeño para el resto de las marcas, insignias de PDF y galería */
+.p-card__mark--sm { height: 20px !important; }
+.p-card__mark--sm img { max-width: 104px !important; filter: grayscale(.25); }
+.p-card__media { position: relative; }
+.p-card__docs, .p-card__pics { position: absolute; z-index: 2; top: .65rem; display: inline-flex; align-items: center; gap: .25rem; height: 26px; padding: 0 .55rem; border-radius: var(--r-pill); font-size: .72rem; font-weight: 700; box-shadow: 0 6px 16px -10px rgba(13,37,70,.5); }
+.p-card__docs { right: .65rem; background: var(--ink); color: #fff; }
+.p-card__docs i { color: #ff8a80; font-size: .95rem; }
+.p-card__pics { left: .65rem; background: rgba(255,255,255,.92); color: var(--ink-2); }
+
+/* Ficha: miniaturas */
+.p-modal__thumbs { position: absolute; z-index: 2; top: 1rem; left: 1rem; right: 1rem; display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; }
+.p-modal__thumbs[hidden] { display: none; }
+.p-modal__thumbs button { width: 54px; height: 54px; padding: 4px; border-radius: 12px; background: rgba(255,255,255,.85); border: 1px solid rgba(13,37,70,.08); box-shadow: var(--shadow-sm); transition: border-color .3s, transform .3s var(--ease); }
+.p-modal__thumbs button:hover { transform: translateY(-2px); }
+.p-modal__thumbs button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: #fff; }
+.p-modal__thumbs img { width: 100% !important; height: 100%; object-fit: contain; filter: none !important; mix-blend-mode: multiply; }
+
+/* Ficha: documentos descargables */
+.p-docs { display: grid; gap: .6rem; padding: 1rem; border-radius: var(--r-input); background: linear-gradient(135deg, var(--paper), #fff); border: 1px solid rgba(13,37,70,.08); }
+.p-docs[hidden] { display: none; }
+.p-docs h3 { display: flex; align-items: center; gap: .45rem; font-size: 1rem; }
+.p-docs h3 i { color: #d93a2f; font-size: 1.2rem; }
+.p-docs__list { display: grid; gap: .45rem; }
+.doc-card { display: flex; align-items: stretch; border-radius: 14px; background: #fff; border: 1px solid rgba(13,37,70,.08); overflow: hidden; transition: border-color .3s, box-shadow .4s var(--ease), transform .4s var(--ease); }
+.doc-card:hover { border-color: rgba(31,111,229,.35); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.doc-card__main { flex: 1; display: flex; align-items: center; gap: .75rem; padding: .6rem .75rem; min-width: 0; }
+.doc-card__icon { flex: none; display: grid; place-items: center; width: 40px; height: 46px; border-radius: 8px; background: #fdecea; color: #d93a2f; font-size: 1.35rem; position: relative; }
+.doc-card__txt { display: grid; gap: .05rem; min-width: 0; line-height: 1.25; }
+.doc-card__txt small { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+.doc-card__txt strong { font-size: .9rem; font-weight: 600; color: var(--ink); }
+.doc-card__txt span { font-size: .76rem; color: var(--slate); }
+.doc-card__dl { flex: none; display: grid; place-items: center; width: 52px; border-left: 1px solid rgba(13,37,70,.08); color: var(--accent); font-size: 1.25rem; transition: background-color .3s, color .3s; }
+.doc-card__dl:hover { background: var(--accent); color: #fff; }
+
+@media (max-width: 960px) {
+  .catalog-brands { grid-template-columns: 1fr; }
+  .brand-strip { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .brand-strip__list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -1rem; padding: .2rem 1rem .4rem; }
+  .brand-strip__list::-webkit-scrollbar { display: none; }
+  .brand-chip { flex: none; }
+  .p-card__docs, .p-card__pics { top: .4rem; height: 22px; font-size: .66rem; padding: 0 .4rem; }
+  .p-card__docs { right: .4rem; } .p-card__pics { left: .4rem; }
+  .p-modal__thumbs button { width: 44px; height: 44px; }
+}

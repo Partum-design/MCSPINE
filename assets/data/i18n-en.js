@@ -487,6 +487,23 @@ export const EN = {
   "Certificado ISO 9001:2015": "ISO 9001:2015 certificate",
   "Otorgado por OLA Certificación Internacional a Comercializadora MC Spine, S.A. de C.V.": "Issued by OLA Certificación Internacional to Comercializadora MC Spine, S.A. de C.V.",
   "Descargar PDF": "Download PDF",
+  // Catálogo 2026: marcas y documentos
+  "Marcas principales": "Main brands",
+  "Tecnología suiza y alemana para columna": "Swiss and German spine technology",
+  "Medacta y Peter Brehm encabezan nuestro portafolio. Toca una marca para ver sus productos.": "Medacta and Peter Brehm lead our portfolio. Tap a brand to see its products.",
+  "También distribuimos": "We also distribute",
+  "Documentación técnica": "Technical documentation",
+  "Imágenes del producto": "Product images",
+  "Folleto corporativo": "Corporate brochure",
+  "Planeación y navegación": "Planning and navigation",
+  "Innovación suiza en columna: implantes, guías personalizadas y realidad aumentada.": "Swiss spine innovation: implants, patient-specific guides and augmented reality.",
+  "Ingeniería alemana en fijación pedicular y cajas de titanio.": "German engineering in pedicle fixation and titanium cages.",
+  "Folleto": "Brochure",
+  "Técnica quirúrgica": "Surgical technique",
+  "Información para paciente": "Patient information",
+  "Instrucciones de uso": "Instructions for use",
+  "Tecnología": "Technology",
+  "Descargar": "Download",
 };
 
 // Textos con números o nombres variables

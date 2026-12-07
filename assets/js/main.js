@@ -1,6 +1,6 @@
 /* MC Spine · interacciones compartidas (sin dependencias) */
 window.__mcBoot = true;
-import { PRODUCTS, CATEGORY_LABEL, SUB_LABEL, ZONE_LABEL, brandInfo, isFeaturedBrand } from "../data/products.js";
+import { PRODUCTS, CATEGORY_LABEL, SUB_LABEL, ZONE_LABEL, brandInfo, brandData, isFeaturedBrand } from "../data/products.js";
 import { quote, initQuoteUI, toast, openQuote, waLink, mailLink, quoteMessage } from "./quote.js";
 import { initPrefs } from "./prefs.js";
 
@@ -126,12 +126,14 @@ function initAddButtons() {
 export function productCard(p, i = 0, highlight = (s) => s) {
   const zones = p.zones.map((z) => `<span>${ZONE_LABEL[z]}</span>`).join("");
   const bi = brandInfo(p.brand);
+  const bd = brandData(p.brand);
+  const nDocs = p.docs?.length || 0;
   return `
   <article class="p-card${bi ? " p-card--featured" : ""}" style="--i:${i}">
-    <div class="p-card__media"><img src="${p.img}" alt="${p.name}" width="500" height="500" loading="lazy"></div>
+    <div class="p-card__media"><img src="${p.img}" alt="${p.name}" width="500" height="500" loading="lazy">${nDocs ? `<span class="p-card__docs" title="Documentos PDF descargables"><i class="ph ph-file-pdf" aria-hidden="true"></i>${nDocs} PDF</span>` : ""}${p.gallery?.length ? `<span class="p-card__pics" title="Galería de imágenes"><i class="ph ph-images" aria-hidden="true"></i>${p.gallery.length + 1}</span>` : ""}</div>
     <div class="p-card__body">
-      ${bi
-        ? `<span class="p-card__mark"><img src="${bi.mark}" alt="${p.brand}" width="${bi.mw}" height="${bi.mh}" loading="lazy"></span>`
+      ${bd?.mark
+        ? `<span class="p-card__mark${bi ? "" : " p-card__mark--sm"}"><img src="${bd.mark}" alt="${p.brand}" width="${bd.mw}" height="${bd.mh}" loading="lazy"></span>`
         : p.brand ? `<small class="p-card__brand" data-no-i18n>${p.brand}</small>` : ""}
       <div class="p-card__meta"><span class="p-card__sub">${SUB_LABEL[p.sub]}</span>${zones}</div>
       <h3><a class="p-card__open" href="/catalogo?p=${p.slug}" data-open="${p.slug}">${highlight(p.name)}</a></h3>
