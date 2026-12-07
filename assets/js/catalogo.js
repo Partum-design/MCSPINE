@@ -79,19 +79,25 @@ function renderChips() {
 const plural = (n) => `${n} ${n === 1 ? "producto" : "productos"}`;
 const docLink = (d) => `${DOCS_PATH}${d.file}`;
 function fmtSize(bytes) {
-  return bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return bytes >= 1e6 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 function docMeta(d) {
   const m = DOC_META[d.file];
   return ["PDF", m?.[1] ? `${m[1]} ${m[1] === 1 ? "pág." : "págs."}` : "", m ? fmtSize(m[0]) : ""].filter(Boolean).join(" · ");
 }
-function docCard(d) {
+// Título sin repetir el tipo: "Folleto MectaLIF System" → tipo "Folleto" + título "MectaLIF System"
+function docTitle(d, p) {
+  const kind = DOC_KIND[d.kind] || "Documento";
+  const t = d.label.replace(new RegExp(`^${kind}\\s*`, "i"), "").replace(/^\((.*)\)$/, "$1").trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : p ? p.name : kind;
+}
+function docCard(d, p) {
   const href = docLink(d);
   return `
     <div class="doc-card">
       <a class="doc-card__main" href="${href}" target="_blank" rel="noopener">
         <span class="doc-card__icon" aria-hidden="true"><i class="ph ph-file-pdf"></i></span>
-        <span class="doc-card__txt"><small>${DOC_KIND[d.kind] || "Documento"}</small><strong>${esc(d.label)}</strong><span>${docMeta(d)}</span></span>
+        <span class="doc-card__txt"><small>${DOC_KIND[d.kind] || "Documento"}</small><strong>${esc(docTitle(d, p))}</strong><span>${docMeta(d)}</span></span>
       </a>
       <a class="doc-card__dl" href="${href}" download aria-label="Descargar ${esc(d.label)}" title="Descargar"><i class="ph ph-download-simple"></i></a>
     </div>`;
@@ -253,6 +259,7 @@ function fillModal(slug, animate) {
   m.img.src = p.img; m.img.alt = p.name;
   if (animate && !reduceMotion) { m.img.classList.remove("is-swapping"); void m.img.offsetWidth; m.img.classList.add("is-swapping"); }
   m.word.textContent = p.name.replace(/[⁺®™]/g, "").split(" ")[0].toUpperCase();
+  m.word.style.setProperty("--len", Math.max(4, m.word.textContent.length));
   const bi = brandInfo(p.brand);
   m.brand.innerHTML = bi ? `<img src="${bi.mark}" alt="${esc(p.brand)}" width="${bi.mw}" height="${bi.mh}">` : "";
   m.brand.hidden = !bi;
@@ -264,7 +271,7 @@ function fillModal(slug, animate) {
   const pics = [p.img, ...(p.gallery || [])];
   m.thumbs.innerHTML = pics.length > 1 ? pics.map((src, i) => `<button type="button" data-thumb="${src}" aria-pressed="${i === 0}" aria-label="Imagen ${i + 1} de ${pics.length}"><img src="${src}" alt="" width="80" height="80" loading="lazy"></button>`).join("") : "";
   m.thumbs.hidden = pics.length < 2;
-  m.docs.innerHTML = (p.docs || []).map(docCard).join("");
+  m.docs.innerHTML = (p.docs || []).map((d) => docCard(d, p)).join("");
   m.docsWrap.hidden = !p.docs?.length;
   m.add.dataset.add = p.slug;
   m.wa.href = waLink(`Hola MC Spine, me gustaría información sobre ${p.name}.`);

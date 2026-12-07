@@ -1951,3 +1951,11 @@ button.iso-seal:hover .iso-seal__cta, button.iso-seal:focus-visible .iso-seal__c
   .p-card__docs { right: .4rem; } .p-card__pics { left: .4rem; }
   .p-modal__thumbs button { width: 44px; height: 44px; }
 }
+
+/* Ficha: título y palabra de fondo a escala */
+.p-modal__media { container-type: inline-size; }
+.p-modal__media .ghost-word { font-size: min(8rem, calc(118cqw / var(--len, 8))); white-space: nowrap; bottom: .4rem; }
+.p-modal h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.08; letter-spacing: -.01em; }
+.p-modal__desc { font-size: .98rem; line-height: 1.6; }
+.p-modal__features li { font-size: .9rem; line-height: 1.45; }
+.doc-card__txt strong { line-height: 1.3; }
