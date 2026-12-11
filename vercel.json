@@ -6,6 +6,11 @@
       "source": "/inicio",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/cena-2026/:path*",
+      "destination": "https://mcspine-cena-2026.vercel.app/",
+      "permanent": false
     }
   ],
   "headers": [
