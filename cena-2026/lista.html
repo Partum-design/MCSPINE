@@ -54,7 +54,7 @@ const base = location.origin.startsWith('http') ? location.origin : 'https://mcs
 const list = document.getElementById('list');
 const full = g => g.t ? `${g.t} ${g.n}` : g.n;
 const fold = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-const msg = (g, url) => `${full(g)}:\n\nMC SPINE tiene el gusto de invitarle a nuestra cena de fin de año, el viernes 11 de diciembre a las 7:00 p.m. en BOA Steakhouse.\n\nAquí está su invitación${g.h ? ' (gírela para ver los datos de su hotel)' : ''}:\n${url}`;
+const msg = (g, url) => `${full(g)}:\n\nMC SPINE tiene el gusto de invitarle a nuestra cena de fin de año, el viernes 11 de diciembre a las 7:00 p.m. en Encanto Fuego & Mar.\n\nAquí está su invitación${g.h ? ' (gírela para ver los datos de su hotel)' : ''}:\n${url}`;
 INVITADOS.forEach(g => {
   const url = new URL('/' + g.id, base);
   const li = document.createElement('li');

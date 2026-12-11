@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0907">
 <title>MC SPINE · Cena de fin de año</title>
-<meta name="description" content="Invitación a la cena de fin de año MC SPINE · 11 de diciembre · BOA Steakhouse">
+<meta name="description" content="Invitación a la cena de fin de año MC SPINE · 11 de diciembre · Encanto Fuego &amp; Mar">
 <meta property="og:title" content="MC SPINE · Cena de fin de año">
-<meta property="og:image" content="https://mcspine-cena-2026.vercel.app/assets/og.jpg">
+<meta property="og:image" content="https://mcspine-cena-2026.vercel.app/assets/og-encanto.jpg">
 <meta property="og:type" content="website">
 <meta property="og:description" content="Celebremos juntos un año de grandes experiencias y nuevos proyectos · Viernes 11 de diciembre, 7:00 p.m.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +67,7 @@ button svg,a svg{pointer-events:none}
 /* ---------- portada ---------- */
 #intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;padding:24px;background:#0b0907}
-#intro::before{content:"";position:absolute;inset:-5%;z-index:-1;background:url(/assets/fondo-intro.jpg) center 40%/cover;
+#intro::before{content:"";position:absolute;inset:-5%;z-index:-1;background:url(/assets/fondo-intro.jpg) 52% 45%/cover;
   opacity:1;animation:kenburns 20s ease-in-out infinite alternate;will-change:transform}
 #intro::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(85% 55% at 50% 50%,rgba(8,5,3,.3),rgba(5,4,3,.75) 100%),linear-gradient(180deg,rgba(5,4,3,.55),transparent 30%,transparent 70%,rgba(5,4,3,.7))}
@@ -187,7 +187,7 @@ button svg,a svg{pointer-events:none}
   -webkit-user-drag:none;user-select:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* brillo que recorre el título dorado */
-.glint{position:absolute;left:18%;right:18%;top:17.5%;height:12.5%;z-index:2;pointer-events:none;
+.glint{position:absolute;left:20%;right:20%;top:15.5%;height:12%;z-index:2;pointer-events:none;
   background:linear-gradient(105deg,transparent 42%,rgba(255,232,180,.22) 50%,transparent 58%);background-size:300% 100%;
   -webkit-mask:radial-gradient(closest-side,#000 60%,transparent);mask:radial-gradient(closest-side,#000 60%,transparent);
   animation:glint 5.5s 2.4s ease-in-out infinite;background-position:130% 0}
@@ -205,14 +205,44 @@ button svg,a svg{pointer-events:none}
 .spark.s4{width:5cqw;height:5cqw;margin:-2.5cqw 0 0 -2.5cqw;animation-delay:-.6s;animation-duration:4.8s}
 @keyframes spark{0%,100%{opacity:.25;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 /* nombre: la línea dorada ya viene en el arte; el texto crece hacia arriba si ocupa dos líneas */
-.nameslot{position:absolute;left:5%;right:5%;bottom:28.2%;z-index:4;display:flex;justify-content:center;align-items:flex-end}
+.nameband{position:absolute;left:0;right:0;top:55%;height:17%;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,rgba(4,8,16,.55) 40%,rgba(4,8,16,.72) 78%,rgba(4,8,16,.35) 100%)}
+.nameline{position:absolute;left:14%;right:14%;top:70.2%;height:1px;z-index:4;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#c9a052 18%,#f3d999 50%,#c9a052 82%,transparent);box-shadow:0 0 1.2cqw rgba(243,217,153,.35)}
+.nameslot{position:absolute;left:5%;right:5%;bottom:30.6%;z-index:4;display:flex;justify-content:center;align-items:flex-end}
 .nameslot .name{font-family:"Bonheur Royale",cursive;font-size:8.8cqw;line-height:1.2;color:#fff;text-align:center;
   text-wrap:balance;-webkit-text-stroke:.014em #fff;text-shadow:0 .3cqw 1cqw rgba(0,0,0,.65)}
 .nameslot .name em{font-style:normal}
 .ready .nameslot .name{animation:reveal 1.2s calc(1150ms + 500ms) cubic-bezier(.2,.8,.2,1) both}
 .nameslot .name{opacity:0;filter:blur(4px);transform:translateY(2cqw)}
+/* ---------- video en la tarjeta ---------- */
+.play{position:absolute;left:24%;top:48%;z-index:6;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:1.6cqw;
+  background:none;border:0;padding:1cqw;-webkit-appearance:none;appearance:none;color:#1a1208;opacity:0;transition:opacity .5s}
+.ready .play{animation:reveal 1s 2.6s cubic-bezier(.2,.8,.2,1) forwards;filter:none}
+.pl-ring{position:relative;display:grid;place-items:center;width:13cqw;height:13cqw;border-radius:50%;background:var(--foil);background-size:200% 100%;
+  box-shadow:0 1cqw 4cqw -.5cqw rgba(0,0,0,.6),0 0 4cqw rgba(243,217,153,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.pl-ring::after{content:"";position:absolute;inset:-1.4cqw;border-radius:50%;border:1px solid rgba(243,217,153,.8);animation:pring 2.2s ease-out infinite}
+@keyframes pring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
+.pl-ring svg{width:5.6cqw;height:5.6cqw;margin-left:.8cqw}
+.pl-txt{font:600 2.5cqw/1 Montserrat,sans-serif;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:#fff3cf;
+  text-shadow:0 .3cqw 1.2cqw rgba(0,0,0,.9)}
+.play:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:3cqw}
+.vid{position:absolute;inset:0;z-index:11;background:#000;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card.video-on .vid{opacity:1;visibility:visible;transition:opacity .45s}
+.card.video-on .play,.card.video-on .nameslot{visibility:hidden}
+.vbtn{position:absolute;z-index:2;width:10cqw;height:10cqw;border-radius:50%;display:grid;place-items:center;-webkit-appearance:none;appearance:none;
+  color:#f3d999;background:rgba(10,8,6,.55);border:1px solid rgba(243,217,153,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vbtn svg{width:4.6cqw;height:4.6cqw}
+.vbtn .off{display:none}.vbtn.alt .on{display:none}.vbtn.alt .off{display:block}
+.vclose{top:4cqw;right:4cqw}
+.vmute{bottom:6cqw;right:4cqw}
+.vtoggle{bottom:6cqw;left:4cqw}
+.vbtn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.vbar{position:absolute;left:18cqw;right:18cqw;bottom:10.5cqw;height:.7cqw;border-radius:1cqw;background:rgba(255,255,255,.2);overflow:hidden}
+.vbar i{display:block;height:100%;width:100%;background:var(--foil);transform-origin:0 50%;transform:scaleX(var(--vp,0))}
 /* zona de la dirección: tocarla abre el mapa */
-.hit{position:absolute;left:30%;right:30%;top:83%;bottom:3%;z-index:5;background:none;border:0;border-radius:3cqw;-webkit-appearance:none;appearance:none}
+.hit{position:absolute;left:18%;right:18%;top:76%;bottom:4%;z-index:5;background:none;border:0;border-radius:3cqw;-webkit-appearance:none;appearance:none}
 .hit:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
 
 .chip{display:inline-flex;align-items:center;gap:1.4cqw;margin-top:2.6cqw;padding:1.5cqw 3.4cqw;border-radius:99px;
@@ -288,14 +318,14 @@ body.sheet-on .spark,body.sheet-on .glint,body.sheet-on .dust i,body.sheet-on .t
 .note{margin-top:14px;font:400 12px/1.5 Montserrat,sans-serif;color:rgba(244,237,225,.5);text-align:center}
 .note b{color:rgba(243,217,153,.85);font-weight:600}
 .note a{color:var(--gold-hi);text-underline-offset:3px}
-/* hojas: cabecera con el logo oficial de BOA */
+/* hojas: cabecera con el logo de Encanto */
 .panel::before{content:"";position:absolute;left:14%;right:14%;top:0;height:1px;background:linear-gradient(90deg,transparent,#f3d999,transparent)}
 .panel::after{content:"";position:absolute;left:50%;top:-40px;width:320px;height:220px;margin-left:-160px;pointer-events:none;
   background:radial-gradient(closest-side,rgba(243,217,153,.13),transparent);z-index:0}
 .panel>*{position:relative;z-index:1}
 .head{text-align:center;padding:2px 34px 0}
 .head h2{margin-top:6px;font-size:clamp(28px,8.6vw,40px);white-space:nowrap}
-.boa{display:block;margin:16px auto 2px;width:min(60%,250px)}
+.boa{display:block;margin:18px auto 2px;width:min(46%,190px)}
 .boa img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 16px rgba(243,217,153,.25)) drop-shadow(0 2px 6px rgba(0,0,0,.6))}
 .sdiv{display:flex;align-items:center;gap:10px;width:64%;margin:14px auto 0;color:var(--gold-hi)}
 .sdiv::before,.sdiv::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
@@ -373,15 +403,29 @@ body.no-hotel .stage{cursor:default}
     <!-- ===== FRENTE · CENA ===== -->
     <section class="face front" aria-label="Invitación a la cena">
       <img class="art" src="/assets/frente-cena.jpg" alt="" draggable="false" decoding="async" fetchpriority="high">
-      <p class="sr">MC SPINE · Cena de Fin de Año. Gracias por su confianza y por formar parte de nuestra historia. Celebremos juntos un año de grandes experiencias y nuevos proyectos. Viernes 11 de diciembre, 7:00 pm. BOA Steakhouse, Mexico City. Goldsmith 66, Polanco, Polanco III Secc, Miguel Hidalgo, 11540 Ciudad de México, CDMX.</p>
+      <p class="sr">MC SPINE · Cena de Fin de Año. Gracias por su confianza y por formar parte de nuestra historia. Celebremos juntos un año de grandes experiencias y nuevos proyectos. Viernes 11 de diciembre, 7:00 pm. Encanto Fuego &amp; Mar. Av. Pdte. Masaryk 123-b, Chapultepec Morales, Polanco V Secc, Miguel Hidalgo, 11560 Ciudad de México, CDMX.</p>
       <div class="glint"></div>
-      <i class="spark s1" style="left:30%;top:21.6%"></i>
-      <i class="spark s2" style="left:66%;top:20.9%"></i>
-      <i class="spark s3" style="left:63.5%;top:28.9%"></i>
-      <i class="spark s4" style="left:41%;top:26.4%"></i>
+      <i class="spark s1" style="left:27%;top:19.6%"></i>
+      <i class="spark s2" style="left:63%;top:18.8%"></i>
+      <i class="spark s3" style="left:64%;top:25.8%"></i>
+      <i class="spark s4" style="left:40%;top:18.2%"></i>
       <div class="sheen"></div><div class="flash"></div>
+      <div class="nameband"></div><div class="nameline"></div>
       <div class="nameslot"><div class="name" id="guestName"></div></div>
-      <button class="hit" type="button" data-open="sheetMap" aria-label="Ver ubicación de BOA Steakhouse"></button>
+      <button class="play" id="playBtn" type="button" aria-label="Reproducir video de Encanto">
+        <span class="pl-ring"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+        <span class="pl-txt">Ver video</span>
+      </button>
+      <div class="vid" id="vid" aria-hidden="true">
+        <video id="video" playsinline webkit-playsinline preload="none" poster="/assets/video-poster.jpg">
+          <source src="/assets/encanto.mp4" type="video/mp4">
+        </video>
+        <div class="vbar" id="vbar"><i></i></div>
+        <button class="vbtn vclose" id="vClose" type="button" aria-label="Cerrar video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="vbtn vmute" id="vMute" type="button" aria-label="Silenciar"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+        <button class="vbtn vtoggle" id="vToggle" type="button" aria-label="Pausar"><svg class="on" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="off" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+      </div>
+      <button class="hit" type="button" data-open="sheetMap" aria-label="Ver ubicación de Encanto Fuego &amp; Mar"></button>
     </section>
 
     <!-- ===== REVERSO · HOTEL ===== -->
@@ -473,15 +517,15 @@ body.no-hotel .stage{cursor:default}
     <button class="x" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="head">
       <p class="eyebrow">Ubicación de la cena</p>
-      <h2 id="mapTitle" class="boa"><img src="/assets/boa-logo.png" alt="BOA Steakhouse · Mexico City" width="800" height="256"></h2>
+      <h2 id="mapTitle" class="boa"><img src="/assets/encanto-logo.png" alt="Encanto · Fuego &amp; Mar" width="560" height="308"></h2>
       <div class="sdiv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-      <p class="meta">Goldsmith 66, Polanco III Secc, Miguel Hidalgo, 11540 Ciudad de México</p>
+      <p class="meta">Av. Pdte. Masaryk 123-b, Chapultepec Morales, Polanco V Secc, Miguel Hidalgo, 11560 Ciudad de México</p>
     </div>
-    <div class="map"><iframe data-src="https://www.google.com/maps?q=BOA%20Steakhouse%2C%20Goldsmith%2066%2C%20Polanco%2C%20Ciudad%20de%20M%C3%A9xico&z=16&output=embed" title="Mapa de BOA Steakhouse" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="map"><iframe data-src="https://www.google.com/maps?q=Encanto%20Fuego%20%26%20Mar%2C%20Av.%20Presidente%20Masaryk%20123%2C%20Polanco%2C%20Ciudad%20de%20M%C3%A9xico&z=16&output=embed" title="Mapa de Encanto Fuego &amp; Mar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="row">
-      <a class="sbtn gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BOA%20Steakhouse%20Goldsmith%2066%20Polanco%20Ciudad%20de%20M%C3%A9xico">Google Maps</a>
-      <a class="sbtn" target="_blank" rel="noopener" href="https://waze.com/ul?q=BOA%20Steakhouse%20Goldsmith%2066%20Polanco&navigate=yes">Waze</a>
-      <a class="sbtn" target="_blank" rel="noopener" href="https://maps.apple.com/?q=BOA%20Steakhouse&address=Goldsmith%2066%2C%20Polanco%2C%2011540%20Ciudad%20de%20M%C3%A9xico">Apple Maps</a>
+      <a class="sbtn gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Encanto%20Fuego%20%26%20Mar%2C%20Av.%20Presidente%20Masaryk%20123%2C%20Polanco%2C%20Ciudad%20de%20M%C3%A9xico">Google Maps</a>
+      <a class="sbtn" target="_blank" rel="noopener" href="https://waze.com/ul?q=Encanto%20Fuego%20y%20Mar%20Presidente%20Masaryk%20123%20Polanco&navigate=yes">Waze</a>
+      <a class="sbtn" target="_blank" rel="noopener" href="https://maps.apple.com/?q=Encanto%20Fuego%20%26%20Mar&address=Av.%20Presidente%20Masaryk%20123%2C%20Polanco%2C%2011560%20Ciudad%20de%20M%C3%A9xico">Apple Maps</a>
     </div>
   </section>
 </div>
@@ -498,7 +542,7 @@ body.no-hotel .stage{cursor:default}
     <div class="ticket">
       <div class="tk-date"><span class="tk-m">DIC</span><span class="tk-d">11</span><span class="tk-w">VIERNES</span></div>
       <div class="tk-info">
-        <img src="/assets/boa-logo.png" alt="BOA Steakhouse · Mexico City" width="800" height="256">
+        <img src="/assets/encanto-logo.png" alt="Encanto · Fuego &amp; Mar" width="560" height="308">
         <p class="tk-time"><b>7:00 pm</b> · Polanco, CDMX</p>
       </div>
     </div>
@@ -707,9 +751,9 @@ body.no-hotel .stage{cursor:default}
     dots[0].classList.toggle('on', !back); dots[1].classList.toggle('on', back);
     if (hasHotel) stage.setAttribute('aria-label', back ? 'Reverso: reserva de hotel' : 'Frente: invitación a la cena');
   }
-  flipBtn.addEventListener('click', () => { vel += 0; setSide(Math.round(target / 180) * 180 + 180); if (navigator.vibrate) navigator.vibrate(8); });
+  flipBtn.addEventListener('click', () => { closeVideo(); vel += 0; setSide(Math.round(target / 180) * 180 + 180); if (navigator.vibrate) navigator.vibrate(8); });
   addEventListener('keydown', e => {
-    if (document.querySelector('.sheet.open')) return;
+    if (document.querySelector('.sheet.open') || videoOn) return;
     if (e.key === 'ArrowRight') setSide(Math.round(target / 180) * 180 + 180);
     if (e.key === 'ArrowLeft') setSide(Math.round(target / 180) * 180 - 180);
   });
@@ -720,7 +764,7 @@ body.no-hotel .stage{cursor:default}
     stage.classList.toggle('on-btn', on); return on;
   };
   stage.addEventListener('pointerdown', e => {
-    if (!hasHotel) return; // sin reverso: la tarjeta no se arrastra
+    if (!hasHotel || videoOn) return; // sin reverso o con video: la tarjeta no se arrastra
     pid = e.pointerId; startX = lastX = e.clientX; lastT = performance.now(); startAngle = angle; moved = false;
   });
   stage.addEventListener('pointermove', e => {
@@ -766,14 +810,47 @@ body.no-hotel .stage{cursor:default}
     const face = card.classList.contains('on-back') ? card.querySelector('.back') : card.querySelector('.front');
     const own = e.target.closest('a,button');
     if (own && face.contains(own)) return; // el navegador ya lo resolvió bien
-    const hit = [...face.querySelectorAll('a,button')].find(el => {
+    const hit = [...(videoOn ? vid : face).querySelectorAll('a,button')].find(el => {
       const r = el.getBoundingClientRect();
       return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
     });
     e.preventDefault();
     if (hit) { hit.click(); return; }
+    if (videoOn) { video.paused ? video.play() : video.pause(); return; }
     setSide(Math.round(target / 180) * 180 + 180); if (navigator.vibrate) navigator.vibrate(8);
   });
+  /* ---------- video dentro de la tarjeta ---------- */
+  const video = $('#video'), vid = $('#vid'), playBtn = $('#playBtn'), vMute = $('#vMute'), vToggle = $('#vToggle'), vbar = $('#vbar');
+  let videoOn = false;
+  const syncV = () => {
+    vToggle.classList.toggle('alt', video.paused); vToggle.setAttribute('aria-label', video.paused ? 'Reproducir' : 'Pausar');
+    vMute.classList.toggle('alt', video.muted); vMute.setAttribute('aria-label', video.muted ? 'Activar sonido' : 'Silenciar');
+  };
+  function openVideo() {
+    if (videoOn) return; videoOn = true;
+    setSide(Math.round(target / 360) * 360); // el video vive en el frente
+    card.classList.add('video-on'); vid.setAttribute('aria-hidden', 'false');
+    video.muted = false; video.currentTime = 0;
+    const p = video.play();
+    // si el navegador no permite sonido, se reproduce en silencio
+    if (p && p.catch) p.catch(() => { video.muted = true; video.play().catch(() => {}); syncV(); });
+    syncV(); setTimeout(() => $('#vClose').focus({ preventScroll: true }), 80);
+  }
+  function closeVideo() {
+    if (!videoOn) return; videoOn = false;
+    video.pause(); card.classList.remove('video-on'); vid.setAttribute('aria-hidden', 'true');
+    playBtn.focus({ preventScroll: true });
+  }
+  playBtn.addEventListener('click', e => { e.stopPropagation(); openVideo(); });
+  $('#vClose').addEventListener('click', e => { e.stopPropagation(); closeVideo(); });
+  vMute.addEventListener('click', e => { e.stopPropagation(); video.muted = !video.muted; syncV(); });
+  vToggle.addEventListener('click', e => { e.stopPropagation(); video.paused ? video.play() : video.pause(); });
+  video.addEventListener('play', syncV); video.addEventListener('pause', syncV); video.addEventListener('volumechange', syncV);
+  video.addEventListener('timeupdate', () => vbar.style.setProperty('--vp', (video.currentTime / (video.duration || 1)).toFixed(4)));
+  video.addEventListener('ended', closeVideo);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && videoOn) video.pause(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && videoOn) closeVideo(); });
+
   // destello periódico sobre la cara visible
   const shine = () => { card.classList.remove('shine'); void card.offsetWidth; card.classList.add('shine'); };
   if (!reduce) setInterval(() => { if (document.body.classList.contains('landed') && !dragging) shine(); }, 6500);
@@ -781,7 +858,7 @@ body.no-hotel .stage{cursor:default}
   /* ---------- ubicación y calendario ---------- */
   const EV = {
     title: 'Cena de fin de año · MC SPINE',
-    loc: 'BOA Steakhouse, Goldsmith 66, Polanco III Secc, Miguel Hidalgo, 11540 Ciudad de México',
+    loc: 'Encanto Fuego & Mar, Av. Pdte. Masaryk 123-b, Chapultepec Morales, Polanco V Secc, Miguel Hidalgo, 11560 Ciudad de México',
     details: 'Gracias por su confianza y por formar parte de nuestra historia. Celebremos juntos un año de grandes experiencias y nuevos proyectos.\n\n' +
       (hasHotel ? 'Hospedaje: Hotel Camino Real Polanco, del viernes 11 al sábado 12.\nCalzada General Mariano Escobedo 700, Anzures, 11590, CDMX.\n\n' : '') + location.href
   };
