@@ -216,31 +216,45 @@ button svg,a svg{pointer-events:none}
 .ready .nameslot .name{animation:reveal 1.2s calc(1150ms + 500ms) cubic-bezier(.2,.8,.2,1) both}
 .nameslot .name{opacity:0;filter:blur(4px);transform:translateY(2cqw)}
 /* ---------- video en la tarjeta ---------- */
-.play{position:absolute;left:24%;top:48%;z-index:6;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:1.6cqw;
-  background:none;border:0;padding:1cqw;-webkit-appearance:none;appearance:none;color:#1a1208;opacity:0;transition:opacity .5s}
-.ready .play{animation:reveal 1s 2.6s cubic-bezier(.2,.8,.2,1) forwards;filter:none}
-.pl-ring{position:relative;display:grid;place-items:center;width:13cqw;height:13cqw;border-radius:50%;background:var(--foil);background-size:200% 100%;
-  box-shadow:0 1cqw 4cqw -.5cqw rgba(0,0,0,.6),0 0 4cqw rgba(243,217,153,.45),inset 0 1px 0 rgba(255,255,255,.6)}
-.pl-ring::after{content:"";position:absolute;inset:-1.4cqw;border-radius:50%;border:1px solid rgba(243,217,153,.8);animation:pring 2.2s ease-out infinite}
-@keyframes pring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
-.pl-ring svg{width:5.6cqw;height:5.6cqw;margin-left:.8cqw}
-.pl-txt{font:600 2.5cqw/1 Montserrat,sans-serif;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:#fff3cf;
-  text-shadow:0 .3cqw 1.2cqw rgba(0,0,0,.9)}
-.play:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:3cqw}
-.vid{position:absolute;inset:0;z-index:11;background:#000;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.card.video-on .vid{opacity:1;visibility:visible;transition:opacity .45s}
-.card.video-on .play,.card.video-on .nameslot{visibility:hidden}
-.vbtn{position:absolute;z-index:2;width:10cqw;height:10cqw;border-radius:50%;display:grid;place-items:center;-webkit-appearance:none;appearance:none;
-  color:#f3d999;background:rgba(10,8,6,.55);border:1px solid rgba(243,217,153,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.vbtn svg{width:4.6cqw;height:4.6cqw}
+/* la pantalla del acuario es el disparador; solo una etiqueta discreta lo indica */
+.play{position:absolute;left:3%;right:23.5%;top:37.9%;bottom:42.2%;z-index:6;padding:0;border:0;border-radius:.6cqw;background:none;
+  -webkit-appearance:none;appearance:none;transition:box-shadow .4s}
+.play:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+@media (hover:hover){.play:hover{box-shadow:inset 0 0 0 1px rgba(243,217,153,.55),inset 0 0 5cqw rgba(243,217,153,.12)}}
+.pl-tag{position:absolute;left:3cqw;bottom:2.6cqw;display:inline-flex;align-items:center;gap:1.3cqw;padding:1.15cqw 2.4cqw 1.15cqw 1.4cqw;border-radius:99px;
+  font:600 1.95cqw/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#fff3cf;
+  background:rgba(6,12,22,.45);border:1px solid rgba(243,217,153,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  opacity:0;transition:background .3s,border-color .3s}
+.ready .pl-tag{animation:reveal 1s 2.6s cubic-bezier(.2,.8,.2,1) forwards}
+.pl-tag i{position:relative;display:grid;place-items:center;width:3.3cqw;height:3.3cqw;border-radius:50%;background:var(--foil);color:#1a1208}
+.pl-tag i::after{content:"";position:absolute;inset:-.5cqw;border-radius:50%;border:1px solid rgba(243,217,153,.7);animation:pring 2.4s ease-out infinite}
+@keyframes pring{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.7)}}
+.pl-tag svg{width:1.7cqw;height:1.7cqw;margin-left:.25cqw}
+@media (hover:hover){.play:hover .pl-tag{background:rgba(6,12,22,.7);border-color:#f3d999}}
+/* reproductor: nace desde la pantalla del acuario y se expande a toda la tarjeta */
+.vid{position:absolute;inset:0;z-index:11;background:#000;visibility:hidden;
+  clip-path:inset(37.9% 23.5% 42.2% 3% round .6cqw);transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s .75s}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card.video-on .vid{visibility:visible;clip-path:inset(0 0 0 0 round 3.2cqw);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
+.card.video-on .vid video{transform:none}
+.card.video-on .pl-tag,.card.video-on .nameslot{visibility:hidden}
+.vui{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s}
+.vid.ui .vui{opacity:1}
+.vid.ui .vui button{pointer-events:auto}
+.vui::before,.vui::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+.vui::before{top:0;height:22%;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.vui::after{bottom:0;height:24%;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+.vlabel{position:absolute;z-index:1;left:5cqw;top:5.4cqw;font:500 2cqw/1 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,217,153,.9)}
+.vbtn{position:absolute;z-index:2;width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;padding:0;-webkit-appearance:none;appearance:none;
+  color:#fff3cf;background:rgba(255,255,255,.08);border:1px solid rgba(243,217,153,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vbtn svg{width:3.4cqw;height:3.4cqw}
 .vbtn .off{display:none}.vbtn.alt .on{display:none}.vbtn.alt .off{display:block}
-.vclose{top:4cqw;right:4cqw}
-.vmute{bottom:6cqw;right:4cqw}
-.vtoggle{bottom:6cqw;left:4cqw}
+.vclose{top:3.4cqw;right:3.4cqw}
+.vtoggle{bottom:5cqw;left:4cqw}
+.vmute{bottom:5cqw;right:4cqw}
 .vbtn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
-.vbar{position:absolute;left:18cqw;right:18cqw;bottom:10.5cqw;height:.7cqw;border-radius:1cqw;background:rgba(255,255,255,.2);overflow:hidden}
-.vbar i{display:block;height:100%;width:100%;background:var(--foil);transform-origin:0 50%;transform:scaleX(var(--vp,0))}
+.vbar{position:absolute;z-index:1;left:15cqw;right:15cqw;bottom:8.6cqw;height:2px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.vbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c9a052,#f3d999);transform-origin:0 50%;transform:scaleX(var(--vp,0))}
 /* zona de la dirección: tocarla abre el mapa */
 .hit{position:absolute;left:18%;right:18%;top:76%;bottom:4%;z-index:5;background:none;border:0;border-radius:3cqw;-webkit-appearance:none;appearance:none}
 .hit:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
@@ -413,17 +427,19 @@ body.no-hotel .stage{cursor:default}
       <div class="nameband"></div><div class="nameline"></div>
       <div class="nameslot"><div class="name" id="guestName"></div></div>
       <button class="play" id="playBtn" type="button" aria-label="Reproducir video de Encanto">
-        <span class="pl-ring"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
-        <span class="pl-txt">Ver video</span>
+        <span class="pl-tag"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></i>Ver video</span>
       </button>
       <div class="vid" id="vid" aria-hidden="true">
         <video id="video" playsinline webkit-playsinline preload="none" poster="/assets/video-poster.jpg">
           <source src="/assets/encanto.mp4" type="video/mp4">
         </video>
-        <div class="vbar" id="vbar"><i></i></div>
-        <button class="vbtn vclose" id="vClose" type="button" aria-label="Cerrar video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <button class="vbtn vmute" id="vMute" type="button" aria-label="Silenciar"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
-        <button class="vbtn vtoggle" id="vToggle" type="button" aria-label="Pausar"><svg class="on" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="off" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+        <div class="vui">
+          <span class="vlabel">Encanto · Fuego &amp; Mar</span>
+          <div class="vbar" id="vbar"><i></i></div>
+          <button class="vbtn vclose" id="vClose" type="button" aria-label="Cerrar video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <button class="vbtn vtoggle" id="vToggle" type="button" aria-label="Pausar"><svg class="on" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="off" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <button class="vbtn vmute" id="vMute" type="button" aria-label="Silenciar"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+        </div>
       </div>
       <button class="hit" type="button" data-open="sheetMap" aria-label="Ver ubicación de Encanto Fuego &amp; Mar"></button>
     </section>
@@ -810,18 +826,19 @@ body.no-hotel .stage{cursor:default}
     const face = card.classList.contains('on-back') ? card.querySelector('.back') : card.querySelector('.front');
     const own = e.target.closest('a,button');
     if (own && face.contains(own)) return; // el navegador ya lo resolvió bien
-    const hit = [...(videoOn ? vid : face).querySelectorAll('a,button')].find(el => {
+    const hit = [...(videoOn ? (vid.classList.contains('ui') ? vid.querySelectorAll('button') : []) : face.querySelectorAll('a,button'))].find(el => {
       const r = el.getBoundingClientRect();
       return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
     });
     e.preventDefault();
     if (hit) { hit.click(); return; }
-    if (videoOn) { video.paused ? video.play() : video.pause(); return; }
+    if (videoOn) { if (!vid.classList.contains('ui')) showUI(); else { video.paused ? video.play() : video.pause(); showUI(); } return; }
     setSide(Math.round(target / 180) * 180 + 180); if (navigator.vibrate) navigator.vibrate(8);
   });
   /* ---------- video dentro de la tarjeta ---------- */
   const video = $('#video'), vid = $('#vid'), playBtn = $('#playBtn'), vMute = $('#vMute'), vToggle = $('#vToggle'), vbar = $('#vbar');
-  let videoOn = false;
+  let videoOn = false, uiT = 0;
+  const showUI = () => { vid.classList.add('ui'); clearTimeout(uiT); uiT = setTimeout(() => { if (!video.paused) vid.classList.remove('ui'); }, 2600); };
   const syncV = () => {
     vToggle.classList.toggle('alt', video.paused); vToggle.setAttribute('aria-label', video.paused ? 'Reproducir' : 'Pausar');
     vMute.classList.toggle('alt', video.muted); vMute.setAttribute('aria-label', video.muted ? 'Activar sonido' : 'Silenciar');
@@ -834,18 +851,18 @@ body.no-hotel .stage{cursor:default}
     const p = video.play();
     // si el navegador no permite sonido, se reproduce en silencio
     if (p && p.catch) p.catch(() => { video.muted = true; video.play().catch(() => {}); syncV(); });
-    syncV(); setTimeout(() => $('#vClose').focus({ preventScroll: true }), 80);
+    syncV(); showUI(); setTimeout(() => $('#vClose').focus({ preventScroll: true }), 80);
   }
   function closeVideo() {
     if (!videoOn) return; videoOn = false;
-    video.pause(); card.classList.remove('video-on'); vid.setAttribute('aria-hidden', 'true');
+    video.pause(); clearTimeout(uiT); vid.classList.remove('ui'); card.classList.remove('video-on'); vid.setAttribute('aria-hidden', 'true');
     playBtn.focus({ preventScroll: true });
   }
   playBtn.addEventListener('click', e => { e.stopPropagation(); openVideo(); });
   $('#vClose').addEventListener('click', e => { e.stopPropagation(); closeVideo(); });
-  vMute.addEventListener('click', e => { e.stopPropagation(); video.muted = !video.muted; syncV(); });
-  vToggle.addEventListener('click', e => { e.stopPropagation(); video.paused ? video.play() : video.pause(); });
-  video.addEventListener('play', syncV); video.addEventListener('pause', syncV); video.addEventListener('volumechange', syncV);
+  vMute.addEventListener('click', e => { e.stopPropagation(); video.muted = !video.muted; syncV(); showUI(); });
+  vToggle.addEventListener('click', e => { e.stopPropagation(); video.paused ? video.play() : video.pause(); showUI(); });
+  video.addEventListener('play', () => { syncV(); showUI(); }); video.addEventListener('pause', () => { syncV(); vid.classList.add('ui'); clearTimeout(uiT); }); video.addEventListener('volumechange', syncV);
   video.addEventListener('timeupdate', () => vbar.style.setProperty('--vp', (video.currentTime / (video.duration || 1)).toFixed(4)));
   video.addEventListener('ended', closeVideo);
   document.addEventListener('visibilitychange', () => { if (document.hidden && videoOn) video.pause(); });
