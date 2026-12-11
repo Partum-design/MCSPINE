@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0907">
+<title>MC SPINE · Cena de fin de año</title>
+<meta name="description" content="Invitación a la cena de fin de año MC SPINE · 11 de diciembre · BOA Steakhouse">
+<meta property="og:title" content="MC SPINE · Cena de fin de año">
+<meta property="og:image" content="https://mcspine-cena-2026.vercel.app/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Celebremos juntos un año de grandes experiencias y nuevos proyectos · Viernes 11 de diciembre, 7:00 p.m.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/assets/fondo-intro.jpg">
+<link rel="preload" as="image" href="/assets/frente-cena.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Bonheur+Royale&family=Cormorant+Garamond:ital,wght@1,600&family=Merriweather:wght@300;400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b0907; --ember:#2b1c12; --gold:#c9a052; --gold-hi:#f3d999; --gold-lo:#8a6629;
+  --ivory:#f4ede1; --pine:#173322;
+  --foil:linear-gradient(100deg,#8a6629 0%,#e8c97e 22%,#fff1c4 34%,#c9a052 48%,#f3d999 64%,#9b7533 82%,#d9b56a 100%);
+  --T:5px; /* grosor de la tarjeta */
+  --w:min(90vw, calc((100svh - 200px) * .6708), 460px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--night);color:var(--ivory);overflow:hidden;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+body{font-family:Merriweather,Georgia,serif;
+  background:
+    radial-gradient(120% 70% at 50% 110%, #2a1a0e 0%, transparent 60%),
+    radial-gradient(90% 60% at 50% -10%, #1f160f 0%, transparent 60%),
+    var(--night);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  user-select:none;-webkit-user-select:none}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* ---------- escenario 3D ---------- */
+.stage{position:relative;z-index:1;perspective:1400px;width:var(--w);aspect-ratio:1512/2254;
+  touch-action:none;cursor:grab}
+.stage.dragging{cursor:grabbing}
+.stage.on-btn,.face a,.face button{cursor:pointer}
+button svg,a svg{pointer-events:none}
+@media (hover:hover){
+  .chip:hover,.stage.on-btn .chip:hover{background:rgba(201,160,82,.22);border-color:#f3d999;color:#fff3cf}
+  .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn.ghost:hover{background:rgba(201,160,82,.15)}
+  .sbtn:hover{background:rgba(201,160,82,.14)}
+  .sbtn.gold:hover{filter:brightness(1.08);background:var(--foil)}
+  .x:hover{background:rgba(201,160,82,.15)}
+}
+.rise{width:100%;height:100%;transform-style:preserve-3d;visibility:hidden}
+.opened .rise{visibility:visible;animation:rise 2.3s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{0%{transform:translateZ(-6000px) translateY(-20vh)}100%{transform:none}}
+.shadow{opacity:0;transition:opacity 1.2s 1.4s}.opened .shadow{opacity:var(--shO,1)}
+.glow{position:absolute;inset:-10% -14%;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgba(243,217,153,.55),rgba(201,160,82,.18) 55%,transparent);filter:blur(22px)}
+.landed .glow{animation:glowpulse 2s ease-out}
+@keyframes glowpulse{0%{opacity:0;transform:scale(.85)}18%{opacity:1}100%{opacity:0;transform:scale(1.08)}}
+.flash{position:absolute;inset:0;z-index:10;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,240,200,.55) 48%,rgba(255,255,255,.25) 52%,transparent 70%);
+  background-size:300% 100%;background-position:120% 0}
+.card.shine .flash{animation:sweep 1.5s cubic-bezier(.4,0,.2,1)}
+@keyframes sweep{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
+
+/* ---------- portada ---------- */
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;background:#0b0907}
+#intro::before{content:"";position:absolute;inset:-5%;z-index:-1;background:url(/assets/fondo-intro.jpg) center 40%/cover;
+  opacity:1;animation:kenburns 20s ease-in-out infinite alternate;will-change:transform}
+#intro::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(85% 55% at 50% 50%,rgba(8,5,3,.3),rgba(5,4,3,.75) 100%),linear-gradient(180deg,rgba(5,4,3,.55),transparent 30%,transparent 70%,rgba(5,4,3,.7))}
+#intro .il{width:min(62vw,280px);opacity:0;clip-path:inset(0 50% 0 50%);animation:logoin 1.4s .3s cubic-bezier(.7,0,.2,1) forwards;
+  filter:drop-shadow(0 0 18px rgba(255,236,190,.25))}
+@keyframes logoin{to{opacity:1;clip-path:inset(0 0 0 0)}}
+#intro .ir{width:min(56vw,240px);height:1px;margin:28px 0 22px;background:linear-gradient(90deg,transparent,#f3d999,transparent);
+  transform:scaleX(0);animation:grow 1.2s 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+#intro .ik{font:500 11px/1 Montserrat,sans-serif;letter-spacing:.42em;margin-right:-.42em;color:rgba(243,217,153,.8);text-transform:uppercase}
+#intro .in{font-family:"Bonheur Royale",cursive;font-size:clamp(42px,12.5vw,64px);line-height:1.15;color:#fff;margin-top:12px;max-width:88vw;
+  text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+#intro .in em{font-style:normal}
+#intro .ik,#intro .in,#intro .ib{opacity:0;transform:translateY(12px);filter:blur(6px);animation:reveal 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .ik{animation-delay:1.5s}#intro .in{animation-delay:1.75s}#intro .ib{animation-delay:2.2s}
+#intro .ib{margin-top:40px;display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border:0;border-radius:99px;cursor:pointer;
+  font:700 13px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#1a1208;
+  background:var(--foil);background-size:200% 100%;box-shadow:0 10px 40px -8px rgba(201,160,82,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+#intro .ib::after{content:"";position:absolute;inset:-6px;border-radius:99px;border:1px solid rgba(243,217,153,.6);animation:ring 2.2s 3.2s ease-out infinite;opacity:0}
+#intro .ib{position:relative}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.25,1.6)}}
+#intro .ib:focus-visible{outline:2px solid #f3d999;outline-offset:4px}
+#intro .ib svg{width:18px;height:18px}
+#intro.out{animation:introout 1s cubic-bezier(.7,0,.3,1) forwards;pointer-events:none}
+#intro.out .il,#intro.out .in{transition:transform 1s cubic-bezier(.7,0,.3,1);transform:scale(1.15) translateY(-10px)}
+@keyframes introout{0%{opacity:1}100%{opacity:0;visibility:hidden}}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform;container-type:inline-size}
+.shadow{position:absolute;left:8%;right:8%;bottom:-7%;height:8%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(6px);z-index:0;
+  transform:translateZ(-60px) scale(var(--shS,1))}
+
+.face{position:absolute;inset:0;border-radius:3.2cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 0 0 1px rgba(201,160,82,.35) inset, 0 30px 60px -20px rgba(0,0,0,.8);
+  display:flex;flex-direction:column;align-items:center;text-align:center}
+.front{transform:translateZ(calc(var(--T)/2))}
+.back{transform:rotateY(180deg) translateZ(calc(var(--T)/2))}
+/* las capas 3D no deben tapar los botones: solo la cara visible recibe toques */
+.rise,.card,.edge{pointer-events:none}
+.card .face{pointer-events:auto}
+.card.on-back .front, .card:not(.on-back) .back{pointer-events:none}
+
+/* canto dorado: se ve al girar */
+.edge{position:absolute;background:var(--foil);backface-visibility:visible}
+.edge.l,.edge.r{top:3cqw;bottom:3cqw;width:var(--T)}
+.edge.l{left:0;transform:translateX(-50%) rotateY(90deg)}
+.edge.r{right:0;transform:translateX(50%) rotateY(90deg)}
+.edge.t,.edge.b{left:3cqw;right:3cqw;height:var(--T);background:linear-gradient(180deg,#8a6629,#f3d999,#8a6629)}
+.edge.t{top:0;transform:translateY(-50%) rotateX(90deg)}
+.edge.b{bottom:0;transform:translateY(50%) rotateX(90deg)}
+
+/* brillo que se desliza con el giro */
+.sheen{position:absolute;inset:-40%;pointer-events:none;z-index:9;opacity:var(--so,.6);
+  background:
+    radial-gradient(28% 22% at 50% 50%,rgba(255,244,214,.22),transparent 70%),
+    linear-gradient(105deg,transparent 38%,rgba(255,236,190,.20) 47%,rgba(255,255,255,.12) 50%,rgba(255,236,190,.16) 53%,transparent 62%);
+  transform:translate(var(--sx,0%),var(--sy,0%))}
+/* la cara se oscurece al alejarse de la luz */
+.face::after{content:"";position:absolute;inset:0;z-index:12;pointer-events:none;background:#000;opacity:var(--dim,0)}
+
+/* ---------- fondos ---------- */
+.front{background:#0d0906}
+.back{background:#0d0906}
+.photo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;
+  animation:kenburns 26s ease-in-out infinite alternate;will-change:transform}
+.front .photo{background-image:url(/assets/fondo-cena.jpg)}
+.back .photo{background-image:url(/assets/fondo-hotel.jpg);background-position:50% 30%;filter:sepia(.75) saturate(.9) brightness(.85) hue-rotate(-8deg)}
+@keyframes kenburns{from{transform:scale(1.04)}to{transform:scale(1.14) translateY(-1.5%)}}
+.shade{position:absolute;inset:0;z-index:0}
+.front .shade{background:linear-gradient(180deg,rgba(8,5,3,.22) 0%,rgba(8,5,3,.32) 18%,rgba(8,5,3,.05) 40%,rgba(8,5,3,.18) 58%,rgba(8,5,3,.55) 78%,rgba(8,5,3,.45) 100%)}
+.back .shade{background:linear-gradient(180deg,rgba(12,7,3,.82) 0%,rgba(12,7,3,.74) 40%,rgba(12,7,3,.84) 75%,rgba(10,6,3,.92) 100%)}
+.bokeh{position:absolute;inset:0;overflow:hidden;z-index:0}
+.bokeh i{position:absolute;border-radius:50%;filter:blur(2.4cqw);opacity:.0;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,190,110,.35),rgba(255,160,70,0) 70%);
+  animation:glow 9s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.9;transform:translateY(-3cqw)}}
+.curtain{position:absolute;left:0;right:0;top:0;height:78%;z-index:0;
+    -webkit-mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);mask:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)}
+.curtain::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,240,210,.18) 50%,transparent 100%);
+  background-size:100% 40%;background-repeat:no-repeat;animation:drip 6s linear infinite}
+@keyframes drip{from{background-position:0 -60%}to{background-position:0 180%}}
+.twinkle{position:absolute;width:1.1cqw;height:1.1cqw;border-radius:50%;background:#fff;
+  box-shadow:0 0 1.5cqw 0.4cqw rgba(255,240,200,.8);animation:tw 3.2s ease-in-out infinite;opacity:0;z-index:0}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+.vignette{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.65) 100%)}
+/* ---------- ondas doradas ---------- */
+.waves{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.waves .rib{animation:undulate 9s ease-in-out infinite;transform-box:fill-box}
+.waves .rib.br{animation-duration:11s;animation-delay:-4s}
+@keyframes undulate{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(.6px,.9px) rotate(1.2deg)}}
+.waves .run{stroke-dasharray:16 84;animation:run 5.5s linear infinite}
+.waves .run.b{animation-duration:7s;animation-delay:-3s}
+@keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+/* en el frente la foto ya trae las ondas: se mantienen visibles (zoom mínimo, sin viñeta en esas esquinas) */
+.front .waves{display:none}
+.front .photo{animation-name:kenburnsSoft;transform-origin:50% 45%}
+@keyframes kenburnsSoft{from{transform:scale(1)}to{transform:scale(1.035)}}
+.front .vignette{background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.45) 100%)}
+.dust{position:absolute;inset:0;z-index:2;pointer-events:none}
+.dust i{position:absolute;width:.7cqw;height:.7cqw;border-radius:50%;background:#fff7e0;opacity:0;
+  box-shadow:0 0 1.2cqw .3cqw rgba(255,214,140,.85);animation:tw 3.4s ease-in-out infinite}
+
+/* marco dorado fino */
+.frame{position:absolute;inset:4.2cqw;z-index:2;pointer-events:none;border:1px solid rgba(214,176,98,.75);border-radius:1px;
+  box-shadow:0 0 1.4cqw rgba(243,217,153,.18),inset 0 0 1.4cqw rgba(243,217,153,.08);
+  -webkit-mask:linear-gradient(140deg,transparent 0 17%,#000 25% 78%,transparent 86%);mask:linear-gradient(140deg,transparent 0 17%,#000 25% 78%,transparent 86%)}
+
+/* ---------- contenido ---------- */
+.inner{width:100%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.content{position:relative;z-index:3;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;
+  padding:10cqw 7cqw 0}
+.logo{display:block;width:44cqw;height:auto;filter:drop-shadow(0 .6cqw 1.6cqw rgba(0,0,0,.55))}
+.back .logo{width:48cqw}
+/* ---------- frente: arte final + nombre del invitado ---------- */
+.front .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block;
+  -webkit-user-drag:none;user-select:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* brillo que recorre el título dorado */
+.glint{position:absolute;left:18%;right:18%;top:17.5%;height:12.5%;z-index:2;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,232,180,.22) 50%,transparent 58%);background-size:300% 100%;
+  -webkit-mask:radial-gradient(closest-side,#000 60%,transparent);mask:radial-gradient(closest-side,#000 60%,transparent);
+  animation:glint 5.5s 2.4s ease-in-out infinite;background-position:130% 0}
+@keyframes glint{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}
+/* destellos tipo estrella sobre el título */
+.spark{position:absolute;width:9cqw;height:9cqw;margin:-4.5cqw 0 0 -4.5cqw;pointer-events:none;z-index:3;will-change:transform,opacity;
+  animation:spark 3.6s ease-in-out infinite}
+.spark::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 5%,rgba(255,236,190,.85) 10%,rgba(243,200,120,.25) 26%,transparent 50%)}
+.spark::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,246,220,.95) 50%,transparent) center/100% 1.5px no-repeat,
+             linear-gradient(0deg,transparent,rgba(255,246,220,.95) 50%,transparent) center/1.5px 70% no-repeat}
+.spark.s2{width:7cqw;height:7cqw;margin:-3.5cqw 0 0 -3.5cqw;animation-delay:-1.2s;animation-duration:4.2s}
+.spark.s3{width:10cqw;height:10cqw;margin:-5cqw 0 0 -5cqw;animation-delay:-2.4s;animation-duration:3.2s}
+.spark.s4{width:5cqw;height:5cqw;margin:-2.5cqw 0 0 -2.5cqw;animation-delay:-.6s;animation-duration:4.8s}
+@keyframes spark{0%,100%{opacity:.25;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+/* nombre: la línea dorada ya viene en el arte; el texto crece hacia arriba si ocupa dos líneas */
+.nameslot{position:absolute;left:5%;right:5%;bottom:28.2%;z-index:4;display:flex;justify-content:center;align-items:flex-end}
+.nameslot .name{font-family:"Bonheur Royale",cursive;font-size:8.8cqw;line-height:1.2;color:#fff;text-align:center;
+  text-wrap:balance;-webkit-text-stroke:.014em #fff;text-shadow:0 .3cqw 1cqw rgba(0,0,0,.65)}
+.nameslot .name em{font-style:normal}
+.ready .nameslot .name{animation:reveal 1.2s calc(1150ms + 500ms) cubic-bezier(.2,.8,.2,1) both}
+.nameslot .name{opacity:0;filter:blur(4px);transform:translateY(2cqw)}
+/* zona de la dirección: tocarla abre el mapa */
+.hit{position:absolute;left:30%;right:30%;top:83%;bottom:3%;z-index:5;background:none;border:0;border-radius:3cqw;-webkit-appearance:none;appearance:none}
+.hit:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+
+.chip{display:inline-flex;align-items:center;gap:1.4cqw;margin-top:2.6cqw;padding:1.5cqw 3.4cqw;border-radius:99px;
+  font-family:Montserrat,sans-serif;font-weight:500;font-size:2.45cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);text-decoration:none;
+  border:1px solid rgba(201,160,82,.6);background:rgba(20,14,9,.82)}
+.chip svg{width:3cqw;height:3cqw}
+button.chip{cursor:pointer;-webkit-appearance:none;appearance:none}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.acts .chip{margin-top:0;gap:8px;padding:9px 16px;font-size:11px}
+.acts .chip svg{width:14px;height:14px}
+.chip:focus-visible,.btn:focus-visible,.flip:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+
+/* reverso */
+.back .content{padding-top:15cqw}
+.who{margin-top:9cqw;font-family:"Bonheur Royale",cursive;font-size:9.4cqw;color:var(--gold-hi);line-height:1.1;text-wrap:balance;max-width:84cqw}
+.reserve{margin-top:3cqw;font-weight:700;font-size:4.1cqw;line-height:1.4}
+.hotel{margin-top:2.4cqw;font-family:"Pinyon Script",cursive;font-size:7.6cqw;line-height:1;color:#fff;white-space:nowrap;
+  text-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.6)}
+.back .rule{margin-top:4.6cqw;width:78%}
+.dates{margin-top:3.4cqw;font-weight:300;font-size:4.9cqw}
+.back .rule.two{margin-top:3.4cqw}
+.back .addr{margin-top:5.6cqw;font-size:3.35cqw;font-weight:300;color:#efe8db;max-width:76cqw}
+.go{margin-top:6cqw;display:flex;gap:3cqw;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:1.8cqw;min-width:34cqw;padding:3cqw 4cqw;border-radius:99px;
+  font-family:Montserrat,sans-serif;font-weight:700;font-size:3.1cqw;letter-spacing:.04em;text-decoration:none;
+  color:#1a1208;background:var(--foil);background-size:200% 100%;box-shadow:0 1cqw 3cqw -1cqw rgba(201,160,82,.6), inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.btn.ghost{background:rgba(20,18,16,.6);color:var(--gold-hi);border:1px solid rgba(201,160,82,.65);box-shadow:none}
+.btn:active,.chip:active{transform:scale(.96)}
+.btn svg{width:3.6cqw;height:3.6cqw}
+
+/* aparición escalonada */
+.rv{opacity:0;transform:translateY(2.4cqw);filter:blur(4px)}
+.ready .rv{animation:reveal 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0) * 120ms + 1150ms)}
+@keyframes reveal{to{opacity:1;transform:none;filter:none}}
+.ready .rule.rv{transform:scaleX(0)}
+.ready .rule.rv{animation-name:drawline}
+@keyframes drawline{to{opacity:1;transform:scaleX(1);filter:none}}
+
+
+/* ---------- hojas inferiores ---------- */
+.sheet{position:fixed;inset:0;z-index:40;visibility:hidden;pointer-events:none;transition:visibility 0s .5s}
+.sheet.open{visibility:visible;pointer-events:auto;transition:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(4,3,2,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .4s}
+.sheet.open .sheet-bg{opacity:1}
+body.sheet-on .spark,body.sheet-on .glint,body.sheet-on .dust i,body.sheet-on .twinkle,body.sheet-on .curtain::after,body.sheet-on #intro::before{animation-play-state:paused}
+.panel{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:92svh;overflow:auto;
+  padding:12px 22px calc(26px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;
+  background:linear-gradient(180deg,#1d150e,#0d0907 70%);border:1px solid rgba(201,160,82,.35);border-bottom:0;
+  box-shadow:0 -20px 60px rgba(0,0,0,.6);transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.9,.2,1)}
+.sheet.open .panel{transform:none}
+.grab{display:block;width:40px;height:4px;border-radius:2px;background:rgba(243,217,153,.35);margin:0 auto 14px}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,160,82,.4);
+  background:rgba(255,255,255,.03);color:#f3d999;display:grid;place-items:center;cursor:pointer}
+.x svg{width:16px;height:16px}
+.eyebrow{font:500 11px/1 Montserrat,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(243,217,153,.75)}
+.panel h2{font-family:"Pinyon Script",cursive;font-weight:400;font-size:40px;line-height:1.15;color:#fff;margin-top:8px}
+.meta{font:300 14px/1.5 Merriweather,serif;color:#e9e1d3;margin-top:4px}
+.map{position:relative;margin-top:16px;height:210px;border-radius:16px;overflow:hidden;border:1px solid rgba(201,160,82,.35);background:#15100b}
+.map::before{content:"Cargando mapa…";position:absolute;inset:0;display:grid;place-items:center;font:400 12px Montserrat,sans-serif;letter-spacing:.1em;color:rgba(243,217,153,.5)}
+.map iframe{position:relative}
+.map iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95) contrast(.95)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.col{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 10px;border-radius:14px;text-decoration:none;
+  font:600 13px/1.1 Montserrat,sans-serif;letter-spacing:.02em;color:#f3d999;border:1px solid rgba(201,160,82,.5);background:rgba(255,255,255,.03);
+  transition:transform .15s,background .2s}
+.sbtn:active{transform:scale(.97)}
+.sbtn.gold{color:#1a1208;border-color:transparent;background:var(--foil);box-shadow:0 8px 24px -10px rgba(201,160,82,.8)}
+.sbtn.wide{justify-content:flex-start;padding:16px 18px;font-size:14px}
+.sbtn svg{width:20px;height:20px;flex:none}
+.sbtn:focus-visible,.x:focus-visible{outline:2px solid #f3d999;outline-offset:2px}
+.note{margin-top:14px;font:400 12px/1.5 Montserrat,sans-serif;color:rgba(244,237,225,.5);text-align:center}
+.note b{color:rgba(243,217,153,.85);font-weight:600}
+.note a{color:var(--gold-hi);text-underline-offset:3px}
+/* hojas: cabecera con el logo oficial de BOA */
+.panel::before{content:"";position:absolute;left:14%;right:14%;top:0;height:1px;background:linear-gradient(90deg,transparent,#f3d999,transparent)}
+.panel::after{content:"";position:absolute;left:50%;top:-40px;width:320px;height:220px;margin-left:-160px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(243,217,153,.13),transparent);z-index:0}
+.panel>*{position:relative;z-index:1}
+.head{text-align:center;padding:2px 34px 0}
+.head h2{margin-top:6px;font-size:clamp(28px,8.6vw,40px);white-space:nowrap}
+.boa{display:block;margin:16px auto 2px;width:min(60%,250px)}
+.boa img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 16px rgba(243,217,153,.25)) drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.sdiv{display:flex;align-items:center;gap:10px;width:64%;margin:14px auto 0;color:var(--gold-hi)}
+.sdiv::before,.sdiv::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.sdiv::after{background:linear-gradient(270deg,transparent,var(--gold))}
+.sdiv svg{width:15px;height:15px;flex:none}
+.head .meta{margin-top:10px}
+/* boleto de la fecha */
+.ticket{display:grid;grid-template-columns:92px 1fr;margin-top:18px;border:1px solid rgba(201,160,82,.45);border-radius:18px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(201,160,82,.12),rgba(255,255,255,.02) 60%);box-shadow:0 14px 40px -18px rgba(0,0,0,.9)}
+.tk-date{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0;color:#1a1208;
+  background:linear-gradient(160deg,#fff1c4 0%,#e8c97e 30%,#c9a052 65%,#9b7533 100%)}
+.tk-m{font:700 11px/1 Montserrat,sans-serif;letter-spacing:.32em;margin-right:-.32em}
+.tk-d{font:italic 600 52px/1 "Cormorant Garamond",serif;margin:2px 0}
+.tk-w{font:700 9px/1 Montserrat,sans-serif;letter-spacing:.24em;margin-right:-.24em}
+.tk-info{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 14px;
+  border-left:1px dashed rgba(201,160,82,.5)}
+.tk-info::before,.tk-info::after{content:"";position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:#140e09;border:1px solid rgba(201,160,82,.45)}
+.tk-info::before{top:-9px}.tk-info::after{bottom:-9px}
+.tk-info img{width:min(80%,190px);height:auto;filter:drop-shadow(0 0 10px rgba(243,217,153,.2))}
+.tk-time{font:300 13px/1.3 Merriweather,serif;color:#e9e1d3}
+.tk-time b{font-weight:700;color:#fff}
+
+/* ---------- controles bajo la tarjeta ---------- */
+.controls{position:relative;z-index:2;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0}
+.opened .controls{animation:fadeup .8s 2.6s ease forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.flip{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:99px;cursor:pointer;
+  font:500 13px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);
+  background:rgba(201,160,82,.08);border:1px solid rgba(201,160,82,.45);transition:background .25s,transform .2s}
+.flip:hover{background:rgba(201,160,82,.16)}
+.flip:active{transform:scale(.96)}
+.flip svg{width:18px;height:18px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.flip.turned svg{transform:rotate(180deg)}
+.hint{font:400 11px/1.4 Montserrat,sans-serif;letter-spacing:.08em;color:rgba(244,237,225,.5)}
+.dots{display:flex;gap:8px}
+body.no-hotel .back,body.no-hotel .flip,body.no-hotel .dots,body.no-hotel .hint{display:none}
+body.no-hotel .stage{cursor:default}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(201,160,82,.3);transition:all .4s}
+.dots i.on{background:var(--gold-hi);width:18px;border-radius:3px}
+
+@media (max-height:560px){ .controls{margin-top:16px} .hint{display:none} }
+@media (prefers-reduced-motion:reduce){
+  .rise,.photo,.bokeh i,.curtain::after,.twinkle,.title,.waves *,.dust i,.spark,.glint{animation:none!important}
+  .nameslot .name{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+  .waves .run{display:none}
+  .bokeh i{opacity:.6}.twinkle{opacity:.6}
+  .rv,.ready .rv{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+  .controls,.rise,.shadow{animation:none!important;opacity:1!important;visibility:visible!important}
+  #intro *{animation-duration:.01s!important;animation-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div id="intro" role="dialog" aria-label="Invitación">
+  <img class="il" src="/assets/logo-mcspine.svg" alt="MC SPINE">
+  <div class="ir"></div>
+  <div class="ik">Tienes una invitación</div>
+  <div class="in" id="introName"></div>
+  <button class="ib" id="openBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+    Abrir invitación
+  </button>
+</div>
+
+<main class="stage" id="stage" aria-label="Invitación. Desliza para girar la tarjeta.">
+  <div class="shadow" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="rise">
+  <div class="card" id="card">
+    <span class="edge l" aria-hidden="true"></span><span class="edge r" aria-hidden="true"></span>
+    <span class="edge t" aria-hidden="true"></span><span class="edge b" aria-hidden="true"></span>
+
+    <!-- ===== FRENTE · CENA ===== -->
+    <section class="face front" aria-label="Invitación a la cena">
+      <img class="art" src="/assets/frente-cena.jpg" alt="" draggable="false" decoding="async" fetchpriority="high">
+      <p class="sr">MC SPINE · Cena de Fin de Año. Gracias por su confianza y por formar parte de nuestra historia. Celebremos juntos un año de grandes experiencias y nuevos proyectos. Viernes 11 de diciembre, 7:00 pm. BOA Steakhouse, Mexico City. Goldsmith 66, Polanco, Polanco III Secc, Miguel Hidalgo, 11540 Ciudad de México, CDMX.</p>
+      <div class="glint"></div>
+      <i class="spark s1" style="left:30%;top:21.6%"></i>
+      <i class="spark s2" style="left:66%;top:20.9%"></i>
+      <i class="spark s3" style="left:63.5%;top:28.9%"></i>
+      <i class="spark s4" style="left:41%;top:26.4%"></i>
+      <div class="sheen"></div><div class="flash"></div>
+      <div class="nameslot"><div class="name" id="guestName"></div></div>
+      <button class="hit" type="button" data-open="sheetMap" aria-label="Ver ubicación de BOA Steakhouse"></button>
+    </section>
+
+    <!-- ===== REVERSO · HOTEL ===== -->
+    <section class="face back" aria-label="Reserva de hotel">
+      <div class="photo"></div><div class="shade"></div>
+      <div class="curtain"></div>
+      <div id="sparkles"></div>
+      <div class="vignette"></div>
+      <svg class="waves" viewBox="0 0 90 160" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gwB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6629" stop-opacity="0"/><stop offset=".35" stop-color="#e8c97e"/><stop offset=".6" stop-color="#fff1c4"/><stop offset="1" stop-color="#c9a052" stop-opacity=".2"/></linearGradient>
+          <filter id="glB" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".9"/></filter>
+        </defs>
+        <g class="rib tl" fill="none" stroke="url(#gwB)">
+          <g class="base">
+            <path d="M-4 27 C8 22 16 12 30 6 S48 -2 56 -4" stroke-width=".9" opacity=".9"/>
+            <path d="M-4 24 C9 19 18 9 32 4 S47 -2 52 -4" stroke-width=".35" opacity=".8"/>
+            <path d="M-4 30 C10 24 15 16 28 9 S46 0 60 -3" stroke-width=".25" opacity=".6"/>
+            <path d="M-4 21 C6 17 15 9 27 3 S40 -2 46 -4" stroke-width=".2" opacity=".5"/>
+            <path d="M-4 27 C8 22 16 12 30 6 S48 -2 56 -4" stroke-width="3" opacity=".35" filter="url(#glB)"/>
+          </g>
+          <path class="run" pathLength="100" d="M-4 16 C6 12 14 7 22 3 S32 -1 38 -3" stroke="#fff6dc" stroke-width=".7" filter="url(#glB)"/>
+        </g>
+        <g class="rib br" fill="none" stroke="url(#gwB)">
+          <g class="base">
+            <path d="M34 165 C50 160 62 150 72 141 S86 131 95 129" stroke-width=".9" opacity=".9"/>
+            <path d="M38 165 C52 161 64 152 74 144 S87 134 95 132" stroke-width=".35" opacity=".8"/>
+            <path d="M30 165 C46 158 58 147 70 138 S84 128 95 126" stroke-width=".25" opacity=".6"/>
+            <path d="M42 165 C56 162 66 155 76 147 S88 137 95 135" stroke-width=".2" opacity=".5"/>
+            <path d="M34 165 C50 160 62 150 72 141 S86 131 95 129" stroke-width="3" opacity=".35" filter="url(#glB)"/>
+          </g>
+          <path class="run b" pathLength="100" d="M40 164 C54 160 64 154 72 148 S84 140 95 137" stroke="#fff6dc" stroke-width=".7" filter="url(#glB)"/>
+        </g>
+      </svg>
+      <div class="dust" data-dust></div>
+      <div class="frame"></div>
+      <div class="sheen"></div><div class="flash"></div>
+      <div class="content"><div class="inner">
+        <img class="logo" src="/assets/logo-mcspine.svg" alt="MC SPINE">
+        <div class="who" id="guestBack"></div>
+        <p class="reserve">Tenemos una reserva a tu nombre en el</p>
+        <div class="hotel">Hotel Camino Real Polanco</div>
+        <div class="rule"></div>
+        <p class="dates">Del viernes 11 al sábado 12</p>
+        <div class="rule two"></div>
+        <p class="addr">Calzada General Mariano Escobedo 700, Anzures, 11590, Ciudad de México.</p>
+        <div class="go">
+          <a class="btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Camino%20Real%20Polanco%20M%C3%A9xico%2C%20Calz.%20Gral.%20Mariano%20Escobedo%20700%2C%20Anzures%2C%20Ciudad%20de%20M%C3%A9xico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Google Maps
+          </a>
+          <a class="btn ghost" target="_blank" rel="noopener"
+             href="https://waze.com/ul?q=Camino%20Real%20Polanco%20M%C3%A9xico%20Mariano%20Escobedo%20700&navigate=yes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
+            Waze
+          </a>
+        </div>
+      </div></div>
+    </section>
+  </div>
+  </div>
+</main>
+
+<div class="controls">
+  <div class="acts">
+    <button class="chip" type="button" data-open="sheetMap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Ubicación
+    </button>
+    <button class="chip" type="button" data-open="sheetCal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      Guardar en calendario
+    </button>
+  </div>
+  <button class="flip" id="flipBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>
+    <span id="flipLabel">Ver hospedaje</span>
+  </button>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
+  <p class="hint">Desliza la tarjeta para girarla</p>
+</div>
+
+
+<div class="sheet" id="sheetMap" aria-hidden="true">
+  <div class="sheet-bg" data-close></div>
+  <section class="panel" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+    <span class="grab" aria-hidden="true"></span>
+    <button class="x" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="head">
+      <p class="eyebrow">Ubicación de la cena</p>
+      <h2 id="mapTitle" class="boa"><img src="/assets/boa-logo.png" alt="BOA Steakhouse · Mexico City" width="800" height="256"></h2>
+      <div class="sdiv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+      <p class="meta">Goldsmith 66, Polanco III Secc, Miguel Hidalgo, 11540 Ciudad de México</p>
+    </div>
+    <div class="map"><iframe data-src="https://www.google.com/maps?q=BOA%20Steakhouse%2C%20Goldsmith%2066%2C%20Polanco%2C%20Ciudad%20de%20M%C3%A9xico&z=16&output=embed" title="Mapa de BOA Steakhouse" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="row">
+      <a class="sbtn gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BOA%20Steakhouse%20Goldsmith%2066%20Polanco%20Ciudad%20de%20M%C3%A9xico">Google Maps</a>
+      <a class="sbtn" target="_blank" rel="noopener" href="https://waze.com/ul?q=BOA%20Steakhouse%20Goldsmith%2066%20Polanco&navigate=yes">Waze</a>
+      <a class="sbtn" target="_blank" rel="noopener" href="https://maps.apple.com/?q=BOA%20Steakhouse&address=Goldsmith%2066%2C%20Polanco%2C%2011540%20Ciudad%20de%20M%C3%A9xico">Apple Maps</a>
+    </div>
+  </section>
+</div>
+
+<div class="sheet" id="sheetCal" aria-hidden="true">
+  <div class="sheet-bg" data-close></div>
+  <section class="panel" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+    <span class="grab" aria-hidden="true"></span>
+    <button class="x" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="head">
+      <p class="eyebrow">Guardar la fecha</p>
+      <h2 id="calTitle">Cena de Fin de Año</h2>
+    </div>
+    <div class="ticket">
+      <div class="tk-date"><span class="tk-m">DIC</span><span class="tk-d">11</span><span class="tk-w">VIERNES</span></div>
+      <div class="tk-info">
+        <img src="/assets/boa-logo.png" alt="BOA Steakhouse · Mexico City" width="800" height="256">
+        <p class="tk-time"><b>7:00 pm</b> · Polanco, CDMX</p>
+      </div>
+    </div>
+    <div class="col">
+      <a class="sbtn gold wide" id="ical" href="/cena-mcspine.ics">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3.1-1.5z"/></svg>
+        iPhone · Calendario de Apple
+      </a>
+      <a class="sbtn wide" id="gcal" target="_blank" rel="noopener" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Google Calendar
+      </a>
+      <a class="sbtn wide" id="ocal" target="_blank" rel="noopener" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+        Outlook
+      </a>
+    </div>
+    <p class="note" id="calNote">Se agregan recordatorios un día antes y dos horas antes.</p>
+  </section>
+</div>
+
+<script src="/invitados.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+
+  /* ---------- invitado ---------- */
+  const params = new URLSearchParams(location.search);
+  const slug = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '').replace(/\.html$/, '');
+  const key = (params.get('i') || params.get('d') || (slug !== 'index' ? slug : '')).toLowerCase();
+  const g = (window.INVITADOS || []).find(x => x.id === key);
+  // solo quien tiene reserva de hotel ve el reverso con el hospedaje
+  const hasHotel = !!(g && g.h);
+  if (!hasHotel) document.body.classList.add('no-hotel');
+  $('#stage').setAttribute('aria-label', hasHotel ? 'Invitación. Desliza para girar la tarjeta.' : 'Invitación a la cena');
+  const nameEl = $('#guestName'), backEl = $('#guestBack');
+  if (g) {
+    const full = g.t ? `${g.t} ${g.n}` : g.n, rich = g.t ? `<em>${g.t}</em> ${g.n}` : g.n;
+    nameEl.innerHTML = rich;
+    document.getElementById('introName').innerHTML = rich;
+    backEl.textContent = full;
+    document.title = `${full} · MC SPINE`;
+  } else {
+    nameEl.textContent = 'Querido Doctor';
+    document.getElementById('introName').textContent = 'Querido Doctor';
+    backEl.textContent = '';
+  }
+  // Ajusta el tamaño del nombre para que quepa en máx. 2 líneas
+  function fit(el, maxLines, startCqw, minCqw) {
+    if (!el.textContent) return;
+    let s = startCqw;
+    el.style.fontSize = s + 'cqw';
+    const lh = () => parseFloat(getComputedStyle(el).lineHeight);
+    while (el.scrollHeight > lh() * maxLines + 2 && s > minCqw) { s -= .25; el.style.fontSize = s + 'cqw'; }
+  }
+  // Si en algún teléfono el contenido no cabe, se escala completo para que nunca se corte
+  function fitFace(face, reserve) {
+    const content = face.querySelector('.content'), inner = face.querySelector('.inner');
+    inner.style.transform = '';
+    const pad = parseFloat(getComputedStyle(content).paddingTop);
+    const avail = face.clientHeight - pad - face.clientWidth * reserve;
+    const k = Math.min(1, avail / inner.scrollHeight);
+    if (k < 1) inner.style.transform = `scale(${k})`;
+  }
+  const doFit = () => {
+    fit(nameEl, 1, 8.8, 6.8); if (nameEl.scrollHeight > parseFloat(getComputedStyle(nameEl).lineHeight) + 2) fit(nameEl, 2, 7.8, 6.2); fit(backEl, 2, 9.4, 6.6);
+    fitFace(document.querySelector('.back'), .10);
+  };
+
+  /* ---------- decoraciones ---------- */
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const bokeh = $('#bokeh');
+  if (bokeh) for (let i = 0; i < 7; i++) {
+    const s = rnd(10, 26), el = document.createElement('i');
+    el.style.cssText = `width:${s}cqw;height:${s}cqw;left:${rnd(-8, 92)}%;top:${rnd(18, 80)}%;animation-delay:${rnd(-9, 0)}s;animation-duration:${rnd(7, 12)}s`;
+    bokeh.appendChild(el);
+  }
+  const sp = $('#sparkles');
+  for (let i = 0; i < 16; i++) {
+    const el = document.createElement('span'); el.className = 'twinkle';
+    el.style.cssText = `left:${rnd(4, 96)}%;top:${rnd(6, 60)}%;animation-delay:${rnd(-3, 0)}s;animation-duration:${rnd(2.4, 4.5)}s;transform:scale(${rnd(.4, 1)})`;
+    sp.appendChild(el);
+  }
+  // polvo dorado que brilla a lo largo de las ondas (arriba-izquierda y abajo-derecha)
+  document.querySelectorAll('[data-dust]').forEach(box => {
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement('i'), tl = i % 2 === 0, u = Math.random();
+      const x = tl ? u * 55 : 40 + u * 60, y = tl ? (1 - u) * 18 + rnd(-4, 6) : 100 - (u * 20) + rnd(-5, 3);
+      el.style.cssText = `left:${x}%;top:${y}%;animation-delay:${rnd(-3.4, 0)}s;animation-duration:${rnd(2.2, 4.6)}s;transform:scale(${rnd(.4, 1.3)})`;
+      box.appendChild(el);
+    }
+  });
+
+  /* ---------- confeti dorado de fondo ---------- */
+  // Se dibujan sprites ya pintados (sin shadowBlur, que es lo más caro en iPhone) y el bucle
+  // se detiene cuando la página está oculta o hay una hoja abierta.
+  const cv = $('#sky'), cx = cv.getContext('2d');
+  let W = 0, H = 0, DPR = 1, parts = [], skyRaf = 0;
+  const resize = () => { DPR = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cv.width = W * DPR | 0; cv.height = H * DPR | 0; cx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+  resize();
+  let rzT = 0, lastW = innerWidth, lastH = innerHeight;
+  addEventListener('resize', () => {
+    clearTimeout(rzT);
+    rzT = setTimeout(() => {
+      // en iPhone la barra de Safari cambia la altura al desplazarse: solo se recalcula si el cambio es real
+      if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return;
+      lastW = innerWidth; lastH = innerHeight; resize(); doFit();
+    }, 150);
+  });
+  const golds = ['#f3d999', '#c9a052', '#e8c97e', '#fff1c4', '#a67c35'];
+  const sprite = (c, star) => {
+    const k = 2, S = 24, o = document.createElement('canvas'); o.width = o.height = S * k;
+    const g = o.getContext('2d'); g.scale(k, k); g.translate(S / 2, S / 2); g.fillStyle = c;
+    if (star) { g.beginPath(); for (let j = 0; j < 10; j++) { const a = j * Math.PI / 5, rr = j % 2 ? 2.2 : 5.5; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.fill(); }
+    else { g.shadowColor = 'rgba(255,214,140,.9)'; g.shadowBlur = 6; g.beginPath(); g.arc(0, 0, 2.2, 0, 6.283); g.fill(); }
+    return o;
+  };
+  const dotImgs = golds.map(c => sprite(c, false)), starImgs = golds.map(c => sprite(c, true));
+  const spawn = (burst) => {
+    const a = rnd(-Math.PI * .95, -Math.PI * .05), sp = rnd(5, 15), ci = (Math.random() * golds.length) | 0, star = Math.random() < .18;
+    return {
+      x: burst ? W / 2 + rnd(-60, 60) : rnd(0, W), y: burst ? H * .42 + rnd(-40, 40) : rnd(-H, -10),
+      vx: burst ? Math.cos(a) * sp : rnd(-.3, .3), vy: burst ? Math.sin(a) * sp : rnd(.4, 1.2),
+      s: rnd(.7, 1.4), r: rnd(0, 6.28), vr: rnd(-.12, .12), t: rnd(0, 6.28), img: star ? starImgs[ci] : dotImgs[ci], burst
+    };
+  };
+  const skyActive = () => !reduce && !document.hidden && !document.body.classList.contains('sheet-on');
+  function sky() {
+    if (!skyActive()) { skyRaf = 0; return; }
+    cx.clearRect(0, 0, W, H);
+    cx.globalAlpha = .85;
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.t += .03; p.r += p.vr;
+      if (p.burst) { p.vy += .2; p.vx *= .97; p.vy = Math.min(p.vy, 2.2); }
+      p.x += p.vx + Math.sin(p.t) * .4; p.y += p.vy;
+      if (p.y > H + 20) { if (p.burst) { parts.splice(i, 1); continue; } Object.assign(p, spawn(false)); }
+      const c = Math.cos(p.r) * p.s, sn = Math.sin(p.r) * p.s, fy = Math.cos(p.t * 2);
+      cx.setTransform(DPR * c, DPR * sn, -DPR * sn * fy, DPR * c * fy, DPR * p.x, DPR * p.y);
+      cx.drawImage(p.img, -12, -12, 24, 24);
+    }
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    skyRaf = requestAnimationFrame(sky);
+  }
+  const wakeSky = () => { if (!skyRaf && skyActive()) skyRaf = requestAnimationFrame(sky); };
+  if (!reduce) { for (let i = 0; i < 30; i++) { const p = spawn(false); p.y = rnd(-H, H); parts.push(p); } wakeSky(); }
+
+  /* ---------- giro 3D ---------- */
+  const stage = $('#stage'), card = $('#card'), flipBtn = $('#flipBtn'), flipLabel = $('#flipLabel');
+  const dots = document.querySelectorAll('.dots i');
+  let angle = 0, lift = 0, roll = 0, tween = null, target = 0, vel = 0, dragging = false, tiltX = 0, tiltY = 0, tx = 0, ty = 0;
+  let startX = 0, startAngle = 0, lastX = 0, lastT = 0, moved = false, pid = null, t0 = performance.now(), dragEndAt = 0, cardRaf = 0;
+  const prev = {};
+  // solo escribe una propiedad CSS si cambió: evita recalcular estilos de toda la tarjeta en cada cuadro
+  const setVar = (el, k, v) => { if (prev[k] !== v) { prev[k] = v; el.style.setProperty(k, v); } };
+
+  const cardActive = () => !document.hidden && !document.body.classList.contains('sheet-on');
+  function render(now) {
+    if (!cardActive()) { cardRaf = 0; return; }
+    if (tween) {
+      // giro de entrada: dos vueltas que desaceleran hasta quedar de frente
+      const p = Math.min(1, (now - tween.t) / tween.d), e = 1 - Math.pow(1 - p, 4);
+      angle = tween.from * (1 - e); vel = 0;
+      if (p >= 1) tween = null;
+    } else if (!dragging) {
+      // resorte hacia el lado más cercano
+      // resorte con un pequeño rebote al asentarse
+      const k = 0.06, damp = 0.84;
+      vel = (vel + (target - angle) * k) * damp;
+      angle += vel;
+    }
+    tiltX += (tx - tiltX) * .08; tiltY += (ty - tiltY) * .08;
+    const idle = reduce ? 0 : Math.sin((now - t0) / 1600) * 2.2;
+    const idleY = reduce ? 0 : Math.cos((now - t0) / 2100) * 3;
+    const ry = angle + tiltY + idleY, rad = ry * Math.PI / 180;
+    // al girar la tarjeta se acerca, se inclina con la velocidad y luego vuelve a su sitio
+    const edge = Math.abs(Math.sin(rad));
+    lift += (((dragging ? 28 : 0) + edge * 70) - lift) * .18;
+    roll += ((Math.max(-5, Math.min(5, -vel * .35))) - roll) * .15;
+    const tf = `translateZ(${lift.toFixed(1)}px) rotateX(${(tiltX + idle).toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${roll.toFixed(2)}deg)`;
+    if (prev.tf !== tf) { prev.tf = tf; card.style.transform = tf; }
+    const norm = ((angle % 360) + 360) % 360;
+    const onBack = norm > 90 && norm < 270;
+    if (prev.back !== onBack) { prev.back = onBack; card.classList.toggle('on-back', onBack); }
+    // luz: reflejo dorado que recorre la cara según el ángulo y la inclinación
+    const rel = ((((ry + 90) % 180) + 180) % 180) - 90; // -90..90 respecto a la cara visible
+    setVar(card, '--sx', Math.round(rel / 90 * 75) + '%');
+    setVar(card, '--sy', Math.round(-tiltX * 2.2) + '%');
+    setVar(card, '--so', (.45 + edge * .9).toFixed(2));
+    setVar(card, '--dim', (edge * edge * .6).toFixed(2));
+    setVar(stage, '--shS', (1 - lift / 260).toFixed(2));
+    setVar(stage, '--shO', (1 - lift / 160).toFixed(2));
+    cardRaf = requestAnimationFrame(render);
+  }
+  const wakeCard = () => { if (!cardRaf && cardActive()) cardRaf = requestAnimationFrame(render); };
+  wakeCard();
+  document.addEventListener('visibilitychange', () => { wakeCard(); wakeSky(); });
+
+  function setSide(t) {
+    if (!hasHotel) t = 0;
+    target = t;
+    const back = (((t % 360) + 360) % 360) === 180;
+    flipLabel.textContent = back ? 'Ver cena' : 'Ver hospedaje';
+    flipBtn.classList.toggle('turned', back);
+    dots[0].classList.toggle('on', !back); dots[1].classList.toggle('on', back);
+    if (hasHotel) stage.setAttribute('aria-label', back ? 'Reverso: reserva de hotel' : 'Frente: invitación a la cena');
+  }
+  flipBtn.addEventListener('click', () => { vel += 0; setSide(Math.round(target / 180) * 180 + 180); if (navigator.vibrate) navigator.vibrate(8); });
+  addEventListener('keydown', e => {
+    if (document.querySelector('.sheet.open')) return;
+    if (e.key === 'ArrowRight') setSide(Math.round(target / 180) * 180 + 180);
+    if (e.key === 'ArrowLeft') setSide(Math.round(target / 180) * 180 - 180);
+  });
+
+  const overBtn = e => {
+    const face = card.classList.contains('on-back') ? card.querySelector('.back') : card.querySelector('.front');
+    const on = [...face.querySelectorAll('a,button')].some(el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left - 8 && e.clientX <= r.right + 8 && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8; });
+    stage.classList.toggle('on-btn', on); return on;
+  };
+  stage.addEventListener('pointerdown', e => {
+    if (!hasHotel) return; // sin reverso: la tarjeta no se arrastra
+    pid = e.pointerId; startX = lastX = e.clientX; lastT = performance.now(); startAngle = angle; moved = false;
+  });
+  stage.addEventListener('pointermove', e => {
+    if (pid !== e.pointerId) {
+      if (e.pointerType === 'mouse' && !dragging && !overBtn(e)) { // inclinación con el ratón
+        const r = stage.getBoundingClientRect();
+        ty = ((e.clientX - r.left) / r.width - .5) * 14; tx = -((e.clientY - r.top) / r.height - .5) * 12;
+      }
+      return;
+    }
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 6) { moved = true; dragging = true; stage.classList.add('dragging'); stage.setPointerCapture(pid); }
+    if (moved) {
+      const now = performance.now();
+      angle = startAngle + dx * (180 / Math.max(stage.clientWidth * 1.1, 260));
+      vel = (e.clientX - lastX) / Math.max(now - lastT, 1) * 16 * (180 / Math.max(stage.clientWidth * 1.1, 260));
+      lastX = e.clientX; lastT = now;
+    }
+  });
+  const end = e => {
+    if (pid !== e.pointerId) return;
+    pid = null;
+    if (moved) {
+      moved = false; dragEndAt = performance.now();
+      dragging = false; stage.classList.remove('dragging');
+      // un empujón fuerte da varias vueltas (máx. 3 medias vueltas)
+      const proj = angle + Math.max(-540, Math.min(540, vel * 11));
+      setSide(Math.round(proj / 180) * 180);
+      if (navigator.vibrate) navigator.vibrate(8);
+    }
+  };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !dragging) { tx = ty = 0; } });
+  // tras soltar un arrastre, el navegador puede disparar un clic: se ignora solo ese (≤350 ms)
+  document.addEventListener('click', e => { if (performance.now() - dragEndAt < 350) { e.preventDefault(); e.stopPropagation(); } }, true);
+  // tocar la tarjeta (fuera de los botones) también la gira
+  // Clic en la tarjeta: algunos navegadores de escritorio (Safari, Firefox) no detectan bien
+  // los botones dentro de elementos girados en 3D, así que buscamos el botón por coordenadas.
+  document.addEventListener('click', e => {
+    if (!document.body.classList.contains('opened') || e.target.closest('.sheet, .controls, #intro')) return;
+    const sr = stage.getBoundingClientRect();
+    if (e.clientX < sr.left || e.clientX > sr.right || e.clientY < sr.top || e.clientY > sr.bottom) return;
+    const face = card.classList.contains('on-back') ? card.querySelector('.back') : card.querySelector('.front');
+    const own = e.target.closest('a,button');
+    if (own && face.contains(own)) return; // el navegador ya lo resolvió bien
+    const hit = [...face.querySelectorAll('a,button')].find(el => {
+      const r = el.getBoundingClientRect();
+      return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    });
+    e.preventDefault();
+    if (hit) { hit.click(); return; }
+    setSide(Math.round(target / 180) * 180 + 180); if (navigator.vibrate) navigator.vibrate(8);
+  });
+  // destello periódico sobre la cara visible
+  const shine = () => { card.classList.remove('shine'); void card.offsetWidth; card.classList.add('shine'); };
+  if (!reduce) setInterval(() => { if (document.body.classList.contains('landed') && !dragging) shine(); }, 6500);
+
+  /* ---------- ubicación y calendario ---------- */
+  const EV = {
+    title: 'Cena de fin de año · MC SPINE',
+    loc: 'BOA Steakhouse, Goldsmith 66, Polanco III Secc, Miguel Hidalgo, 11540 Ciudad de México',
+    details: 'Gracias por su confianza y por formar parte de nuestra historia. Celebremos juntos un año de grandes experiencias y nuevos proyectos.\n\n' +
+      (hasHotel ? 'Hospedaje: Hotel Camino Real Polanco, del viernes 11 al sábado 12.\nCalzada General Mariano Escobedo 700, Anzures, 11590, CDMX.\n\n' : '') + location.href
+  };
+  $('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + encodeURIComponent(EV.title) + '&dates=20261212T010000Z/20261212T053000Z' +
+    '&ctz=America/Mexico_City&location=' + encodeURIComponent(EV.loc) + '&details=' + encodeURIComponent(EV.details);
+  $('#ocal').href = 'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent' +
+    '&subject=' + encodeURIComponent(EV.title) + '&startdt=2026-12-11T19:00:00-06:00&enddt=2026-12-11T23:30:00-06:00' +
+    '&location=' + encodeURIComponent(EV.loc) + '&body=' + encodeURIComponent(EV.details.replace(/\n/g, '<br>'));
+  // iPhone: Safari abre el .ics y muestra "Agregar al calendario". Los navegadores internos
+  // (WhatsApp, Instagram, Facebook, Chrome/Firefox de iOS) no abren .ics: ahí se usa webcal://,
+  // que iOS entrega directo a la app Calendario.
+  (() => {
+    const ua = navigator.userAgent;
+    const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const ics = location.origin.startsWith('http') ? location.origin + '/cena-mcspine.ics' : 'https://mcspine-cena-2026.vercel.app/cena-mcspine.ics';
+    const webcal = ics.replace(/^https?:/, 'webcal:');
+    const ical = $('#ical'), note = $('#calNote');
+    if (!iOS) { ical.setAttribute('download', 'cena-mcspine.ics'); ical.lastChild.textContent = ' Calendario de Apple / archivo .ics'; return; }
+    const inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|Snapchat|Twitter|LinkedInApp|CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|GSA\//.test(ua);
+    if (inApp) {
+      // Instagram/Facebook/Chrome iOS no abren .ics: webcal:// pasa directo a la app Calendario
+      ical.href = webcal;
+      note.innerHTML = 'Se abrirá la app Calendario.<br>Para guardarlo como evento con recordatorios, abre la invitación en <b>Safari</b> (menú ••• → Abrir en Safari).';
+    } else {
+      note.innerHTML = 'Toca <b>Agregar</b> en la ventana del calendario. Incluye recordatorios un día antes y dos horas antes.<br>¿No se abrió? <a href="' + webcal + '">Abrir en la app Calendario</a>.';
+    }
+  })();
+  let lastFocus = null;
+  function openSheet(id) {
+    const sh = document.getElementById(id); lastFocus = document.activeElement;
+    const fr = sh.querySelector('iframe[data-src]'); if (fr) setTimeout(() => { fr.src = fr.dataset.src; fr.removeAttribute('data-src'); }, 520);
+    sh.classList.add('open'); sh.setAttribute('aria-hidden', 'false'); document.body.classList.add('sheet-on');
+    setTimeout(() => sh.querySelector('.x').focus(), 60);
+  }
+  function closeSheets() {
+    document.querySelectorAll('.sheet.open').forEach(sh => { sh.classList.remove('open'); sh.setAttribute('aria-hidden', 'true'); });
+    document.body.classList.remove('sheet-on'); wakeCard(); wakeSky();
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openSheet(b.dataset.open); }));
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeSheets));
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
+  // deslizar la hoja hacia abajo la cierra
+  document.querySelectorAll('.panel').forEach(pn => {
+    let y0 = null, dy = 0;
+    pn.addEventListener('touchstart', e => { if (pn.scrollTop <= 0) { y0 = e.touches[0].clientY; dy = 0; pn.style.transition = 'none'; } }, { passive: true });
+    pn.addEventListener('touchmove', e => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); pn.style.transform = `translateY(${dy}px)`; }, { passive: true });
+    pn.addEventListener('touchend', () => { if (y0 == null) return; pn.style.transition = ''; pn.style.transform = ''; if (dy > 90) closeSheets(); y0 = null; });
+  });
+
+  // inclinación con el giroscopio (Android; iOS requiere permiso, se omite)
+  if (!reduce && window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+    addEventListener('deviceorientation', e => {
+      if (e.gamma == null || dragging) return;
+      ty = Math.max(-10, Math.min(10, e.gamma * .35));
+      tx = Math.max(-8, Math.min(8, (e.beta - 45) * -.25));
+    });
+  }
+
+  /* ---------- arranque ---------- */
+  const intro = document.getElementById('intro'), openBtn = document.getElementById('openBtn');
+  let opened = false;
+  function openInvite() {
+    if (opened) return; opened = true;
+    if (navigator.vibrate) navigator.vibrate(12);
+    intro.classList.add('out');
+    setTimeout(() => intro.remove(), 1100);
+    doFit();
+    if (!reduce && hasHotel) tween = { from: -720, t: performance.now() + 250, d: 2300 }, angle = -720;
+    document.body.classList.add('opened', 'ready');
+    // al aterrizar: destello dorado y lluvia de confeti
+    setTimeout(() => {
+      document.body.classList.add('landed'); shine();
+      if (!reduce) { for (let i = 0; i < 110; i++) parts.push(spawn(true)); wakeSky(); }
+      if (navigator.vibrate) navigator.vibrate([6, 40, 6]);
+    }, reduce ? 0 : 1900);
+  }
+  openBtn.addEventListener('click', openInvite);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(doFit);
+})();
+</script>
+</body>
+</html>

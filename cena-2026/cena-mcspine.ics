@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MC SPINE//Cena de Fin de Año 2026//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:MC SPINE · Cena de Fin de Año
+X-WR-TIMEZONE:America/Mexico_City
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:cena-fin-de-ano-2026@mcspine-cena-2026.vercel.app
+DTSTAMP:20261203T230000Z
+SEQUENCE:2
+DTSTART:20261212T010000Z
+DTEND:20261212T053000Z
+SUMMARY:Cena de Fin de Año · MC SPINE
+LOCATION:BOA Steakhouse\, Goldsmith 66\, Polanco III Secc\, Miguel Hidalgo
+ \, 11540 Ciudad de México\, CDMX
+GEO:19.4319;-99.1960
+DESCRIPTION:Gracias por su confianza y por formar parte de nuestra historia
+ . Celebremos juntos un año de grandes experiencias y nuevos proyectos.\n
+ \nBOA Steakhouse · Viernes 11 de diciembre · 7:00 pm\nGoldsmith 66\, Pol
+ anco III Secc\, Miguel Hidalgo\, 11540 Ciudad de México\n\nhttps://mcspin
+ e-cena-2026.vercel.app
+URL:https://mcspine-cena-2026.vercel.app
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana: Cena de Fin de Año MC SPINE
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cena MC SPINE en 2 horas · BOA Steakhouse
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

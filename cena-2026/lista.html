@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Enlaces de invitación · MC SPINE</title>
+<link href="https://fonts.googleapis.com/css2?family=Bonheur+Royale&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b0907;--gold:#c9a052;--gold-hi:#f3d999;--ivory:#f4ede1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--ivory);font-family:Montserrat,sans-serif;padding:32px 16px 60px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-family:"Bonheur Royale",cursive;font-weight:400;font-size:50px;line-height:1.1;color:var(--gold-hi)}
+p.sub{font-size:13px;color:rgba(244,237,225,.6);margin:6px 0 20px;line-height:1.5}
+input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(201,160,82,.4);background:#15110d;color:var(--ivory);font:inherit;margin-bottom:16px}
+input:focus{outline:2px solid var(--gold-hi);outline-offset:1px}
+ol{list-style:none;border-top:1px solid rgba(201,160,82,.2)}
+li{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid rgba(201,160,82,.2)}
+.n{flex:1;font-size:14px;line-height:1.3}
+.n small{display:block;color:rgba(244,237,225,.45);font-size:11px;margin-top:2px;word-break:break-all}
+.n b{color:var(--gold-hi);font-weight:500}
+a,button{font:500 12px Montserrat,sans-serif;padding:8px 12px;border-radius:99px;border:1px solid rgba(201,160,82,.5);background:none;color:var(--gold-hi);cursor:pointer;text-decoration:none;white-space:nowrap}
+a.wa{background:var(--gold);color:#1a1208;border-color:var(--gold)}
+button.ok{background:rgba(201,160,82,.2)}
+li[hidden]{display:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar button.f{padding:7px 12px}
+.bar button.f.on{background:var(--gold);color:#1a1208;border-color:var(--gold)}
+.count{font-size:12px;color:rgba(244,237,225,.55);margin:0 0 10px}
+.tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:600;letter-spacing:.06em;vertical-align:2px;
+  background:rgba(201,160,82,.18);color:var(--gold-hi);border:1px solid rgba(201,160,82,.45)}
+.empty{padding:20px 2px;font-size:13px;color:rgba(244,237,225,.55)}
+@media (max-width:520px){li{flex-wrap:wrap}.n{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Enlaces de invitación</h1>
+  <p class="sub">Cada enlace abre la tarjeta con el nombre de esa persona. Envíalo por WhatsApp o copia el enlace.</p>
+  <input id="q" type="search" placeholder="Buscar invitado…" aria-label="Buscar invitado" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <div class="bar" role="group" aria-label="Filtrar">
+    <button type="button" class="f on" data-f="all">Todos</button>
+    <button type="button" class="f" data-f="h">Con hospedaje</button>
+    <button type="button" class="f" data-f="n">Sin hospedaje</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ol id="list"></ol>
+  <p class="empty" id="empty" hidden>No hay invitados con ese nombre.</p>
+</div>
+<script src="/invitados.js"></script>
+<script>
+const base = location.origin.startsWith('http') ? location.origin : 'https://mcspine-cena-2026.vercel.app';
+const list = document.getElementById('list');
+const full = g => g.t ? `${g.t} ${g.n}` : g.n;
+const fold = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const msg = (g, url) => `${full(g)}:\n\nMC SPINE tiene el gusto de invitarle a nuestra cena de fin de año, el viernes 11 de diciembre a las 7:00 p.m. en BOA Steakhouse.\n\nAquí está su invitación${g.h ? ' (gírela para ver los datos de su hotel)' : ''}:\n${url}`;
+INVITADOS.forEach(g => {
+  const url = new URL('/' + g.id, base);
+  const li = document.createElement('li');
+  li.dataset.q = fold(full(g) + ' ' + g.id.replace(/-/g, ' '));
+  li.dataset.h = g.h ? 'h' : 'n';
+  li.innerHTML = `<div class="n">${g.t ? `<b>${g.t}</b> ` : ''}${g.n}${g.h ? '<span class="tag">HOSPEDAJE</span>' : ''}<small>${url}</small></div>
+    <a href="${url}" target="_blank" rel="noopener">Abrir</a>
+    <button type="button">Copiar enlace</button>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg(g, url))}">WhatsApp</a>`;
+  const btn = li.querySelector('button');
+  btn.onclick = async () => {
+    try { await navigator.clipboard.writeText(url.href); btn.textContent = 'Copiado'; btn.classList.add('ok'); }
+    catch { prompt('Copia el enlace:', url.href); }
+    setTimeout(() => { btn.textContent = 'Copiar enlace'; btn.classList.remove('ok'); }, 1600);
+  };
+  list.appendChild(li);
+});
+const q = document.getElementById('q'), count = document.getElementById('count'), empty = document.getElementById('empty');
+let mode = 'all';
+function apply() {
+  const words = fold(q.value).split(' ').filter(Boolean);
+  let n = 0;
+  list.querySelectorAll('li').forEach(li => {
+    const ok = (mode === 'all' || li.dataset.h === mode) && words.every(w => li.dataset.q.includes(w));
+    li.hidden = !ok; if (ok) n++;
+  });
+  count.textContent = `${n} de ${INVITADOS.length} invitados`;
+  empty.hidden = n > 0;
+}
+q.addEventListener('input', apply); q.addEventListener('search', apply);
+document.querySelectorAll('.bar .f').forEach(b => b.onclick = () => {
+  mode = b.dataset.f; document.querySelectorAll('.bar .f').forEach(x => x.classList.toggle('on', x === b)); apply();
+});
+apply();
+</script>
+</body>
+</html>
