@@ -223,7 +223,7 @@ button svg,a svg{pointer-events:none}
 @media (hover:hover){.play:hover{box-shadow:inset 0 0 0 1px rgba(243,217,153,.55),inset 0 0 5cqw rgba(243,217,153,.12)}}
 .pl-tag{position:absolute;left:3cqw;bottom:2.6cqw;display:inline-flex;align-items:center;gap:1.3cqw;padding:1.15cqw 2.4cqw 1.15cqw 1.4cqw;border-radius:99px;
   font:600 1.95cqw/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#fff3cf;
-  background:rgba(6,12,22,.45);border:1px solid rgba(243,217,153,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  background:rgba(6,12,22,.62);border:1px solid rgba(243,217,153,.5);
   opacity:0;transition:background .3s,border-color .3s}
 .ready .pl-tag{animation:reveal 1s 2.6s cubic-bezier(.2,.8,.2,1) forwards}
 .pl-tag i{position:relative;display:grid;place-items:center;width:3.3cqw;height:3.3cqw;border-radius:50%;background:var(--foil);color:#1a1208}
@@ -231,13 +231,18 @@ button svg,a svg{pointer-events:none}
 @keyframes pring{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.7)}}
 .pl-tag svg{width:1.7cqw;height:1.7cqw;margin-left:.25cqw}
 @media (hover:hover){.play:hover .pl-tag{background:rgba(6,12,22,.7);border-color:#f3d999}}
-/* reproductor: nace desde la pantalla del acuario y se expande a toda la tarjeta */
-.vid{position:absolute;inset:0;z-index:11;background:#000;visibility:hidden;
-  clip-path:inset(37.9% 23.5% 42.2% 3% round .6cqw);transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s .75s}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.card.video-on .vid{visibility:visible;clip-path:inset(0 0 0 0 round 3.2cqw);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
-.card.video-on .vid video{transform:none}
+/* reproductor: fundido limpio sobre la tarjeta (sin recortes animados, que en 3D dejan artefactos) */
+.vid{position:absolute;inset:0;z-index:11;background:#03060b;border-radius:3.2cqw;overflow:hidden;opacity:0;visibility:hidden;
+  transition:opacity .5s ease,visibility 0s .5s}
+.card.video-on .vid{opacity:1;visibility:visible;transition:opacity .5s ease}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s ease}
+.vid.live video{opacity:1}
+.vload{position:absolute;left:50%;top:50%;width:9cqw;height:9cqw;margin:-4.5cqw 0 0 -4.5cqw;border-radius:50%;
+  border:1.5px solid rgba(243,217,153,.18);border-top-color:#f3d999;animation:spin .9s linear infinite;transition:opacity .3s}
+.vid.live .vload{opacity:0;animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
 .card.video-on .pl-tag,.card.video-on .nameslot{visibility:hidden}
+.card.video-on .face::after{opacity:0}
 .vui{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s}
 .vid.ui .vui{opacity:1}
 .vid.ui .vui button{pointer-events:auto}
@@ -246,7 +251,7 @@ button svg,a svg{pointer-events:none}
 .vui::after{bottom:0;height:24%;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
 .vlabel{position:absolute;z-index:1;left:5cqw;top:5.4cqw;font:500 2cqw/1 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,217,153,.9)}
 .vbtn{position:absolute;z-index:2;width:8cqw;height:8cqw;border-radius:50%;display:grid;place-items:center;padding:0;-webkit-appearance:none;appearance:none;
-  color:#fff3cf;background:rgba(255,255,255,.08);border:1px solid rgba(243,217,153,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  color:#fff3cf;background:rgba(8,10,14,.5);border:1px solid rgba(243,217,153,.4)}
 .vbtn svg{width:3.4cqw;height:3.4cqw}
 .vbtn .off{display:none}.vbtn.alt .on{display:none}.vbtn.alt .off{display:block}
 .vclose{top:3.4cqw;right:3.4cqw}
@@ -430,9 +435,10 @@ body.no-hotel .stage{cursor:default}
         <span class="pl-tag"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></i>Ver video</span>
       </button>
       <div class="vid" id="vid" aria-hidden="true">
-        <video id="video" playsinline webkit-playsinline preload="none" poster="/assets/video-poster.jpg">
-          <source src="/assets/encanto.mp4" type="video/mp4">
+        <video id="video" playsinline webkit-playsinline preload="none" disableremoteplayback>
+          <source src="/assets/encanto-hd.mp4" type="video/mp4">
         </video>
+        <span class="vload" aria-hidden="true"></span>
         <div class="vui">
           <span class="vlabel">Encanto · Fuego &amp; Mar</span>
           <div class="vbar" id="vbar"><i></i></div>
@@ -710,7 +716,7 @@ body.no-hotel .stage{cursor:default}
   /* ---------- giro 3D ---------- */
   const stage = $('#stage'), card = $('#card'), flipBtn = $('#flipBtn'), flipLabel = $('#flipLabel');
   const dots = document.querySelectorAll('.dots i');
-  let angle = 0, lift = 0, roll = 0, tween = null, target = 0, vel = 0, dragging = false, tiltX = 0, tiltY = 0, tx = 0, ty = 0;
+  let videoOn = false, calm = 1, angle = 0, lift = 0, roll = 0, tween = null, target = 0, vel = 0, dragging = false, tiltX = 0, tiltY = 0, tx = 0, ty = 0;
   let startX = 0, startAngle = 0, lastX = 0, lastT = 0, moved = false, pid = null, t0 = performance.now(), dragEndAt = 0, cardRaf = 0;
   const prev = {};
   // solo escribe una propiedad CSS si cambió: evita recalcular estilos de toda la tarjeta en cada cuadro
@@ -732,14 +738,19 @@ body.no-hotel .stage{cursor:default}
       angle += vel;
     }
     tiltX += (tx - tiltX) * .08; tiltY += (ty - tiltY) * .08;
-    const idle = reduce ? 0 : Math.sin((now - t0) / 1600) * 2.2;
-    const idleY = reduce ? 0 : Math.cos((now - t0) / 2100) * 3;
+    // con video: el balanceo y la inclinación se apagan para que la imagen no se re-muestree en cada cuadro
+    calm += ((videoOn ? 0 : 1) - calm) * .12; if (calm < .002) calm = 0;
+    const idle = reduce ? 0 : Math.sin((now - t0) / 1600) * 2.2 * calm;
+    const idleY = reduce ? 0 : Math.cos((now - t0) / 2100) * 3 * calm;
+    tiltX *= videoOn ? calm : 1; tiltY *= videoOn ? calm : 1;
     const ry = angle + tiltY + idleY, rad = ry * Math.PI / 180;
     // al girar la tarjeta se acerca, se inclina con la velocidad y luego vuelve a su sitio
     const edge = Math.abs(Math.sin(rad));
     lift += (((dragging ? 28 : 0) + edge * 70) - lift) * .18;
     roll += ((Math.max(-5, Math.min(5, -vel * .35))) - roll) * .15;
-    const tf = `translateZ(${lift.toFixed(1)}px) rotateX(${(tiltX + idle).toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${roll.toFixed(2)}deg)`;
+    const flat = videoOn && calm === 0 && Math.abs(target - angle) < .05 && Math.abs(vel) < .01 && lift < .2 && Math.abs(roll) < .05;
+    if (flat) { angle = target; vel = 0; }
+    const tf = flat ? 'none' : `translateZ(${lift.toFixed(1)}px) rotateX(${(tiltX + idle).toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${roll.toFixed(2)}deg)`;
     if (prev.tf !== tf) { prev.tf = tf; card.style.transform = tf; }
     const norm = ((angle % 360) + 360) % 360;
     const onBack = norm > 90 && norm < 270;
@@ -837,7 +848,7 @@ body.no-hotel .stage{cursor:default}
   });
   /* ---------- video dentro de la tarjeta ---------- */
   const video = $('#video'), vid = $('#vid'), playBtn = $('#playBtn'), vMute = $('#vMute'), vToggle = $('#vToggle'), vbar = $('#vbar');
-  let videoOn = false, uiT = 0;
+  let uiT = 0;
   const showUI = () => { vid.classList.add('ui'); clearTimeout(uiT); uiT = setTimeout(() => { if (!video.paused) vid.classList.remove('ui'); }, 2600); };
   const syncV = () => {
     vToggle.classList.toggle('alt', video.paused); vToggle.setAttribute('aria-label', video.paused ? 'Reproducir' : 'Pausar');
@@ -847,7 +858,7 @@ body.no-hotel .stage{cursor:default}
     if (videoOn) return; videoOn = true;
     setSide(Math.round(target / 360) * 360); // el video vive en el frente
     card.classList.add('video-on'); vid.setAttribute('aria-hidden', 'false');
-    video.muted = false; video.currentTime = 0;
+    vid.classList.remove('live'); video.muted = false; if (video.currentTime) video.currentTime = 0;
     const p = video.play();
     // si el navegador no permite sonido, se reproduce en silencio
     if (p && p.catch) p.catch(() => { video.muted = true; video.play().catch(() => {}); syncV(); });
@@ -855,7 +866,7 @@ body.no-hotel .stage{cursor:default}
   }
   function closeVideo() {
     if (!videoOn) return; videoOn = false;
-    video.pause(); clearTimeout(uiT); vid.classList.remove('ui'); card.classList.remove('video-on'); vid.setAttribute('aria-hidden', 'true');
+    video.pause(); clearTimeout(uiT); setTimeout(() => { if (!videoOn) vid.classList.remove('live'); }, 520); vid.classList.remove('ui'); card.classList.remove('video-on'); vid.setAttribute('aria-hidden', 'true');
     playBtn.focus({ preventScroll: true });
   }
   playBtn.addEventListener('click', e => { e.stopPropagation(); openVideo(); });
@@ -865,12 +876,19 @@ body.no-hotel .stage{cursor:default}
   video.addEventListener('play', () => { syncV(); showUI(); }); video.addEventListener('pause', () => { syncV(); vid.classList.add('ui'); clearTimeout(uiT); }); video.addEventListener('volumechange', syncV);
   video.addEventListener('timeupdate', () => vbar.style.setProperty('--vp', (video.currentTime / (video.duration || 1)).toFixed(4)));
   video.addEventListener('ended', closeVideo);
+  // muestra el video hasta que haya un cuadro real pintado (evita cuadros grises o a medio decodificar)
+  const reveal = () => { if (!videoOn) return;
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(() => vid.classList.add('live'));
+    else setTimeout(() => vid.classList.add('live'), 120); };
+  video.addEventListener('playing', reveal);
+  // precarga al primer toque sobre la pantalla del acuario
+  playBtn.addEventListener('pointerdown', () => { if (video.preload !== 'auto') { video.preload = 'auto'; video.load(); } }, { once: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden && videoOn) video.pause(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && videoOn) closeVideo(); });
 
   // destello periódico sobre la cara visible
   const shine = () => { card.classList.remove('shine'); void card.offsetWidth; card.classList.add('shine'); };
-  if (!reduce) setInterval(() => { if (document.body.classList.contains('landed') && !dragging) shine(); }, 6500);
+  if (!reduce) setInterval(() => { if (document.body.classList.contains('landed') && !dragging && !videoOn) shine(); }, 6500);
 
   /* ---------- ubicación y calendario ---------- */
   const EV = {
