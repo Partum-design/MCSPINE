@@ -4,6 +4,7 @@ import { PRODUCTS, SUBCATEGORIES, SUB_LABEL, CATEGORY_LABEL, ZONES, ZONE_LABEL, 
 import { productCard, paintAddButtons, reduceMotion } from "./main.js";
 import { quote, waLink } from "./quote.js";
 import { EN } from "../data/i18n-en.js";
+import { drawSpine } from "./spine.js";
 
 const grid = document.querySelector("[data-grid]");
 const chipsBox = document.querySelector("[data-chips]");
@@ -14,6 +15,9 @@ const search = document.querySelector("[data-search]");
 const searchWrap = search.closest(".search");
 const status = document.querySelector("[data-status]");
 const modal = document.querySelector("[data-modal]");
+const spineSvg = document.querySelector("[data-zone-spine]");
+// Columna anatómica: cada región filtra el catálogo (usa el mismo data-zone que la lista)
+const spine = spineSvg ? drawSpine(spineSvg, { attr: "data-zone", labels: false }) : null;
 
 const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -64,6 +68,7 @@ function renderZones() {
   zoneCol.innerHTML =
     item("all", "Todas las zonas", "Catálogo completo", "00") +
     ZONES.map((z, i) => item(z.id, z.label, z.levels, String(i + 1).padStart(2, "0"))).join("");
+  spine?.setActive(state.zone);
   // En celular la columna es una fila deslizable: deja la zona activa a la vista
   const on = zoneCol.querySelector('[aria-pressed="true"]');
   if (on && zoneCol.scrollWidth > zoneCol.clientWidth) zoneCol.scrollLeft = on.offsetLeft - zoneCol.offsetLeft - 8;

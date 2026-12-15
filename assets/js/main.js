@@ -3,6 +3,7 @@ window.__mcBoot = true;
 import { PRODUCTS, CATEGORY_LABEL, SUB_LABEL, ZONE_LABEL, brandInfo, isFeaturedBrand } from "../data/products.js";
 import { quote, initQuoteUI, toast, openQuote, waLink, mailLink, quoteMessage } from "./quote.js";
 import { initPrefs } from "./prefs.js";
+import { drawSpine } from "./spine.js";
 
 export const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -160,32 +161,12 @@ function initSpineExplorer() {
   const panel = root.querySelector("[data-zone-panel]");
   const btns = root.querySelectorAll("[data-zone]");
 
-  // Columna dibujada con el mismo motivo de vértebras del logotipo
-  const groups = [
-    { id: "cervical", n: 7, w: [20, 30], h: 10, gap: 5 },
-    { id: "toracica", n: 12, w: [32, 44], h: 13, gap: 5 },
-    { id: "lumbar", n: 5, w: [48, 58], h: 19, gap: 6 },
-  ];
-  let y = 4, idx = 0, out = "";
-  const total = 24;
-  groups.forEach((g) => {
-    out += `<g class="zone" data-zone-svg="${g.id}" role="presentation">`;
-    for (let i = 0; i < g.n; i++) {
-      const w = g.w[0] + ((g.w[1] - g.w[0]) * i) / Math.max(g.n - 1, 1);
-      const x = 80 + Math.sin((idx / total) * Math.PI * 2 - 0.6) * 14 - w / 2;
-      out += `<rect class="v" style="--i:${i}" x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${g.h}" rx="${g.h / 2}"/>`;
-      y += g.h + g.gap; idx++;
-    }
-    out += "</g>";
-    y += 6;
-  });
-  out += `<path class="v" d="M58 ${y} q22 6 44 0 l-8 34 q-14 12 -28 0z" style="fill:#d5dddf"/>`;
-  svg.setAttribute("viewBox", `0 0 160 ${y + 40}`);
-  svg.innerHTML = out;
+  // Columna anatómica (vista lateral) con regiones seleccionables
+  const spine = drawSpine(svg, { onSelect: (z) => select(z) });
 
   const select = (zone) => {
     btns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.zone === zone)));
-    svg.querySelectorAll(".zone").forEach((g) => g.classList.toggle("is-active", g.dataset.zoneSvg === zone));
+    spine.setActive(zone);
     const items = PRODUCTS.filter((p) => p.zones.includes(zone)).sort((a, b) => (isFeaturedBrand(b.brand) - isFeaturedBrand(a.brand)));
     const c = ZONE_COPY[zone];
     panel.innerHTML = `
@@ -194,11 +175,19 @@ function initSpineExplorer() {
         <a class="btn btn--ghost btn--sm" href="/catalogo?zona=${zone}">Ver ${items.length} en catálogo<i class="ph ph-arrow-up-right"></i></a>
       </div>
       <div class="zone-products">
-        ${items.slice(0, 6).map((p, i) => `
-          <a class="mini-card" style="--i:${i}" href="/catalogo?p=${p.slug}">
-            <span class="mini-card__img"><img src="${p.img}" alt="" width="250" height="250" loading="lazy"></span>
-            <span><strong>${p.name}</strong><small>${CATEGORY_LABEL[p.category]}</small></span>
-          </a>`).join("")}
+        ${items.slice(0, 6).map((p, i) => {
+          const bi = brandInfo(p.brand);
+          return `
+          <a class="mini-card${bi ? " mini-card--featured" : ""}" style="--i:${i}" href="/catalogo?p=${p.slug}">
+            <span class="mini-card__img"><img src="${p.img}" alt="${p.name}" width="500" height="500" loading="lazy" decoding="async"></span>
+            <span class="mini-card__body">
+              <span class="mini-card__brand" data-no-i18n>${bi ? `<img src="${bi.mark}" alt="${p.brand}" width="${bi.mw}" height="${bi.mh}" loading="lazy">` : p.brand || ""}</span>
+              <strong>${p.name}</strong>
+              <small>${CATEGORY_LABEL[p.category]}</small>
+            </span>
+            <span class="mini-card__go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+          </a>`;
+        }).join("")}
       </div>`;
   };
   btns.forEach((b) => {
@@ -207,7 +196,6 @@ function initSpineExplorer() {
     if (small) small.textContent = `${n} productos`;
     b.addEventListener("click", () => select(b.dataset.zone));
   });
-  svg.addEventListener("click", (e) => { const g = e.target.closest("[data-zone-svg]"); if (g) select(g.dataset.zoneSvg); });
   // Navegación con flechas entre pestañas
   root.querySelector("[role=tablist]").addEventListener("keydown", (e) => {
     if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(e.key)) return;

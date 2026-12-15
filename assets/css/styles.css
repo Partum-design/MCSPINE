@@ -1878,3 +1878,79 @@ button.iso-seal:hover .iso-seal__cta, button.iso-seal:focus-visible .iso-seal__c
 .p-card__mark { height: 30px; }
 .p-card__mark img { max-width: 160px; }
 @media (max-width: 640px) { .p-card__mark { height: 22px; } .p-card__mark img { max-width: 116px; } }
+
+/* ============================================================
+   v6 · Logotipo oficial, columna anatómica y tarjetas por zona
+   ============================================================ */
+/* Logotipo oficial MC Spine (vector del catálogo): azul #00324C y gris #A0ACAF */
+:root { --brand-navy: #00324c; --brand-gray: #a0acaf; }
+.logo-svg .lg-mc, .logo-svg .lg-sp { fill: var(--brand-navy); }
+.logo-svg .lg-v path { fill: var(--brand-gray); }
+.site-header .logo-svg .lg-mc, .site-header .logo-svg .lg-sp { fill: var(--brand-navy); }
+.site-footer .logo-svg .lg-mc, .site-footer .logo-svg .lg-sp,
+.mobile-menu .logo-svg .lg-mc, .mobile-menu .logo-svg .lg-sp { fill: #fff; }
+.brand .logo-svg { height: 50px; }
+@media (max-width: 640px) { .brand .logo-svg { height: 40px; } }
+.footer__brand .logo-svg { height: 58px; }
+.pl-t { fill: var(--brand-navy); transform-box: fill-box; }
+.pl-v, .pl-v:nth-child(6) { fill: var(--brand-gray); }
+
+/* Columna anatómica */
+.spine-svg.spine-real { width: 170px; overflow: visible; filter: drop-shadow(0 18px 24px rgba(13,37,70,.12)); }
+.spine-real .sp-zone { cursor: pointer; }
+.spine-real .sp-glow { opacity: 0; transition: opacity .6s var(--ease); }
+.spine-real .sp-body { fill: var(--sp-bone); stroke: #aeb9c1; stroke-width: .55; transition: fill .45s var(--ease), stroke .45s; }
+.spine-real .sp-arch { fill: var(--sp-arch); stroke: #aeb9c1; stroke-width: .5; transition: fill .45s var(--ease), stroke .45s; }
+.spine-real .sp-facet { fill: #b4bfc7; opacity: .45; transition: fill .45s; }
+.spine-real .sp-end { fill: none; stroke: rgba(120,136,150,.35); stroke-width: .5; }
+.spine-real .sp-disc { fill: var(--sp-disc); stroke: #9fb3c6; stroke-width: .4; transition: fill .45s; }
+.spine-real .sp-v { transform-box: fill-box; }
+.spine-real .sp-zone:hover .sp-body { stroke: #6f9be0; }
+.spine-real .sp-zone:hover .sp-arch { stroke: #6f9be0; }
+.spine-real .sp-zone.is-active .sp-glow { opacity: 1; }
+.spine-real .sp-zone.is-active .sp-body { fill: var(--sp-on); stroke: #2c64c2; }
+.spine-real .sp-zone.is-active .sp-arch { fill: var(--sp-on-arch); stroke: #2c64c2; }
+.spine-real .sp-zone.is-active .sp-facet { fill: #2c64c2; }
+.spine-real .sp-zone.is-active .sp-disc { fill: #e7f0fd; stroke: #7fa7e6; }
+.spine-real .sp-zone.is-active .sp-v > * { animation: spIn .6s var(--ease) both; animation-delay: calc(var(--i) * 35ms); }
+@keyframes spIn { 0% { filter: brightness(1.25); } 100% { filter: none; } }
+.spine-real .sp-labels line { stroke: #b8c3cd; stroke-width: .6; }
+.spine-real .sp-labels text { font: 600 6.4px var(--font-body); fill: #8d99a8; letter-spacing: .04em; }
+@media (max-width: 900px) { .spine-svg.spine-real { width: 120px; } }
+
+/* Tarjetas de producto por zona (inicio): imagen cuadrada, sin deformar */
+.zone-products { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.mini-card {
+  position: relative; display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden;
+  background: #fff; border: 1px solid rgba(13,37,70,.08); border-radius: 22px;
+  box-shadow: 0 1px 2px rgba(13,37,70,.04), 0 12px 28px -18px rgba(13,37,70,.25);
+}
+.mini-card:hover { transform: translateY(-5px); border-color: rgba(31,111,229,.28); box-shadow: 0 1px 2px rgba(13,37,70,.04), 0 26px 44px -22px rgba(13,37,70,.35); }
+.mini-card__img {
+  position: relative; display: block; aspect-ratio: 1 / 1; width: 100%;
+  padding: 0; border-radius: 0; overflow: hidden;
+  background: radial-gradient(70% 62% at 50% 44%, #fff 0%, #fff 38%, rgba(255,255,255,0) 74%), linear-gradient(180deg, #f6f9fc, #e8eff7);
+}
+.mini-card__img::after { content: ""; position: absolute; left: 24%; right: 24%; bottom: 8%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(13,37,70,.18), rgba(13,37,70,0)); }
+.mini-card__img img {
+  position: absolute; z-index: 1; inset: 10%; display: block; width: 80%; height: 80%; max-width: none;
+  object-fit: contain; object-position: center; mix-blend-mode: normal;
+  filter: drop-shadow(0 12px 14px rgba(13,37,70,.16)); transition: transform .8s var(--ease);
+}
+.mini-card:hover .mini-card__img img { transform: scale(1.06); }
+.mini-card__body { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1rem 1.05rem; border-top: 1px solid rgba(13,37,70,.06); }
+.mini-card__brand { display: flex; align-items: center; height: 18px; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); }
+.mini-card__brand img { height: 100%; width: auto; max-width: 110px; object-fit: contain; object-position: left center; }
+.mini-card strong { font-size: 1.05rem; color: var(--ink); }
+.mini-card__go { position: absolute; top: .7rem; right: .7rem; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.9); color: var(--ink); box-shadow: 0 4px 12px -6px rgba(13,37,70,.4); opacity: 0; transform: scale(.8); transition: opacity .3s, transform .4s var(--ease), background-color .3s, color .3s; }
+.mini-card:hover .mini-card__go, .mini-card:focus-visible .mini-card__go { opacity: 1; transform: none; background: var(--accent); color: #fff; }
+.mini-card--featured { border-color: rgba(31,111,229,.16); }
+@media (max-width: 640px) {
+  .zone-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .mini-card__body { padding: .75rem .8rem .85rem; }
+  .mini-card strong { font-size: .95rem; }
+  .mini-card__go { opacity: 1; transform: none; width: 30px; height: 30px; }
+}
+/* Columna anatómica en el panel de zonas del catálogo */
+.zone-col__spine.spine-real { display: block; width: 92px; margin: .2rem auto 1rem; filter: drop-shadow(0 10px 14px rgba(13,37,70,.12)); }
+@media (max-width: 960px) { .zone-col__spine.spine-real { display: none; } }
