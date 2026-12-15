@@ -219,6 +219,7 @@ function init() {
           html: `<button type="button" class="at-pin${on ? " is-on" : ""}" data-pick="${p.slug}" aria-pressed="${on}"><span class="at-pin__img"><img src="${p.img}" alt="" width="500" height="500" loading="lazy"></span><span class="at-pin__txt"><strong>${esc(p.name)}</strong><small data-no-i18n>${esc(p.brand || CATEGORY_LABEL[p.category])}</small></span></button>` };
       });
     }
+    pinsBox.classList.toggle("at-pins--dense", items.length > 10);
     pinsBox.innerHTML = items.map((it, i) => `<div class="at-pinwrap at-pinwrap--${it.side}" data-key="${it.key}" style="--i:${i}">${it.html}</div>`).join("");
     pins = items.map((it) => ({ ...it, el: pinsBox.querySelector(`[data-key="${CSS.escape(it.key)}"]`) }));
     lines.innerHTML = pins.map(() => `<path/><circle r="4"/>`).join("");

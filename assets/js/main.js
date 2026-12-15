@@ -1,8 +1,9 @@
 /* MC Spine · interacciones compartidas (sin dependencias) */
 window.__mcBoot = true;
-import { PRODUCTS, CATEGORY_LABEL, SUB_LABEL, ZONE_LABEL, brandInfo, isFeaturedBrand } from "../data/products.js";
+import { PRODUCTS, CATEGORY_LABEL, SUB_LABEL, ZONE_LABEL, brandInfo, brandData, isFeaturedBrand } from "../data/products.js";
 import { quote, initQuoteUI, toast, openQuote, waLink, mailLink, quoteMessage } from "./quote.js";
 import { initPrefs } from "./prefs.js";
+import { drawSpine } from "./spine.js";
 
 export const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -126,12 +127,14 @@ function initAddButtons() {
 export function productCard(p, i = 0, highlight = (s) => s) {
   const zones = p.zones.map((z) => `<span>${ZONE_LABEL[z]}</span>`).join("");
   const bi = brandInfo(p.brand);
+  const bd = brandData(p.brand);
+  const nDocs = p.docs?.length || 0;
   return `
   <article class="p-card${bi ? " p-card--featured" : ""}" style="--i:${i}">
-    <div class="p-card__media"><img src="${p.img}" alt="${p.name}" width="500" height="500" loading="lazy"></div>
+    <div class="p-card__media"><img src="${p.img}" alt="${p.name}" width="500" height="500" loading="lazy">${nDocs ? `<span class="p-card__docs" title="Documentos PDF descargables"><i class="ph ph-file-pdf" aria-hidden="true"></i>${nDocs} PDF</span>` : ""}${p.gallery?.length ? `<span class="p-card__pics" title="Galería de imágenes"><i class="ph ph-images" aria-hidden="true"></i>${p.gallery.length + 1}</span>` : ""}</div>
     <div class="p-card__body">
-      ${bi
-        ? `<span class="p-card__mark"><img src="${bi.mark}" alt="${p.brand}" width="${bi.mw}" height="${bi.mh}" loading="lazy"></span>`
+      ${bd?.mark
+        ? `<span class="p-card__mark${bi ? "" : " p-card__mark--sm"}"><img src="${bd.mark}" alt="${p.brand}" width="${bd.mw}" height="${bd.mh}" loading="lazy"></span>`
         : p.brand ? `<small class="p-card__brand" data-no-i18n>${p.brand}</small>` : ""}
       <div class="p-card__meta"><span class="p-card__sub">${SUB_LABEL[p.sub]}</span>${zones}</div>
       <h3><a class="p-card__open" href="/catalogo?p=${p.slug}" data-open="${p.slug}">${highlight(p.name)}</a></h3>
@@ -148,7 +151,7 @@ export function productCard(p, i = 0, highlight = (s) => s) {
    INICIO
    ============================================================ */
 const ZONE_COPY = {
-  cervical: { title: "Columna cervical", text: "Cajas stand-alone con fijación integrada y prótesis de disco cervical." },
+  cervical: { title: "Columna cervical", text: "Cajas stand-alone con fijación integrada y tornillos cervicales posteriores." },
   toracica: { title: "Columna torácica", text: "Fijación pedicular e interespinosa para la región torácica." },
   lumbar: { title: "Columna lumbar y sacra", text: "Cajas para fusión ALIF, TLIF, PLIF y lateral, cajas expandibles, prótesis de disco lumbar, estabilización dinámica y fijación posterior." },
 };
@@ -160,32 +163,12 @@ function initSpineExplorer() {
   const panel = root.querySelector("[data-zone-panel]");
   const btns = root.querySelectorAll("[data-zone]");
 
-  // Columna dibujada con el mismo motivo de vértebras del logotipo
-  const groups = [
-    { id: "cervical", n: 7, w: [20, 30], h: 10, gap: 5 },
-    { id: "toracica", n: 12, w: [32, 44], h: 13, gap: 5 },
-    { id: "lumbar", n: 5, w: [48, 58], h: 19, gap: 6 },
-  ];
-  let y = 4, idx = 0, out = "";
-  const total = 24;
-  groups.forEach((g) => {
-    out += `<g class="zone" data-zone-svg="${g.id}" role="presentation">`;
-    for (let i = 0; i < g.n; i++) {
-      const w = g.w[0] + ((g.w[1] - g.w[0]) * i) / Math.max(g.n - 1, 1);
-      const x = 80 + Math.sin((idx / total) * Math.PI * 2 - 0.6) * 14 - w / 2;
-      out += `<rect class="v" style="--i:${i}" x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${g.h}" rx="${g.h / 2}"/>`;
-      y += g.h + g.gap; idx++;
-    }
-    out += "</g>";
-    y += 6;
-  });
-  out += `<path class="v" d="M58 ${y} q22 6 44 0 l-8 34 q-14 12 -28 0z" style="fill:#d5dddf"/>`;
-  svg.setAttribute("viewBox", `0 0 160 ${y + 40}`);
-  svg.innerHTML = out;
+  // Columna anatómica (vista lateral) con regiones seleccionables
+  const spine = drawSpine(svg, { onSelect: (z) => select(z) });
 
   const select = (zone) => {
     btns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.zone === zone)));
-    svg.querySelectorAll(".zone").forEach((g) => g.classList.toggle("is-active", g.dataset.zoneSvg === zone));
+    spine.setActive(zone);
     const items = PRODUCTS.filter((p) => p.zones.includes(zone)).sort((a, b) => (isFeaturedBrand(b.brand) - isFeaturedBrand(a.brand)));
     const c = ZONE_COPY[zone];
     panel.innerHTML = `
@@ -194,11 +177,20 @@ function initSpineExplorer() {
         <a class="btn btn--ghost btn--sm" href="/catalogo?zona=${zone}">Ver ${items.length} en catálogo<i class="ph ph-arrow-up-right"></i></a>
       </div>
       <div class="zone-products">
-        ${items.slice(0, 6).map((p, i) => `
-          <a class="mini-card" style="--i:${i}" href="/catalogo?p=${p.slug}">
-            <span class="mini-card__img"><img src="${p.img}" alt="" width="250" height="250" loading="lazy"></span>
-            <span><strong>${p.name}</strong><small>${CATEGORY_LABEL[p.category]}</small></span>
-          </a>`).join("")}
+        ${items.slice(0, 6).map((p, i) => {
+          const bi = brandInfo(p.brand);
+          const bd = brandData(p.brand);
+          return `
+          <a class="mini-card${bi ? " mini-card--featured" : ""}" style="--i:${i}" href="/catalogo?p=${p.slug}">
+            <span class="mini-card__img"><img src="${p.img}" alt="${p.name}" width="500" height="500" loading="lazy" decoding="async"></span>
+            <span class="mini-card__body">
+              <span class="mini-card__brand" data-no-i18n>${bd?.mark ? `<img src="${bd.mark}" alt="${p.brand}" width="${bd.mw}" height="${bd.mh}" loading="lazy">` : p.brand || ""}</span>
+              <strong>${p.name}</strong>
+              <small>${CATEGORY_LABEL[p.category]}</small>
+            </span>
+            <span class="mini-card__go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+          </a>`;
+        }).join("")}
       </div>`;
   };
   btns.forEach((b) => {
@@ -207,7 +199,6 @@ function initSpineExplorer() {
     if (small) small.textContent = `${n} productos`;
     b.addEventListener("click", () => select(b.dataset.zone));
   });
-  svg.addEventListener("click", (e) => { const g = e.target.closest("[data-zone-svg]"); if (g) select(g.dataset.zoneSvg); });
   // Navegación con flechas entre pestañas
   root.querySelector("[role=tablist]").addEventListener("keydown", (e) => {
     if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(e.key)) return;
@@ -237,11 +228,11 @@ const TECH = [
     slug: "mecta-c", word: "INTEGRACIÓN",
     points: [
       { t: "Caja + fijación anterior", d: "En un solo implante, sin placa adicional.", x: 34, y: 30, side: "l" },
-      { t: "Perfil reducido", d: "Minimiza la irritación de tejidos.", x: 34, y: 57, side: "l" },
+      { t: "4 placas a elegir", d: "Flush, Trio, Quattro e Hybrid.", x: 34, y: 57, side: "l" },
       { t: "Híbrido TiPEEK", d: "Cuerpo TiPEEK con placa de titanio.", x: 38, y: 44, side: "r" },
-      { t: "4 configuraciones", d: "Flush, Trio, Quattro e Hybrid.", x: 35, y: 72, side: "r" },
+      { t: "Rígida o variable", d: "Placa morada de fijación rígida; azul, variable.", x: 36, y: 72, side: "r" },
     ],
-    specs: [["Lordosis", "7°"], ["Tipo", "Caja stand-alone"], ["Origen", "Suiza"]],
+    specs: [["Lordosis", "7°"], ["Niveles", "C2 – T1"], ["Origen", "Suiza"]],
   },
   {
     slug: "mectalif-anterior", word: "ANCLAJE",
@@ -254,14 +245,14 @@ const TECH = [
     specs: [["Lordosis", "5° · 10° · 15° · 20°"], ["Abordaje", "Anterior y anterolateral"], ["Origen", "Suiza"]],
   },
   {
-    slug: "cp-esp", word: "MOVILIDAD",
+    slug: "lp-esp", word: "MOVILIDAD",
     points: [
-      { t: "Núcleo móvil", d: "Poliuretano quirúrgico, movilidad multidireccional.", x: 45, y: 56, side: "l" },
-      { t: "Hidroxiapatita", d: "Recubrimiento que mejora la integración con el hueso.", x: 30, y: 72, side: "l" },
-      { t: "Pinchos de anclaje", d: "Fijación a los platillos superior e inferior.", x: 73, y: 27, side: "r" },
-      { t: "Alternativa a ACDF", d: "Conserva la movilidad y la altura intervertebral.", x: 88, y: 55, side: "r" },
+      { t: "Cojín viscoelástico", d: "Policarbonato-uretano: 6 grados de libertad.", x: 50, y: 64, side: "l" },
+      { t: "Platillos de titanio", d: "Restauran la lordosis lumbar y el balance sagital.", x: 22, y: 42, side: "l" },
+      { t: "Pinchos de anclaje", d: "Fijación a los platillos vertebrales.", x: 85, y: 28, side: "r" },
+      { t: "Alternativa a la fusión", d: "Reduce la sobrecarga en niveles adyacentes.", x: 80, y: 78, side: "r" },
     ],
-    specs: [["Tipo", "Prótesis de disco"], ["Movilidad", "Multidireccional"], ["Colocación", "Poco instrumental"]],
+    specs: [["Tipo", "Prótesis de disco"], ["Movilidad", "6 grados de libertad"], ["Beneficio", "Balance sagital"]],
   },
 ];
 
@@ -405,7 +396,7 @@ function initTech() {
 function initRail() {
   const rail = document.querySelector("[data-rail]");
   if (!rail) return;
-  const featured = ["px-titan", "mectalif-anterior", "mectalif-transforaminal", "cp-esp", "regatta", "megafix", "perfect-c", "orthoblast-ii", "surgi-max-ultra"];
+  const featured = ["px-titan", "mecta-c", "mectalif-anterior", "must-mc", "myspine-mc", "nextar-spine", "tipeek", "lp-esp", "regatta", "sonopet"];
   rail.innerHTML = featured.map((s, i) => productCard(PRODUCTS.find((p) => p.slug === s), i)).join("");
   paintAddButtons(rail);
   document.querySelectorAll("[data-rail-dir]").forEach((b) => b.addEventListener("click", () => {

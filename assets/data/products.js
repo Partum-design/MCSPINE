@@ -1,12 +1,20 @@
 // MC Spine — catálogo de productos (Catálogo de productos MC Spine, edición 2026).
-// Cada producto: { slug, zones, sub, name, brand, category, img, desc, features? }
 //
-// zones: zonas anatómicas donde se usa (un producto puede tener varias).
-//   PROPUESTA DE CLASIFICACIÓN PENDIENTE DE VALIDACIÓN POR MC SPINE (minuta 26/11/2026).
-//   Se basa en lo que dice cada ficha; PX-Titan no indica niveles en su técnica y se
-//   propone como torácica y lumbar por ser un sistema de tornillos pediculares.
-// sub: subcategoría acordada con el cliente (implantes | consumibles | equipos).
-// category: tipo de producto, se muestra como etiqueta en la ficha.
+// ─────────────────────────────────────────────────────────────────────────────
+// CÓMO AGREGAR O ACTUALIZAR UN PRODUCTO, SUS FOTOS O SUS PDF
+//
+//  1. Foto principal  → assets/catalogo/<slug>.webp (o .png), lienzo cuadrado.
+//     Fotos extra     → assets/catalogo/galeria/<nombre>.webp y se listan en `gallery`.
+//  2. PDF descargable → assets/docs/productos/<archivo>.pdf y se agrega en `docs`
+//     con doc("archivo.pdf", "Nombre visible", "tipo"). Tipos: folleto, tecnica,
+//     paciente, ifu, catalogo, tecnologia. El peso y las páginas se leen de DOC_META
+//     (opcional: si el archivo no está ahí, el botón funciona igual, sin el peso).
+//  3. Commit + push: Vercel publica solo.
+//
+// Cada producto: { slug, zones, sub, name, brand, category, img, desc, features?, gallery?, docs? }
+// zones: zonas anatómicas donde se usa (la primera es la zona principal).
+// sub: implantes | consumibles | equipos.   category: etiqueta del tipo de producto.
+// ─────────────────────────────────────────────────────────────────────────────
 
 export const SUBCATEGORIES = [
   { id: "all", label: "Todos" },
@@ -22,6 +30,7 @@ export const CATEGORY_LABEL = {
   cajas: "Cajas intersomáticas",
   implantes: "Prótesis y estabilización",
   biologicos: "Biológicos y selladores",
+  navegacion: "Planeación y navegación",
   equipos: "Equipos quirúrgicos",
 };
 
@@ -35,19 +44,100 @@ export const ZONES = [
 
 export const ZONE_LABEL = Object.fromEntries(ZONES.map((z) => [z.id, z.label]));
 
-// Marcas con mayor peso visual (acuerdo de la minuta del 26/11/2026)
-export const FEATURED_BRANDS = [
-  // logo: versión completa (espacios grandes) · mark: versión horizontal para tarjetas y fichas
-  { name: "Peter Brehm", logo: "/assets/img/marcas/peter-brehm.png", origin: "Alemania", w: 480, h: 455,
-    mark: "/assets/img/marcas/peter-brehm-h.png", mw: 677, mh: 120 },
-  { name: "Medacta International", logo: "/assets/img/marcas/medacta.png", origin: "Suiza", w: 480, h: 187,
-    mark: "/assets/img/marcas/medacta.png", mw: 480, mh: 187 },
+/* ---------- Marcas ----------
+   featured: Medacta y Peter Brehm son las marcas principales (minuta 26/11/2026).
+   logo: versión completa · mark: versión horizontal para tarjetas y fichas.
+   Las marcas sin logotipo oficial descargable se muestran con su nombre en texto. */
+export const BRANDS = [
+  { name: "Peter Brehm", short: "Peter Brehm", featured: true, origin: "Alemania", since: 1981,
+    tagline: "Ingeniería alemana en fijación pedicular y cajas de titanio.",
+    logo: "/assets/img/marcas/peter-brehm.png", w: 480, h: 455, mark: "/assets/img/marcas/peter-brehm-h.png", mw: 677, mh: 120 },
+  { name: "Medacta International", short: "Medacta", featured: true, origin: "Suiza", since: 1999,
+    tagline: "Innovación suiza en columna: implantes, guías personalizadas y realidad aumentada.",
+    logo: "/assets/img/marcas/medacta.png", w: 480, h: 187, mark: "/assets/img/marcas/medacta.png", mw: 480, mh: 187,
+    docs: [
+      { file: "medacta-folleto-corporativo.pdf", label: "Folleto corporativo", kind: "catalogo" },
+      { file: "medacta-media-kit.pdf", label: "Media kit", kind: "catalogo" },
+    ] },
+  { name: "Group FH Ortho", origin: "Francia", mark: "/assets/img/marcas/fh-ortho.png", mw: 444, mh: 148 },
+  { name: "SeaSpine", origin: "Estados Unidos", mark: "/assets/img/marcas/seaspine.png", mw: 600, mh: 114 },
+  { name: "Medtronic", origin: "Estados Unidos", mark: "/assets/img/marcas/medtronic.png", mw: 600, mh: 157 },
+  { name: "SeohanCare", origin: "Corea del Sur" },
+  { name: "Stryker", origin: "Estados Unidos" },
+  { name: "Elliquence", origin: "Estados Unidos" },
+  { name: "Integra", origin: "Estados Unidos" },
+  { name: "Noraker", origin: "Francia" },
+  { name: "CG Bio", origin: "Corea del Sur" },
 ];
+export const FEATURED_BRANDS = BRANDS.filter((b) => b.featured);
 export const isFeaturedBrand = (brand) => FEATURED_BRANDS.some((b) => b.name === brand);
+// brandInfo: solo marcas principales (dan el estilo destacado a tarjetas y fichas)
 export const brandInfo = (brand) => FEATURED_BRANDS.find((b) => b.name === brand);
+// brandData: cualquier marca (logotipo para tarjetas y la banda de marcas)
+export const brandData = (brand) => BRANDS.find((b) => b.name === brand);
+
+/* ---------- Documentos PDF ---------- */
+export const DOCS_PATH = "/assets/docs/productos/";
+export const DOC_KIND = {
+  folleto: "Folleto",
+  tecnica: "Técnica quirúrgica",
+  paciente: "Información para paciente",
+  ifu: "Instrucciones de uso",
+  catalogo: "Catálogo",
+  tecnologia: "Tecnología",
+};
+// [bytes, páginas]
+export const DOC_META = {
+  "diam-tecnica-quirurgica.pdf": [477559, 20],
+  "disc-fx-folleto.pdf": [2167608, 10],
+  "duraseal-folleto.pdf": [1595199, 3],
+  "duraseal-xact-folleto.pdf": [381922, 4],
+  "glassbone-folleto.pdf": [1242173, 6],
+  "glassbone-granulos-instrucciones.pdf": [108297, 1],
+  "glassbone-putty-instrucciones.pdf": [1226868, 102],
+  "lp-esp-folleto.pdf": [1571950, 8],
+  "lp-esp-informacion-paciente.pdf": [221001, 8],
+  "mecta-c-folleto.pdf": [994992, 3],
+  "mecta-c-tecnica-quirurgica.pdf": [1496402, 28],
+  "mectaglass-folleto.pdf": [715238, 3],
+  "mectaglass-granulos-instrucciones.pdf": [1427894, 113],
+  "mectaglass-informacion-paciente.pdf": [105655, 2],
+  "mectalif-anterior-folleto.pdf": [1552268, 2],
+  "mectalif-anterior-tecnica-quirurgica.pdf": [2847727, 32],
+  "mectalif-oblicua-posterior-tecnica-quirurgica.pdf": [929347, 28],
+  "mectalif-posterior-resumen.pdf": [303454, 2],
+  "mectalif-sistema-folleto.pdf": [1673529, 3],
+  "mectalif-transforaminal-tecnica-quirurgica.pdf": [2801304, 16],
+  "medacta-folleto-corporativo.pdf": [3524513, 17],
+  "medacta-media-kit.pdf": [1289241, 4],
+  "must-fenestrados-tecnica-quirurgica.pdf": [2829453, 16],
+  "must-lt-folleto.pdf": [348038, 2],
+  "must-lt-tecnica-quirurgica.pdf": [2344238, 36],
+  "must-mc-folleto.pdf": [1528884, 5],
+  "must-mc-tecnica-quirurgica.pdf": [1288109, 24],
+  "must-mini-folleto.pdf": [935067, 3],
+  "must-mini-open-resumen.pdf": [213004, 2],
+  "must-mini-open-tecnica-quirurgica.pdf": [1101909, 24],
+  "must-mini-tecnica-quirurgica.pdf": [2359101, 32],
+  "must-si-folleto.pdf": [371355, 3],
+  "must-si-tecnica-quirurgica.pdf": [1038375, 16],
+  "myspine-folleto.pdf": [1344115, 2],
+  "myspine-mc-experiencia.pdf": [2410509, 36],
+  "myspine-mc-folleto.pdf": [1280448, 2],
+  "perfect-c-folleto.pdf": [434290, 4],
+  "regatta-informacion-paciente.pdf": [775815, 12],
+  "sonopet-iq-catalogo.pdf": [630400, 5],
+  "sonopet-iq-folleto.pdf": [1246071, 7],
+  "tipeek-folleto.pdf": [1044028, 2],
+};
+const doc = (file, label, kind = "folleto") => ({ file, label, kind });
+const G = (name) => `/assets/catalogo/galeria/${name}.webp`;
+const TIPEEK = doc("tipeek-folleto.pdf", "Tecnología TiPEEK", "tecnologia");
+const MECTALIF_SISTEMA = doc("mectalif-sistema-folleto.pdf", "Folleto MectaLIF System");
+const MECTALIF_OP_TECNICA = doc("mectalif-oblicua-posterior-tecnica-quirurgica.pdf", "Técnica quirúrgica MectaLIF Oblicua y Posterior", "tecnica");
 
 export const PRODUCTS = [
-  // ---------- Peter Brehm ----------
+  // Orden y productos según la lista del cliente (7/12/2026). Peter Brehm y Medacta primero.
   {
     slug: "px-titan",
     zones: ["toracica", "lumbar"],
@@ -66,8 +156,6 @@ export const PRODUCTS = [
       "Compatible con técnicas abiertas y mínimamente invasivas.",
     ],
   },
-
-  // ---------- Medacta International ----------
   {
     slug: "mecta-c",
     zones: ["cervical"],
@@ -76,13 +164,41 @@ export const PRODUCTS = [
     brand: "Medacta International",
     category: "cajas",
     img: "/assets/catalogo/mecta-c.png",
-    desc: "Integra caja intersomática y fijación anterior en un solo implante, eliminando la necesidad de una placa adicional y ofreciendo opciones de perfil y cero perfil para cirugía cervical.",
+    gallery: [G("mecta-c-flush"), G("mecta-c-trio"), G("mecta-c-quattro"), G("mecta-c-hybrid"), G("mecta-c-lateral")],
+    desc: "Integra caja intersomática y fijación anterior en un solo implante para fusión cervical anterior (ACDF) de C2 a T1, eliminando la necesidad de una placa adicional y ofreciendo opciones de perfil y cero perfil.",
     features: [
       "Lordosis de 7° para adaptación anatómica.",
-      "Diseño híbrido TiPEEK con placa de titanio.",
-      "Integración de caja y fijación anterior en un solo sistema.",
+      "Caja en PEEK o TiPEEK con placa anterior integrada.",
+      "Placas Flush (perfil bajo), Trio (menos tornillos), Quattro (mayor estabilidad) e Hybrid (zonas anatómicas complejas).",
+      "Versión morada: fijación rígida (Rigid / Lock); versión azul: fijación variable.",
       "Perfil reducido para minimizar la irritación de tejidos.",
-      "Configuraciones: Flush (perfil bajo), Trio (menos tornillos), Quattro (mayor estabilidad) e Hybrid (zonas anatómicas complejas).",
+    ],
+    docs: [
+      doc("mecta-c-folleto.pdf", "Folleto Mecta-C"),
+      doc("mecta-c-tecnica-quirurgica.pdf", "Técnica quirúrgica Mecta-C", "tecnica"),
+      TIPEEK,
+    ],
+  },
+  {
+    slug: "must-mini",
+    zones: ["cervical", "toracica"],
+    sub: "implantes",
+    name: "M.U.S.T.® Mini",
+    brand: "Medacta International",
+    category: "fijacion",
+    img: "/assets/catalogo/must-mini.webp",
+    gallery: [G("must-mini-conectores"), G("must-mini-barras")],
+    desc: "Sistema de fijación posterior cervical y torácica alta (C1 a T3), incluida la fijación occipitocervical. Un solo sistema con múltiples opciones de tornillos, barras y conectores.",
+    features: [
+      "Tornillos poliaxiales para columna cervical posterior y torácica alta.",
+      "Barras rectas y de transición de Ø 3.5 mm a Ø 5.5 mm.",
+      "Conectores cruzados, laterales, de apófisis espinosa y dominó.",
+      "Opción de fijación occipitocervical.",
+      "Instrumental diseñado para un flujo quirúrgico sencillo.",
+    ],
+    docs: [
+      doc("must-mini-folleto.pdf", "Folleto M.U.S.T. Mini"),
+      doc("must-mini-tecnica-quirurgica.pdf", "Técnica quirúrgica M.U.S.T. Mini", "tecnica"),
     ],
   },
   {
@@ -93,15 +209,38 @@ export const PRODUCTS = [
     brand: "Medacta International",
     category: "cajas",
     img: "/assets/catalogo/mectalif-anterior.png",
-    desc: "Solución modular para fusión lumbar (ALIF) que integra caja intersomática y fijación anterior en un solo sistema. Fabricada en PEEK radiolúcido con recubrimiento de titanio (TiPEEK) y marcadores de tantalio.",
+    gallery: [G("mectalif-anterior-flush"), G("mectalif-anterior-long"), G("mectalif-anterior-l5-s1"), G("mectalif-anterior-hybrid"), G("mectalif-anterior-lateral"), G("mectalif-anterior-simple")],
+    desc: "Solución modular para fusión lumbar (ALIF) de L2 a S1 que integra caja intersomática y fijación anterior en un solo sistema. Fabricada en PEEK radiolúcido con recubrimiento de titanio (TiPEEK) y marcadores de tantalio.",
     features: [
+      "Concepto “snap-in” caja-placa: ensamble en un clic.",
       "Fijación stand-alone con guía impresa para orientación de tornillos.",
-      "Diseño modular adaptable a cada nivel lumbar y anatomía.",
       "Múltiples placas y ángulos de lordosis (5°, 10°, 15° y 20°).",
       "Compatible con abordaje anterior y anterolateral.",
-      "Tornillos Standard y Rescue.",
-      "Configuraciones: Flush, Long, L5-S1, Lateral e Hybrid.",
+      "Configuraciones: Flush, Long, L5-S1, Hybrid, Lateral y Simple.",
     ],
+    docs: [
+      doc("mectalif-anterior-folleto.pdf", "Folleto MectaLIF Anterior"),
+      doc("mectalif-anterior-tecnica-quirurgica.pdf", "Técnica quirúrgica MectaLIF Anterior", "tecnica"),
+      TIPEEK,
+    ],
+  },
+  {
+    slug: "mectalif-oblicua",
+    zones: ["lumbar"],
+    sub: "implantes",
+    name: "MectaLIF® Oblicua",
+    brand: "Medacta International",
+    category: "cajas",
+    img: "/assets/catalogo/mectalif-oblique.webp",
+    desc: "Caja intersomática para fusión lumbar por abordaje oblicuo (OLIF) de L2 a S1: acceso por el corredor prepsoas con amplia superficie de apoyo y restauración de la altura discal.",
+    features: [
+      "Abordaje oblicuo mínimamente invasivo (OLIF).",
+      "Amplia huella para mayor estabilidad.",
+      "Restauración de la altura discal y la lordosis.",
+      "Disponible en PEEK y TiPEEK.",
+      "Instrumental compartido con la familia MectaLIF.",
+    ],
+    docs: [MECTALIF_SISTEMA, MECTALIF_OP_TECNICA, TIPEEK],
   },
   {
     slug: "mectalif-transforaminal",
@@ -111,7 +250,8 @@ export const PRODUCTS = [
     brand: "Medacta International",
     category: "cajas",
     img: "/assets/catalogo/mectalif-transforaminal.png",
-    desc: "Caja lumbar tipo banana para fusión intersomática por abordaje transforaminal (TLIF) unilateral, con amplia superficie de contacto y un sistema de colocación totalmente controlable.",
+    gallery: [G("mectalif-transforaminal-vertebra")],
+    desc: "Caja lumbar tipo banana para fusión intersomática por abordaje transforaminal (TLIF) unilateral, con amplia superficie de contacto, angulación variable de 0° a 60° y un sistema de colocación totalmente controlable.",
     features: [
       "Diseño anatómico tipo banana con amplia superficie de contacto.",
       "Punta autodistractora para una inserción sencilla.",
@@ -119,26 +259,207 @@ export const PRODUCTS = [
       "Disponible en PEEK y TiPEEK (PEEK con recubrimiento de titanio).",
       "Marcadores radiopacos para una visualización clara.",
     ],
-  },
-
-  // ---------- Group FH Ortho ----------
-  {
-    slug: "cp-esp",
-    zones: ["cervical"],
-    sub: "implantes",
-    name: "CP-ESP®",
-    brand: "Group FH Ortho",
-    category: "implantes",
-    img: "/assets/catalogo/cp-esp.png",
-    desc: "Prótesis de disco cervical que reemplaza el disco intervertebral conservando la movilidad natural del cuello, a diferencia de la fusión tradicional, con recubrimiento de hidroxiapatita que mejora su integración con el hueso.",
-    features: [
-      "Núcleo móvil de poliuretano quirúrgico.",
-      "Fijación a los platillos vertebrales mediante pinchos superiores e inferiores.",
-      "Fácil colocación con poco instrumental.",
-      "Alternativa a la fusión cervical (ACDF).",
-      "Movilidad controlada y multidireccional.",
-      "Conserva la altura del espacio intervertebral.",
+    docs: [
+      MECTALIF_SISTEMA,
+      doc("mectalif-transforaminal-tecnica-quirurgica.pdf", "Técnica quirúrgica MectaLIF Transforaminal", "tecnica"),
+      TIPEEK,
     ],
+  },
+  {
+    slug: "mectalif-posterior",
+    zones: ["lumbar"],
+    sub: "implantes",
+    name: "MectaLIF® Posterior",
+    brand: "Medacta International",
+    category: "cajas",
+    img: "/assets/catalogo/mectalif-posterior.webp",
+    desc: "Caja intersomática para fusión lumbar por abordaje posterior (PLIF) de L2 a S1, con superficie biconvexa que se adapta a los platillos vertebrales y punta autodistractora.",
+    features: [
+      "Abordaje posterior bilateral (PLIF).",
+      "Superficie biconvexa para mejor contacto con los platillos.",
+      "Punta autodistractora para una inserción suave.",
+      "Disponible en PEEK y TiPEEK.",
+      "Marcadores radiopacos para control radiográfico.",
+    ],
+    docs: [MECTALIF_SISTEMA, doc("mectalif-posterior-resumen.pdf", "Resumen MectaLIF Posterior"), MECTALIF_OP_TECNICA, TIPEEK],
+  },
+  {
+    slug: "must-mc",
+    zones: ["lumbar", "toracica"],
+    sub: "implantes",
+    name: "M.U.S.T.® MC",
+    brand: "Medacta International",
+    category: "fijacion",
+    img: "/assets/catalogo/must-mc.webp",
+    gallery: [G("must-mc-screw"), G("must-mc-retractor")],
+    desc: "Midline Cortical: fijación con trayectoria cortical por línea media. Tornillos divergentes colocados por una incisión pequeña, con mayor agarre en hueso cortical y menor disección muscular.",
+    features: [
+      "Trayectoria cortical por línea media, de mínima invasión.",
+      "Mayor agarre en pacientes con hueso osteoporótico.",
+      "Menor disección muscular y menor incisión.",
+      "Retractor específico M.U.S.T. MC.",
+      "Compatible con guías personalizadas MySpine MC.",
+    ],
+    docs: [
+      doc("must-mc-folleto.pdf", "Folleto M.U.S.T. MC"),
+      doc("must-mc-tecnica-quirurgica.pdf", "Técnica quirúrgica M.U.S.T. MC", "tecnica"),
+    ],
+  },
+  {
+    slug: "must-lt",
+    zones: ["toracica", "lumbar"],
+    sub: "implantes",
+    name: "M.U.S.T.® LT",
+    brand: "Medacta International",
+    category: "fijacion",
+    img: "/assets/catalogo/must-lt.webp",
+    desc: "Long Tab: tornillos de tulipa larga para fijación toracolumbar percutánea, que simplifican la colocación de barra y la reducción a través de incisiones mínimas.",
+    features: [
+      "Fijación percutánea mínimamente invasiva.",
+      "Extensiones (tabs) de 15 y 25 mm.",
+      "Reducción y colocación de barra guiadas.",
+      "Menor daño a tejidos blandos y recuperación más rápida.",
+      "Parte de la familia M.U.S.T.",
+    ],
+    docs: [
+      doc("must-lt-folleto.pdf", "Folleto M.U.S.T. LT"),
+      doc("must-lt-tecnica-quirurgica.pdf", "Técnica quirúrgica M.U.S.T. LT", "tecnica"),
+    ],
+  },
+  {
+    slug: "must-mis",
+    zones: ["lumbar"],
+    sub: "equipos",
+    name: "M.U.S.T.® MIS Mini Open",
+    brand: "Medacta International",
+    category: "equipos",
+    img: "/assets/catalogo/must-mis.webp",
+    desc: "Retractor mini-open del concepto M.U.S.T. MIS para cirugía lumbar posterior mínimamente invasiva: descompresión, colocación de tornillos y cajas TLIF/PLIF por una sola incisión pequeña.",
+    features: [
+      "Sistema de retracción mini-open con valvas independientes.",
+      "Descompresión directa e instrumentación por la misma vía.",
+      "Compatible con tornillos M.U.S.T. y cajas MectaLIF.",
+      "Menor disección muscular que la cirugía abierta.",
+    ],
+    docs: [
+      doc("must-mini-open-resumen.pdf", "Resumen M.U.S.T. Mini Open"),
+      doc("must-mini-open-tecnica-quirurgica.pdf", "Técnica quirúrgica Mini Open y retractor MC", "tecnica"),
+    ],
+  },
+  {
+    slug: "must-si",
+    zones: ["lumbar"],
+    sub: "implantes",
+    name: "M.U.S.T.® SI",
+    brand: "Medacta International",
+    category: "fijacion",
+    img: "/assets/catalogo/must-si.webp",
+    desc: "Tornillos sacroilíacos para fusión de la articulación sacroilíaca, recubiertos con hidroxiapatita para favorecer la integración ósea. Un sistema completo con diferentes opciones de diámetro y longitud.",
+    features: [
+      "Fusión de la articulación sacroilíaca.",
+      "Recubrimiento de hidroxiapatita.",
+      "Tornillos canulados para colocación guiada.",
+      "Diferentes diámetros y longitudes.",
+    ],
+    docs: [
+      doc("must-si-folleto.pdf", "Folleto M.U.S.T. SI"),
+      doc("must-si-tecnica-quirurgica.pdf", "Técnica quirúrgica M.U.S.T. SI", "tecnica"),
+    ],
+  },
+  {
+    slug: "myspine-mc",
+    zones: ["lumbar"],
+    sub: "equipos",
+    name: "MySpine® MC",
+    brand: "Medacta International",
+    category: "navegacion",
+    img: "/assets/catalogo/myspine-mc.webp",
+    desc: "Guías quirúrgicas personalizadas impresas en 3D para colocar tornillos de trayectoria cortical de L1 a S1. Se planean en 3D a partir de la tomografía del paciente y se fabrican para su anatomía.",
+    features: [
+      "Planeación 3D preoperatoria a partir de TC de baja dosis.",
+      "Guía específica para cada paciente.",
+      "Menor exposición a radiación en quirófano.",
+      "Colocación precisa y reproducible de tornillos.",
+    ],
+    docs: [
+      doc("myspine-mc-folleto.pdf", "Folleto MySpine MC"),
+      doc("myspine-folleto.pdf", "Folleto MySpine"),
+      doc("myspine-mc-experiencia.pdf", "La experiencia MySpine MC", "catalogo"),
+    ],
+  },
+  {
+    slug: "nextar-spine",
+    zones: ["general"],
+    sub: "equipos",
+    name: "NextAR™ Spine",
+    brand: "Medacta International",
+    category: "navegacion",
+    img: "/assets/catalogo/nextar-spine.webp",
+    gallery: [G("nextar-rod-optimizer")],
+    desc: "Plataforma de realidad aumentada para cirugía de columna: gafas inteligentes y trackers ópticos de un solo uso que superponen la guía quirúrgica sobre el campo operatorio.",
+    features: [
+      "Gafas inteligentes NextAR Smart Glasses.",
+      "Información en tiempo real dentro del campo visual del cirujano.",
+      "Trackers ópticos de un solo uso.",
+      "Herramienta de optimización de barra (Rod Optimizer).",
+    ],
+  },
+  {
+    slug: "meta-plus",
+    zones: ["toracica", "lumbar"],
+    sub: "implantes",
+    name: "Meta+™ System",
+    brand: "Medacta International",
+    category: "fijacion",
+    img: "/assets/catalogo/must-fenestrados.webp",
+    desc: "Sistema de aumento óseo vertebral: cemento óseo Meta+ PMMA de Medacta, de viscosidad media y baja exotermia, que se aplica a través de los tornillos fenestrados M.U.S.T. en pacientes con hueso de baja calidad.",
+    features: [
+      "Cemento PMMA de autocurado, viscosidad media y baja exotermia.",
+      "Tornillos pediculares fenestrados M.U.S.T. para una distribución controlada del cemento.",
+      "Mayor agarre del tornillo en hueso osteoporótico.",
+      "Para técnica abierta y percutánea.",
+    ],
+    docs: [doc("must-fenestrados-tecnica-quirurgica.pdf", "Técnica quirúrgica tornillos fenestrados", "tecnica")],
+  },
+  {
+    slug: "mectaglass",
+    zones: ["general"],
+    sub: "consumibles",
+    name: "MectaGlass™",
+    brand: "Medacta International",
+    category: "biologicos",
+    img: "/assets/catalogo/mectaglass.webp",
+    gallery: [G("mectaglass-putty")],
+    desc: "Sustituto óseo sintético de vidrio bioactivo 45S5, en pasta inyectable y gránulos, para relleno y reconstrucción de defectos óseos, incluida la columna.",
+    features: [
+      "Vidrio bioactivo 45S5, sintético y reabsorbible.",
+      "Pasta inyectable lista para usar y gránulos.",
+      "Osteoconductivo: favorece la formación de hueso nuevo.",
+      "Fabricado por Noraker para Medacta.",
+    ],
+    docs: [
+      doc("mectaglass-folleto.pdf", "Folleto MectaGlass"),
+      doc("mectaglass-informacion-paciente.pdf", "Información para paciente", "paciente"),
+      doc("mectaglass-granulos-instrucciones.pdf", "Instrucciones de uso (gránulos)", "ifu"),
+    ],
+  },
+  {
+    slug: "tipeek",
+    zones: ["general"],
+    sub: "implantes",
+    name: "Tecnología TiPEEK",
+    brand: "Medacta International",
+    category: "cajas",
+    img: "/assets/catalogo/tipeek.webp",
+    gallery: [G("tipeek-corte"), G("tipeek-superficie")],
+    desc: "La ventaja competitiva de las cajas Medacta: núcleo de PEEK-OPTIMA con una capa micrométrica de titanio puro aplicada por plasma. Une la elasticidad parecida al hueso del PEEK con una superficie de titanio osteoconductiva.",
+    features: [
+      "Módulo elástico parecido al del hueso, como el PEEK.",
+      "Superficie de titanio rugosa y osteoconductiva.",
+      "Radiolúcida: permite evaluar la fusión con claridad en rayos X, TC y RM.",
+      "Disponible en Mecta-C y en toda la familia MectaLIF.",
+    ],
+    docs: [doc("tipeek-folleto.pdf", "Tecnología TiPEEK", "tecnologia")],
   },
   {
     slug: "lp-esp",
@@ -148,34 +469,19 @@ export const PRODUCTS = [
     brand: "Group FH Ortho",
     category: "implantes",
     img: "/assets/catalogo/lp-esp.png",
-    desc: "Prótesis lumbar (disco artificial) que reemplaza el disco intervertebral manteniendo el movimiento natural de la zona, con recubrimiento de hidroxiapatita.",
+    gallery: [G("lp-esp-detalle")],
+    desc: "Prótesis lumbar (disco artificial) viscoelástica que reemplaza el disco intervertebral manteniendo el movimiento natural de la zona, con platillos de titanio y cojín de policarbonato-uretano.",
     features: [
-      "Preserva la movilidad segmentaria.",
+      "Preserva la movilidad segmentaria con 6 grados de libertad.",
       "Fijación a los platillos vertebrales mediante pinchos superiores e inferiores.",
       "Reduce la sobrecarga en niveles adyacentes.",
       "Restaura la lordosis lumbar.",
       "Mejora el balance sagital.",
       "Alternativa a la fusión en pacientes seleccionados.",
     ],
-  },
-
-  // ---------- SeaSpine ----------
-  {
-    slug: "regatta",
-    zones: ["lumbar"],
-    sub: "implantes",
-    name: "REGATTA®",
-    brand: "SeaSpine",
-    category: "cajas",
-    img: "/assets/catalogo/regatta.png",
-    desc: "Sistema lateral lumbar (XLIF) de fusión por abordaje lateral que permite lograr una descompresión indirecta y restaurar la alineación sagital de manera segura y reproducible.",
-    features: [
-      "Abordaje lateral mínimamente invasivo (XLIF).",
-      "Descompresión indirecta del canal y el foramen.",
-      "Máxima cobertura de los platillos vertebrales.",
-      "Anchos de 18 y 23 mm, longitudes de 40 a 60 mm y alturas de 8 a 14 mm.",
-      "Lordosis de 0°, 10° y 15°.",
-      "Placa lateral opcional de 4.5 mm con 1, 2 o 4 tornillos de ángulo variable (cono de 20°).",
+    docs: [
+      doc("lp-esp-folleto.pdf", "Folleto técnico LP-ESP"),
+      doc("lp-esp-informacion-paciente.pdf", "Información para paciente", "paciente"),
     ],
   },
   {
@@ -196,8 +502,25 @@ export const PRODUCTS = [
       "Disponible en Estándar, Acampanado y XL.",
     ],
   },
-
-  // ---------- Medtronic ----------
+  {
+    slug: "regatta",
+    zones: ["lumbar"],
+    sub: "implantes",
+    name: "REGATTA® Lateral (XLIF / LLIF)",
+    brand: "SeaSpine",
+    category: "cajas",
+    img: "/assets/catalogo/regatta.png",
+    desc: "Caja y sistema SeaSpine para fusión lumbar por abordaje lateral (XLIF / LLIF), en PEEK con recubrimiento NanoMetalene, que permite lograr una descompresión indirecta y restaurar la alineación sagital de manera segura y reproducible.",
+    features: [
+      "Abordaje lateral mínimamente invasivo (LLIF).",
+      "Descompresión indirecta del canal y el foramen.",
+      "Máxima cobertura de los platillos vertebrales.",
+      "Anchos de 18 y 23 mm, longitudes de 40 a 60 mm y alturas de 8 a 14 mm.",
+      "Lordosis de 0°, 10° y 15°.",
+      "Placa lateral opcional de 4.5 mm con 1, 2 o 4 tornillos de ángulo variable (cono de 20°).",
+    ],
+    docs: [doc("regatta-informacion-paciente.pdf", "Información para paciente", "paciente")],
+  },
   {
     slug: "diam",
     zones: ["lumbar"],
@@ -215,9 +538,26 @@ export const PRODUCTS = [
       "Técnica mínimamente invasiva.",
       "Tamaños de 8, 10, 12 y 14 mm.",
     ],
+    docs: [doc("diam-tecnica-quirurgica.pdf", "Técnica quirúrgica DIAM", "tecnica")],
   },
-
-  // ---------- SeohanCare ----------
+  {
+    slug: "perfect-c",
+    zones: ["cervical"],
+    sub: "implantes",
+    name: "PERFECT-C®",
+    brand: "SeohanCare",
+    category: "cajas",
+    img: "/assets/catalogo/perfect-c.png",
+    gallery: [G("perfect-c-detalle")],
+    desc: "Sistema de fusión cervical stand-alone que integra caja intersomática de PEEK y placa en un solo dispositivo, estabilizando el segmento sin requerir una placa cervical adicional.",
+    features: [
+      "Placa de bajo perfil disponible en dos anchos: 16 y 24 mm.",
+      "Menor invasión y manipulación de tejidos.",
+      "Fijación inmediata con tornillos de ángulo variable (hasta 40°).",
+      "Reduce complicaciones postoperatorias.",
+    ],
+    docs: [doc("perfect-c-folleto.pdf", "Folleto PERFECT-C")],
+  },
   {
     slug: "megafix",
     zones: ["toracica", "lumbar"],
@@ -226,13 +566,31 @@ export const PRODUCTS = [
     brand: "SeohanCare",
     category: "fijacion",
     img: "/assets/catalogo/megafix.png",
-    desc: "Sistema de fijación pedicular completo y adaptable, diseñado para tratar patologías en las zonas lumbar, torácica y sacra de la columna.",
+    gallery: [G("megafix-detalle")],
+    desc: "Sistema de fijación pedicular completo y adaptable en titanio Ti-6Al-4V ELI, diseñado para tratar patologías en las zonas lumbar, torácica y sacra de la columna.",
     features: [
       "Tornillos poliaxiales de 50° (Ø 5.5–7.5 mm), barras y conectores.",
       "Travesaño (crosslink) tipo telescópico.",
       "Alta versatilidad de configuración.",
       "Diseño de bajo perfil.",
       "Fácil manejo en quirófano.",
+    ],
+  },
+  {
+    slug: "banane",
+    zones: ["lumbar"],
+    sub: "implantes",
+    name: "BANANE®",
+    brand: "SeohanCare",
+    category: "cajas",
+    img: "/assets/catalogo/banane.png",
+    desc: "Caja intersomática lumbar de PEEK para abordajes TLIF que favorece una adecuada integración ósea y ofrece una clara visualización radiográfica después de la cirugía.",
+    features: [
+      "Diseño curvo tipo “banana” para acceso TLIF.",
+      "Inserción suave y controlada con menor retracción nerviosa.",
+      "Excelente contacto con los platillos vertebrales.",
+      "Alturas de 7 a 16 mm y anchos de 10 y 11 mm.",
+      "Longitudes de 30, 33, 36 y 39 mm.",
     ],
   },
   {
@@ -253,55 +611,59 @@ export const PRODUCTS = [
     ],
   },
   {
-    slug: "perfect-c",
-    zones: ["cervical"],
-    sub: "implantes",
-    name: "PERFECT-C®",
-    brand: "SeohanCare",
-    category: "cajas",
-    img: "/assets/catalogo/perfect-c.png",
-    desc: "Sistema de fusión cervical stand-alone que integra caja intersomática y placa en un solo dispositivo, estabilizando el segmento sin requerir una placa cervical adicional.",
+    slug: "sonopet",
+    zones: ["general"],
+    sub: "equipos",
+    name: "SONOPET®",
+    brand: "Stryker",
+    category: "equipos",
+    img: "/assets/catalogo/sonopet.png",
+    gallery: [G("sonopet-iq")],
+    desc: "Aspirador ultrasónico quirúrgico para procedimientos que requieren remoción controlada de tejido blando y hueso con alta precisión, preservando estructuras sanas.",
     features: [
-      "Placa de bajo perfil disponible en dos anchos: 16 y 24 mm.",
-      "Menor invasión y manipulación de tejidos.",
-      "Fijación inmediata con tornillos de ángulo variable (hasta 40°).",
-      "Reduce complicaciones postoperatorias.",
+      "Alta precisión en la resección de tejido.",
+      "Amplio catálogo de puntas de trabajo.",
+      "Preservación de estructuras críticas.",
+      "Menor daño térmico.",
+      "Sistema integrado de ultrasonido, succión e irrigación.",
+    ],
+    docs: [
+      doc("sonopet-iq-folleto.pdf", "Folleto Sonopet iQ"),
+      doc("sonopet-iq-catalogo.pdf", "Catálogo de puntas Sonopet iQ", "catalogo"),
     ],
   },
   {
-    slug: "banane",
-    zones: ["lumbar"],
-    sub: "implantes",
-    name: "BANANE®",
-    brand: "SeohanCare",
-    category: "cajas",
-    img: "/assets/catalogo/banane.png",
-    desc: "Caja intersomática lumbar de PEEK para abordajes TLIF que favorece una adecuada integración ósea y ofrece una clara visualización radiográfica después de la cirugía.",
-    features: [
-      "Diseño curvo tipo “banana” para acceso TLIF.",
-      "Inserción suave y controlada con menor retracción nerviosa.",
-      "Excelente contacto con los platillos vertebrales.",
-      "Alturas de 7 a 16 mm y anchos de 10 y 11 mm.",
-      "Longitudes de 30, 33, 36 y 39 mm.",
-    ],
-  },
-
-  // ---------- Biológicos ----------
-  {
-    slug: "orthoblast-ii",
+    slug: "disc-fx",
     zones: ["general"],
     sub: "consumibles",
-    name: "OrthoBlast® II",
-    brand: "Biograft",
-    category: "biologicos",
-    img: "/assets/catalogo/orthoblast-ii.png",
-    desc: "Injerto óseo DBM de origen natural compuesto por matriz ósea desmineralizada y hueso esponjoso; sustituto óseo listo para usar con alta capacidad de integración.",
+    name: "Disc-FX® System",
+    brand: "Elliquence",
+    category: "equipos",
+    img: "/assets/catalogo/disc-fx.webp",
+    desc: "Kit desechable para discectomía mínimamente invasiva que combina desbridamiento manual, ablación por radiofrecuencia con Trigger-Flex y modulación del anillo, por un solo portal de 3.0 mm.",
     features: [
-      "Listo para usar, sin preparación.",
-      "Alta capacidad osteoinductiva.",
-      "Excelente manipulación en quirófano.",
-      "Permanece fijo sin desplazarse y es compatible con otros injertos.",
-      "Putty de 5 y 10 cc; Paste de 1, 2 y 8 cc.",
+      "Un solo portal de trabajo de 3.0 mm.",
+      "Desbridamiento manual y ablación por radiofrecuencia.",
+      "Modulación del anillo fibroso.",
+      "Kit estéril de un solo uso.",
+      "Para niveles cervical, torácico y lumbar.",
+    ],
+    docs: [doc("disc-fx-folleto.pdf", "Folleto Disc-FX y sistemas Elliquence")],
+  },
+  {
+    slug: "endoscopia-elliquence",
+    zones: ["general"],
+    sub: "equipos",
+    name: "Endoscopia de columna BONES",
+    brand: "Elliquence",
+    category: "equipos",
+    img: "/assets/catalogo/endoscopia-elliquence.webp",
+    desc: "Endoscopios rígidos para cirugía endoscópica de columna con canal de trabajo de 2.2 a 4.3 mm, compatibles con la radiofrecuencia bipolar Trigger-Flex para descompresión y hemostasia.",
+    features: [
+      "Canal de trabajo de 2.2 a 4.3 mm.",
+      "Óptica de alta definición.",
+      "Instrumental endoscópico dedicado.",
+      "Compatible con Trigger-Flex y Surgi-Max.",
     ],
   },
   {
@@ -312,83 +674,55 @@ export const PRODUCTS = [
     brand: "Integra",
     category: "biologicos",
     img: "/assets/catalogo/duraseal.png",
-    desc: "Sellador dural espinal a base de polímero diseñado para crear una barrera hermética sobre la duramadre.",
+    desc: "Sellador dural espinal a base de hidrogel de PEG diseñado para crear una barrera hermética sobre la duramadre, como coadyuvante de la reparación dural suturada.",
     features: [
       "Sellado hermético inmediato sin requerir refrigeración.",
       "Previene la fuga de líquido cefalorraquídeo.",
-      "Preparación y aplicación rápida y sencilla.",
-      "Alta biocompatibilidad con presentación craneal y lumbar.",
+      "Polimeriza en segundos; hidrogel azul visible.",
+      "Hinchamiento mínimo, adecuado para columna.",
       "Absorción natural de 4 a 12 semanas.",
     ],
-  },
-
-  // ---------- Equipos quirúrgicos ----------
-  {
-    slug: "surgi-max-ultra",
-    zones: ["general"],
-    sub: "equipos",
-    name: "Surgi-Max® Ultra",
-    brand: "Elliquence",
-    category: "equipos",
-    img: "/assets/catalogo/surgi-max-ultra.png",
-    desc: "Plataforma de radiofrecuencia que emplea ondas de 4.0 MHz a baja temperatura para cortar, coagular y tratar tejidos con gran precisión sin dañar las estructuras sanas.",
-    features: [
-      "Consola única para rizotomía y nucleoplastía.",
-      "Función monopolar y bipolar.",
-      "Hasta un 84% menos daño térmico lateral que el electrobisturí tradicional.",
-      "Pedales de control, cables, placas neutras y maletín de transporte.",
-      "Para tratamiento del dolor y procedimientos neuroquirúrgicos y ortopédicos.",
+    docs: [
+      doc("duraseal-folleto.pdf", "Folleto DuraSeal"),
+      doc("duraseal-xact-folleto.pdf", "Folleto DuraSeal Xact"),
     ],
   },
   {
-    slug: "trigger-flex",
+    slug: "glassbone",
     zones: ["general"],
     sub: "consumibles",
-    name: "Trigger-Flex® Bipolar",
-    brand: "Elliquence",
-    category: "equipos",
-    img: "/assets/catalogo/trigger-flex.png",
-    desc: "Sistema bipolar estéril y de un solo uso diseñado para cirugía endoscópica de columna y procedimientos mínimamente invasivos, con radiofrecuencia de baja temperatura.",
+    name: "GlassBone™",
+    brand: "Noraker",
+    category: "biologicos",
+    img: "/assets/catalogo/glassbone.webp",
+    gallery: [G("glassbone-granulos")],
+    desc: "Sustituto óseo sintético, bioactivo y reabsorbible de vidrio bioactivo 45S5, en gránulos y putty inyectable listo para usar. Clase III con marcado CE.",
     features: [
-      "Precisión quirúrgica articulada.",
-      "Tecnología RF exclusiva para Surgi-Max®.",
-      "Diseñado para acceso y trabajo en espacios reducidos.",
-      "Longitudes de trabajo: DTF-18 (18 cm), DTF-31 (31 cm), DTF-38 (38 cm) y DTF-40 (40 cm).",
-      "Endoscopia de columna, discectomía endoscópica y hemostasia controlada.",
+      "Vidrio bioactivo 45S5: se une químicamente al hueso.",
+      "Putty inyectable listo para usar y gránulos.",
+      "Reabsorbible y osteoconductivo.",
+      "En el mercado desde 2008 (gránulos) y 2017 (putty).",
+    ],
+    docs: [
+      doc("glassbone-folleto.pdf", "Folleto GlassBone"),
+      doc("glassbone-putty-instrucciones.pdf", "Instrucciones de uso (putty)", "ifu"),
+      doc("glassbone-granulos-instrucciones.pdf", "Instrucciones de uso (gránulos)", "ifu"),
     ],
   },
   {
-    slug: "pinzas-bipolares",
+    slug: "bongener",
     zones: ["general"],
-    sub: "equipos",
-    name: "Pinzas Bipolares Reutilizables",
-    brand: "Elliquence",
-    category: "equipos",
-    img: "/assets/catalogo/pinzas-bipolares.png",
-    desc: "Pinzas bipolares con tecnología RF patentada, disponibles en diferentes configuraciones y diámetros para distintas necesidades quirúrgicas.",
+    sub: "consumibles",
+    name: "Bongener™",
+    brand: "CG Bio",
+    category: "biologicos",
+    img: "/assets/catalogo/bongener.webp",
+    desc: "Sustituto de injerto óseo en gel: matriz ósea desmineralizada con BMPs mezclada con un hidrogel termorresponsivo que gana viscosidad a temperatura corporal y resiste el lavado.",
     features: [
-      "Bayoneta 19.1 cm – 1.0 mm y 20.3 cm – 1.0 mm.",
-      "Bayoneta Micro-Punta 19.1 cm – 0.5 mm.",
-      "Punta externa aislada disponible.",
-      "Menor daño térmico que el electrobisturí convencional.",
-      "Compatibles con endoscopía avanzada.",
-    ],
-  },
-  {
-    slug: "sonopet",
-    zones: ["general"],
-    sub: "equipos",
-    name: "SONOPET®",
-    brand: "Stryker",
-    category: "equipos",
-    img: "/assets/catalogo/sonopet.png",
-    desc: "Aspirador ultrasónico quirúrgico para procedimientos que requieren remoción controlada de tejido con alta precisión, preservando estructuras sanas.",
-    features: [
-      "Alta precisión en la resección de tejido.",
-      "Amplio catálogo de puntas de trabajo.",
-      "Preservación de estructuras críticas.",
-      "Menor daño térmico.",
-      "Sistema integrado de ultrasonido, succión e irrigación.",
+      "Inyectable y moldeable.",
+      "Alta viscosidad a temperatura corporal.",
+      "Resistente al lavado en el sitio quirúrgico.",
+      "Presentaciones de 0.25 a 5.0 cc.",
     ],
   },
 ];

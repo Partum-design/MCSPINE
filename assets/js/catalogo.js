@@ -1,19 +1,24 @@
 /* MC Spine · Catálogo: columna de zonas anatómicas, subcategorías, marcas destacadas,
    búsqueda, estado en URL y ficha de producto */
-import { PRODUCTS, SUBCATEGORIES, SUB_LABEL, CATEGORY_LABEL, ZONES, ZONE_LABEL, FEATURED_BRANDS, isFeaturedBrand, brandInfo } from "../data/products.js";
+import { PRODUCTS, SUBCATEGORIES, SUB_LABEL, CATEGORY_LABEL, ZONES, ZONE_LABEL, BRANDS, FEATURED_BRANDS, isFeaturedBrand, brandInfo, DOCS_PATH, DOC_KIND, DOC_META } from "../data/products.js";
 import { productCard, paintAddButtons, reduceMotion } from "./main.js";
 import { quote, waLink } from "./quote.js";
 import { EN } from "../data/i18n-en.js";
+import { drawSpine } from "./spine.js";
 
 const grid = document.querySelector("[data-grid]");
 const chipsBox = document.querySelector("[data-chips]");
 const zoneCol = document.querySelector("[data-zone-col]");
 const brandsBox = document.querySelector("[data-brands]");
+const brandsMore = document.querySelector("[data-brands-more]");
 const sortSel = document.querySelector("[data-sort]");
 const search = document.querySelector("[data-search]");
 const searchWrap = search.closest(".search");
 const status = document.querySelector("[data-status]");
 const modal = document.querySelector("[data-modal]");
+const spineSvg = document.querySelector("[data-zone-spine]");
+// Columna anatómica: cada región filtra el catálogo (usa el mismo data-zone que la lista)
+const spine = spineSvg ? drawSpine(spineSvg, { attr: "data-zone", labels: false }) : null;
 
 const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -41,7 +46,7 @@ function matches(p, { zone = state.zone, sub = state.sub, brand = state.brand, q
   if (brand && p.brand !== brand) return false;
   const terms = norm(q).split(/\s+/).filter(Boolean);
   if (!terms.length) return true;
-  const fields = [p.name, p.desc, ...(p.features || []), CATEGORY_LABEL[p.category], SUB_LABEL[p.sub], ...p.zones.map((z) => ZONE_LABEL[z])];
+  const fields = [p.name, p.desc, ...(p.features || []), ...(p.docs || []).map((d) => d.label), CATEGORY_LABEL[p.category], SUB_LABEL[p.sub], ...p.zones.map((z) => ZONE_LABEL[z])];
   const es = `${fields.join(" ")} ${p.brand || ""}`;
   const en = fields.map((x) => (x && EN[x]) || "").join(" ");
   const hay = norm(`${es} ${en}`);
@@ -64,6 +69,7 @@ function renderZones() {
   zoneCol.innerHTML =
     item("all", "Todas las zonas", "Catálogo completo", "00") +
     ZONES.map((z, i) => item(z.id, z.label, z.levels, String(i + 1).padStart(2, "0"))).join("");
+  spine?.setActive(state.zone);
   // En celular la columna es una fila deslizable: deja la zona activa a la vista
   const on = zoneCol.querySelector('[aria-pressed="true"]');
   if (on && zoneCol.scrollWidth > zoneCol.clientWidth) zoneCol.scrollLeft = on.offsetLeft - zoneCol.offsetLeft - 8;
@@ -75,13 +81,54 @@ function renderChips() {
       ${c.label}<span class="count">${count(c.id)}</span>
     </button>`).join("");
 }
+const plural = (n) => `${n} ${n === 1 ? "producto" : "productos"}`;
+const docLink = (d) => `${DOCS_PATH}${d.file}`;
+function fmtSize(bytes) {
+  return bytes >= 1e6 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+function docMeta(d) {
+  const m = DOC_META[d.file];
+  return ["PDF", m?.[1] ? `${m[1]} ${m[1] === 1 ? "pág." : "págs."}` : "", m ? fmtSize(m[0]) : ""].filter(Boolean).join(" · ");
+}
+// Título sin repetir el tipo: "Folleto MectaLIF System" → tipo "Folleto" + título "MectaLIF System"
+function docTitle(d, p) {
+  const kind = DOC_KIND[d.kind] || "Documento";
+  const t = d.label.replace(new RegExp(`^${kind}\\s*`, "i"), "").replace(/^\((.*)\)$/, "$1").trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : p ? p.name : kind;
+}
+function docCard(d, p) {
+  const href = docLink(d);
+  return `
+    <div class="doc-card">
+      <a class="doc-card__main" href="${href}" target="_blank" rel="noopener">
+        <span class="doc-card__icon" aria-hidden="true"><i class="ph ph-file-pdf"></i></span>
+        <span class="doc-card__txt"><small>${DOC_KIND[d.kind] || "Documento"}</small><strong>${esc(docTitle(d, p))}</strong><span>${docMeta(d)}</span></span>
+      </a>
+      <a class="doc-card__dl" href="${href}" download aria-label="Descargar ${esc(d.label)}" title="Descargar"><i class="ph ph-download-simple"></i></a>
+    </div>`;
+}
 function renderBrands() {
   brandsBox.innerHTML = FEATURED_BRANDS.map((b) => {
     const n = PRODUCTS.filter((p) => p.brand === b.name).length;
+    const docs = (b.docs || []).map((d) => `<a href="${docLink(d)}" target="_blank" rel="noopener"><i class="ph ph-file-pdf" aria-hidden="true"></i>${esc(d.label)}</a>`).join("");
     return `
-    <button class="brand-card" type="button" data-brand="${esc(b.name)}" aria-pressed="${state.brand === b.name}" aria-label="${esc(b.name)}: ver ${n} ${n === 1 ? "producto" : "productos"}">
-      <img src="${b.mark}" alt="" width="${b.mw}" height="${b.mh}">
-      <span class="brand-card__meta"><span data-no-i18n>${esc(b.name)}</span><small>${n} ${n === 1 ? "producto" : "productos"}</small></span>
+    <div class="brand-feature">
+      <button class="brand-card" type="button" data-brand="${esc(b.name)}" aria-pressed="${state.brand === b.name}" aria-label="${esc(b.name)}: ver ${plural(n)}">
+        <img src="${b.mark}" alt="" width="${b.mw}" height="${b.mh}">
+        <span class="brand-card__meta"><span data-no-i18n>${esc(b.name)}</span><small>${b.origin} · ${plural(n)}</small></span>
+        <i class="ph ph-arrow-up-right brand-card__go" aria-hidden="true"></i>
+      </button>
+      ${b.tagline ? `<p class="brand-feature__tag">${b.tagline}</p>` : ""}
+      ${docs ? `<div class="brand-feature__docs">${docs}</div>` : ""}
+    </div>`;
+  }).join("");
+  brandsMore.innerHTML = BRANDS.filter((b) => !b.featured).map((b) => {
+    const n = PRODUCTS.filter((p) => p.brand === b.name).length;
+    if (!n) return "";
+    return `
+    <button class="brand-chip" type="button" data-brand="${esc(b.name)}" aria-pressed="${state.brand === b.name}" aria-label="${esc(b.name)} (${b.origin}): ver ${plural(n)}" title="${esc(b.name)} · ${b.origin}">
+      ${b.mark ? `<img src="${b.mark}" alt="" width="${b.mw}" height="${b.mh}" loading="lazy">` : `<span class="brand-chip__word" data-no-i18n>${esc(b.name)}</span>`}
+      <span class="brand-chip__count">${n}</span>
     </button>`;
   }).join("");
 }
@@ -202,6 +249,9 @@ const m = {
   wa: modal.querySelector("[data-m-wa]"),
   info: modal.querySelector("[data-m-info]"),
   related: modal.querySelector("[data-m-related]"),
+  thumbs: modal.querySelector("[data-m-thumbs]"),
+  docs: modal.querySelector("[data-m-docs]"),
+  docsWrap: modal.querySelector("[data-m-docs-wrap]"),
   counter: modal.querySelector("[data-m-counter]"),
 };
 
@@ -214,6 +264,7 @@ function fillModal(slug, animate) {
   m.img.src = p.img; m.img.alt = p.name;
   if (animate && !reduceMotion) { m.img.classList.remove("is-swapping"); void m.img.offsetWidth; m.img.classList.add("is-swapping"); }
   m.word.textContent = p.name.replace(/[⁺®™]/g, "").split(" ")[0].toUpperCase();
+  m.word.style.setProperty("--len", Math.max(4, m.word.textContent.length));
   const bi = brandInfo(p.brand);
   m.brand.innerHTML = bi ? `<img src="${bi.mark}" alt="${esc(p.brand)}" width="${bi.mw}" height="${bi.mh}">` : "";
   m.brand.hidden = !bi;
@@ -222,6 +273,11 @@ function fillModal(slug, animate) {
   m.desc.textContent = p.desc;
   m.features.innerHTML = (p.features || []).map((f) => `<li><i class="ph ph-caret-right" aria-hidden="true"></i><span>${esc(f)}</span></li>`).join("");
   m.features.hidden = !p.features?.length;
+  const pics = [p.img, ...(p.gallery || [])];
+  m.thumbs.innerHTML = pics.length > 1 ? pics.map((src, i) => `<button type="button" data-thumb="${src}" aria-pressed="${i === 0}" aria-label="Imagen ${i + 1} de ${pics.length}"><img src="${src}" alt="" width="80" height="80" loading="lazy"></button>`).join("") : "";
+  m.thumbs.hidden = pics.length < 2;
+  m.docs.innerHTML = (p.docs || []).map((d) => docCard(d, p)).join("");
+  m.docsWrap.hidden = !p.docs?.length;
   m.add.dataset.add = p.slug;
   m.wa.href = waLink(`Hola MC Spine, me gustaría información sobre ${p.name}.`);
   m.info.href = `/contacto?producto=${p.slug}`;
@@ -261,6 +317,13 @@ grid.addEventListener("click", (e) => {
 });
 modal.addEventListener("click", (e) => {
   if (e.target === modal || e.target.closest("[data-m-close]")) modal.close();
+  const th = e.target.closest("[data-thumb]");
+  if (th) {
+    m.img.src = th.dataset.thumb;
+    if (!reduceMotion) { m.img.classList.remove("is-swapping"); void m.img.offsetWidth; m.img.classList.add("is-swapping"); }
+    m.thumbs.querySelectorAll("[data-thumb]").forEach((b) => b.setAttribute("aria-pressed", b === th));
+    return;
+  }
   const g = e.target.closest("[data-goto]");
   if (g) { fillModal(g.dataset.goto, true); syncURL(g.dataset.goto); modal.querySelector(".p-modal__body").scrollTop = 0; }
   const s = e.target.closest("[data-step]");
