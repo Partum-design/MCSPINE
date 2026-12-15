@@ -239,23 +239,40 @@
       </div>
     </section>
 
-    <section class="section tech" data-tech>
+    <section class="section tech" data-tech aria-labelledby="tech-title">
       <span class="ghost-word ghost-word--ink" data-tech-word aria-hidden="true">PRECISIÓN</span>
       <div class="container">
         <div class="tech__head" data-reveal>
-          <h2 class="h2" data-reveal="clip">Tecnología diseñada con <span class="accent">precisión.</span></h2>
-          <div class="tech__tabs" aria-label="Producto destacado">
-            <button class="chip" type="button" data-tech-tab aria-pressed="true">PX-Titan®</button>
-            <button class="chip" type="button" data-tech-tab aria-pressed="false">MectaLIF® Anterior</button>
-            <button class="chip" type="button" data-tech-tab aria-pressed="false">CP-ESP®</button>
+          <div>
+            <span class="tech__kicker"><i class="ph ph-cursor-click"></i>Explora la pieza</span>
+            <h2 id="tech-title" class="h2" data-reveal="clip">Tecnología diseñada con <span class="accent">precisión.</span></h2>
+            <p class="tech__lead">Toca cada punto para conocer el detalle técnico. Sistemas insignia de Peter Brehm, Medacta y Group FH Ortho.</p>
+          </div>
+          <div class="tech__nav">
+            <span class="tech__count"><b data-tech-num>01</b> / <span data-tech-total>04</span></span>
+            <button class="tech__arrow" type="button" data-tech-step="-1" aria-label="Producto anterior"><i class="ph ph-arrow-left"></i></button>
+            <button class="tech__arrow" type="button" data-tech-step="1" aria-label="Producto siguiente"><i class="ph ph-arrow-right"></i></button>
           </div>
         </div>
-        <div class="tech__stage" data-reveal="fade">
+        <div class="tech__tabs" role="tablist" aria-label="Producto destacado" data-tech-tabs></div>
+        <div class="tech__stage" data-tech-stage>
+          <svg class="tech__lines" data-tech-lines aria-hidden="true"></svg>
           <div class="callouts callouts--left" data-tech-left></div>
-          <div class="tech__figure"><span class="orbit" aria-hidden="true"></span><img data-tech-img src="/assets/catalogo/px-titan.png" alt="PX-Titan® Expertise Integration" width="250" height="250" loading="lazy"></div>
+          <div class="tech__figure" data-tech-figure>
+            <span class="orbit" aria-hidden="true"></span>
+            <span class="tech__ring" aria-hidden="true"></span>
+            <div class="tech__tilt" data-tech-tilt>
+              <img data-tech-img src="/assets/catalogo/px-titan.png" alt="PX-Titan® Expertise Integration" width="500" height="500" loading="lazy">
+              <div class="tech__spots" data-tech-spots></div>
+            </div>
+          </div>
           <div class="callouts callouts--right" data-tech-right></div>
         </div>
-        <div class="tech__foot"><a class="btn btn--ghost" data-tech-link href="/catalogo">Ver ficha de <span data-tech-name>producto</span><i class="ph ph-arrow-up-right"></i></a></div>
+        <div class="tech__specs" data-tech-specs></div>
+        <div class="tech__foot">
+          <a class="btn btn--light" data-tech-link href="/catalogo">Ver ficha de <span data-tech-name>producto</span><i class="ph ph-arrow-up-right"></i></a>
+          <a class="btn btn--ghost" data-tech-atlas href="/catalogo">Ver en el atlas de columna<i class="ph ph-person-simple"></i></a>
+        </div>
       </div>
     </section>
 

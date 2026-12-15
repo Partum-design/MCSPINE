@@ -220,71 +220,186 @@ function initSpineExplorer() {
   select("cervical");
 }
 
-// Anotaciones tomadas de la descripción de cada producto (sin datos inventados)
+// Anotaciones tomadas de la ficha de cada producto (sin datos inventados).
+// x / y: posición del punto sobre la foto, en % del cuadro de la imagen.
 const TECH = [
   {
     slug: "px-titan", word: "PRECISIÓN",
-    left: [["Recubrimiento BONIT®", "Favorece la integración ósea."], ["Aumento con cemento", "Mayor fijación en hueso osteoporótico."]],
-    right: [["Listo para usar", "Esterilizado y empaquetado en individual."]],
+    points: [
+      { t: "Recubrimiento BONIT®", d: "Favorece la integración ósea.", x: 36, y: 42, side: "l" },
+      { t: "Aumento con cemento", d: "Mayor fijación en hueso osteoporótico.", x: 35, y: 72, side: "l" },
+      { t: "Colocación precisa", d: "Más precisa y adaptable, en técnica abierta o mínimamente invasiva.", x: 64, y: 17, side: "r" },
+      { t: "Listo para usar", d: "Esterilizado y empaquetado en individual.", x: 66, y: 60, side: "r" },
+    ],
+    specs: [["Tipo", "Sistema de fijación"], ["Técnica", "Abierta y MIS"], ["Origen", "Alemania"]],
+  },
+  {
+    slug: "mecta-c", word: "INTEGRACIÓN",
+    points: [
+      { t: "Caja + fijación anterior", d: "En un solo implante, sin placa adicional.", x: 34, y: 30, side: "l" },
+      { t: "Perfil reducido", d: "Minimiza la irritación de tejidos.", x: 34, y: 57, side: "l" },
+      { t: "Híbrido TiPEEK", d: "Cuerpo TiPEEK con placa de titanio.", x: 38, y: 44, side: "r" },
+      { t: "4 configuraciones", d: "Flush, Trio, Quattro e Hybrid.", x: 35, y: 72, side: "r" },
+    ],
+    specs: [["Lordosis", "7°"], ["Tipo", "Caja stand-alone"], ["Origen", "Suiza"]],
   },
   {
     slug: "mectalif-anterior", word: "ANCLAJE",
-    left: [["Stand-alone", "Caja y fijación anterior en un solo sistema."], ["Tecnología TiPEEK", "PEEK radiolúcido con recubrimiento de titanio."]],
-    right: [["Lordosis a elegir", "Ángulos de 5°, 10°, 15° y 20°."]],
+    points: [
+      { t: "Tornillos Standard y Rescue", d: "Con guía impresa para orientar cada tornillo.", x: 21, y: 42, side: "l" },
+      { t: "Stand-alone", d: "Caja y fijación anterior en un solo sistema.", x: 40, y: 58, side: "l" },
+      { t: "Tecnología TiPEEK", d: "PEEK radiolúcido con titanio y marcadores de tantalio.", x: 82, y: 40, side: "r" },
+      { t: "Diseño modular", d: "Flush, Long, L5-S1, Lateral e Hybrid.", x: 62, y: 13, side: "r" },
+    ],
+    specs: [["Lordosis", "5° · 10° · 15° · 20°"], ["Abordaje", "Anterior y anterolateral"], ["Origen", "Suiza"]],
   },
   {
     slug: "cp-esp", word: "MOVILIDAD",
-    left: [["Núcleo móvil", "De poliuretano quirúrgico."], ["Hidroxiapatita", "Recubrimiento que mejora la integración con el hueso."]],
-    right: [["Alternativa a la fusión", "Conserva la movilidad natural del cuello."]],
+    points: [
+      { t: "Núcleo móvil", d: "Poliuretano quirúrgico, movilidad multidireccional.", x: 45, y: 56, side: "l" },
+      { t: "Hidroxiapatita", d: "Recubrimiento que mejora la integración con el hueso.", x: 30, y: 72, side: "l" },
+      { t: "Pinchos de anclaje", d: "Fijación a los platillos superior e inferior.", x: 73, y: 27, side: "r" },
+      { t: "Alternativa a ACDF", d: "Conserva la movilidad y la altura intervertebral.", x: 88, y: 55, side: "r" },
+    ],
+    specs: [["Tipo", "Prótesis de disco"], ["Movilidad", "Multidireccional"], ["Colocación", "Poco instrumental"]],
   },
 ];
+
+// Mini columna (motivo del logotipo) con la zona del producto resaltada
+function miniSpine(zones) {
+  const g = [["cervical", 7, 4.5], ["toracica", 12, 5.5], ["lumbar", 5, 7.5]];
+  let y = 3, out = "";
+  g.forEach(([z, n, r]) => {
+    for (let i = 0; i < n; i++) {
+      const rx = r + i * 0.15;
+      out += `<ellipse cx="${(12 + Math.sin(y / 18) * 3).toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(r * 0.5).toFixed(1)}" class="${zones.includes(z) ? "on" : ""}"/>`;
+      y += r * 0.5 * 2 + 1.6;
+    }
+    y += 1.5;
+  });
+  return `<svg viewBox="0 0 24 ${y.toFixed(0)}" class="mini-spine" aria-hidden="true">${out}</svg>`;
+}
 
 function initTech() {
   const root = document.querySelector("[data-tech]");
   if (!root) return;
-  const img = root.querySelector("[data-tech-img]");
-  const word = root.querySelector("[data-tech-word]");
-  const name = root.querySelector("[data-tech-name]");
-  const left = root.querySelector("[data-tech-left]");
-  const right = root.querySelector("[data-tech-right]");
-  const link = root.querySelector("[data-tech-link]");
-  const tabs = root.querySelectorAll("[data-tech-tab]");
-  const co = (arr) => arr.map(([t, d]) => `<div class="callout"><b>${t}</b><p>${d}</p></div>`).join("");
-  let current = -1, timer;
+  const $ = (s) => root.querySelector(s);
+  const img = $("[data-tech-img]"), word = $("[data-tech-word]"), name = $("[data-tech-name]");
+  const left = $("[data-tech-left]"), right = $("[data-tech-right]"), link = $("[data-tech-link]"), atlas = $("[data-tech-atlas]");
+  const spots = $("[data-tech-spots]"), specs = $("[data-tech-specs]"), lines = $("[data-tech-lines]");
+  const stage = $("[data-tech-stage]"), tilt = $("[data-tech-tilt]"), figure = $("[data-tech-figure]");
+  const tabsBox = $("[data-tech-tabs]");
+  const AUTO_MS = 7000;
+  const prod = (t) => PRODUCTS.find((x) => x.slug === t.slug);
+  tabsBox.innerHTML = TECH.map((t, i) => {
+    const p = prod(t);
+    return `<button class="tech-tab" role="tab" type="button" data-tech-tab="${i}" aria-selected="false"><span class="tech-tab__n">${String(i + 1).padStart(2, "0")}</span><span class="tech-tab__txt"><strong>${p.name.replace(/ (Expertise Integration|Stand Alone)$/, "")}</strong><small data-no-i18n>${p.brand}</small></span><span class="tech-tab__bar"><i></i></span></button>`;
+  }).join("");
+  $("[data-tech-total]").textContent = String(TECH.length).padStart(2, "0");
+  const tabs = [...tabsBox.querySelectorAll("[data-tech-tab]")];
+  const co = (t, side) => t.points.map((pt, k) => ({ pt, k })).filter(({ pt }) => pt.side === side)
+    .map(({ pt, k }) => `<button type="button" class="callout" data-pt="${k}"><b><span class="callout__n">${k + 1}</span>${pt.t}</b><p>${pt.d}</p></button>`).join("");
+  let current = -1, timer, auto = !reduceMotion, paused = false;
+
+  const drawLines = () => {
+    if (current < 0 || window.matchMedia("(max-width: 900px)").matches) { lines.innerHTML = ""; return; }
+    const r = stage.getBoundingClientRect();
+    lines.setAttribute("viewBox", `0 0 ${r.width} ${r.height}`);
+    lines.innerHTML = [...stage.querySelectorAll(".callout")].map((c) => {
+      const s = spots.querySelector(`[data-pt="${c.dataset.pt}"]`);
+      if (!s) return "";
+      const a = c.querySelector(".callout__n").getBoundingClientRect(), b = s.getBoundingClientRect();
+      const ax = (c.closest(".callouts--left") ? a.right + 6 : a.left - 6) - r.left, ay = a.top + a.height / 2 - r.top;
+      const bx = b.left + b.width / 2 - r.left, by = b.top + b.height / 2 - r.top;
+      const mx = ax + (bx - ax) * 0.5;
+      return `<path class="${c.classList.contains("is-active") ? "is-on" : ""}" d="M${ax.toFixed(1)} ${ay.toFixed(1)} C${mx.toFixed(1)} ${ay.toFixed(1)} ${mx.toFixed(1)} ${by.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}"/>`;
+    }).join("");
+  };
+  const activate = (k) => {
+    stage.querySelectorAll("[data-pt]").forEach((el) => el.classList.toggle("is-active", k !== null && el.dataset.pt === String(k)));
+    stage.classList.toggle("has-active", k !== null);
+    drawLines();
+  };
+  const restartBar = () => {
+    tabs.forEach((b) => b.classList.remove("is-running"));
+    if (auto && !paused) { void tabs[current].offsetWidth; tabs[current].classList.add("is-running"); }
+  };
+  const schedule = () => { clearTimeout(timer); if (auto && !paused && visible) timer = setTimeout(() => show((current + 1) % TECH.length), AUTO_MS); restartBar(); };
 
   const show = (i, user) => {
+    i = (i + TECH.length) % TECH.length;
+    if (user) { auto = false; clearTimeout(timer); tabs.forEach((b) => b.classList.remove("is-running")); }
     if (i === current) return;
+    const first = current === -1;
     current = i;
-    const t = TECH[i];
-    const p = PRODUCTS.find((x) => x.slug === t.slug);
-    tabs.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
-    const swapping = [img, ...left.children, ...right.children];
+    const t = TECH[i], p = prod(t);
+    tabs.forEach((b, j) => { b.setAttribute("aria-selected", String(j === i)); b.tabIndex = j === i ? 0 : -1; });
+    $("[data-tech-num]").textContent = String(i + 1).padStart(2, "0");
+    const swapping = [img, spots, ...left.children, ...right.children, specs];
     swapping.forEach((el) => el.classList.add("is-swapping"));
+    lines.classList.add("is-swapping");
     setTimeout(() => {
       img.src = p.img; img.alt = p.name;
       word.textContent = t.word;
       name.textContent = p.name;
       link.href = `/catalogo?p=${p.slug}`;
-      left.innerHTML = co(t.left); right.innerHTML = co(t.right);
+      atlas.href = `/catalogo?zona=${p.zones[0]}&p=${p.slug}`;
+      left.innerHTML = co(t, "l"); right.innerHTML = co(t, "r");
+      spots.innerHTML = t.points.map((pt, k) => `<button type="button" class="spot" data-pt="${k}" style="left:${pt.x}%;top:${pt.y}%;--k:${k}" aria-label="${pt.t}"><span>${k + 1}</span></button>`).join("");
+      const bi = brandInfo(p.brand);
+      specs.innerHTML = `
+        <div class="spec spec--zone">${miniSpine(p.zones)}<span><small>Zona</small><b>${p.zones.map((z) => ZONE_LABEL[z]).join(" · ")}</b></span></div>
+        ${t.specs.map(([k, v]) => `<div class="spec"><span><small>${k}</small><b>${v}</b></span></div>`).join("")}
+        <div class="spec spec--brand">${bi ? `<img src="${bi.mark}" alt="${p.brand}" width="${bi.mw}" height="${bi.mh}">` : `<span><small>Marca</small><b data-no-i18n>${p.brand}</b></span>`}</div>`;
       [...left.children, ...right.children].forEach((el) => el.classList.add("is-swapping"));
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        img.classList.remove("is-swapping");
+        [img, spots, specs, lines].forEach((el) => el.classList.remove("is-swapping"));
         [...left.children, ...right.children].forEach((el, k) => { el.style.transitionDelay = `${k * 70}ms`; el.classList.remove("is-swapping"); });
+        activate(null);
+        setTimeout(drawLines, 450);
       }));
-    }, current === -1 || reduceMotion ? 0 : 380);
-    if (user) clearInterval(timer);
+    }, first || reduceMotion ? 0 : 380);
+    schedule();
   };
-  tabs.forEach((b, i) => b.addEventListener("click", () => show(i, true)));
-  show(0);
-  // Rota solo mientras está visible y el usuario no ha elegido
+
+  tabsBox.addEventListener("click", (e) => { const b = e.target.closest("[data-tech-tab]"); if (b) show(+b.dataset.techTab, true); });
+  tabsBox.addEventListener("keydown", (e) => {
+    if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+    e.preventDefault();
+    show(current + (e.key === "ArrowRight" ? 1 : -1), true);
+    tabs[current].focus();
+  });
+  root.querySelectorAll("[data-tech-step]").forEach((b) => b.addEventListener("click", () => show(current + +b.dataset.techStep, true)));
+  stage.addEventListener("pointerover", (e) => { const el = e.target.closest("[data-pt]"); if (el) activate(+el.dataset.pt); });
+  stage.addEventListener("focusin", (e) => { const el = e.target.closest("[data-pt]"); if (el) activate(+el.dataset.pt); });
+  stage.addEventListener("click", (e) => { const el = e.target.closest("[data-pt]"); if (el) { auto = false; clearTimeout(timer); tabs.forEach((b) => b.classList.remove("is-running")); activate(+el.dataset.pt); } });
+  stage.addEventListener("pointerleave", () => activate(null));
+  // Pausa mientras se explora la pieza
+  stage.addEventListener("pointerenter", () => { paused = true; schedule(); });
+  stage.addEventListener("pointerleave", () => { paused = false; schedule(); });
+
+  // Inclinación 3D de la pieza siguiendo el puntero
   if (!reduceMotion) {
-    let auto = true;
-    tabs.forEach((b) => b.addEventListener("click", () => { auto = false; }));
-    new IntersectionObserver(([e]) => {
-      clearInterval(timer);
-      if (e.isIntersecting && auto) timer = setInterval(() => show((current + 1) % TECH.length), 6000);
-    }, { threshold: 0.4 }).observe(root);
+    let raf = 0;
+    figure.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = figure.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => { tilt.style.transform = `rotateY(${(px * 14).toFixed(2)}deg) rotateX(${(-py * 14).toFixed(2)}deg)`; drawLines(); });
+    });
+    figure.addEventListener("pointerleave", () => { tilt.style.transform = ""; setTimeout(drawLines, 650); });
   }
+  // Deslizar en celular
+  let sx = null;
+  figure.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  figure.addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1), true); sx = null; });
+
+  let visible = false;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); if (visible) drawLines(); }, { threshold: 0.35 }).observe(root);
+  window.addEventListener("resize", drawLines);
+  img.addEventListener("load", drawLines);
+  show(0);
 }
 
 function initRail() {

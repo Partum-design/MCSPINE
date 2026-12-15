@@ -283,6 +283,24 @@ media.addEventListener("touchend", (e) => {
   sx = null;
 });
 
+/* ---------- Puente con el atlas de columna ---------- */
+window.addEventListener("mc:catalog-open", (e) => openModal(e.detail));
+window.addEventListener("mc:catalog-filter", (e) => {
+  const { zone, q, scroll } = e.detail || {};
+  if (zone) state.zone = zone;
+  if (typeof q === "string") { state.q = q; search.value = q; }
+  render();
+  if (scroll) {
+    const top = document.querySelector("#listado").getBoundingClientRect().top + window.scrollY - 100;
+    window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+});
+modal.querySelector("[data-m-spine]")?.addEventListener("click", () => {
+  const slug = modal.dataset.slug;
+  modal.close();
+  window.dispatchEvent(new CustomEvent("mc:atlas-show", { detail: slug }));
+});
+
 render();
 if (params.get("p")) openModal(params.get("p"));
 quote.subscribe(() => paintAddButtons(modal));

@@ -6,7 +6,7 @@
   <title>Catálogo de productos | MC Spine</title>
   <meta name="description" content="Catálogo MC Spine por zona anatómica: implantes, consumibles y equipos para cirugía de columna de Peter Brehm, Medacta y otras marcas líderes. Solicita tu cotización.">
   <link rel="canonical" href="https://mcspine.vercel.app/catalogo">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#06132a">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="MC Spine">
@@ -66,15 +66,58 @@
 
   <main id="main">
 
-    <section class="page-hero">
-      <span class="ghost-word" aria-hidden="true">CATÁLOGO</span>
-      <a class="page-iso" href="/nosotros#calidad" aria-label="Certificados ISO 9001:2015"><img src="/assets/img/iso-9001.png" alt="" width="84" height="84"><span>Certificados<br><b>ISO 9001:2015</b></span></a>
-      <div class="container page-hero__inner">
-        <nav class="breadcrumb" aria-label="Ruta"><a href="/">Inicio</a><span>/</span><span>Catálogo</span></nav>
-        <h1 class="h1" data-reveal>Catálogo de productos</h1>
-        <p class="lead" data-reveal style="--d:100ms">Implantes, consumibles y equipos para cirugía de columna, organizados por zona anatómica. Marca los que te interesan y solicita tu cotización en un solo mensaje.</p>
+    <section class="atlas" data-atlas aria-labelledby="atlas-title">
+      <div class="atlas__bg" aria-hidden="true"></div>
+      <div class="container atlas__head">
+        <div class="atlas__intro">
+          <nav class="breadcrumb" aria-label="Ruta"><a href="/">Inicio</a><span>/</span><span>Catálogo</span></nav>
+          <h1 id="atlas-title" class="h1">Catálogo sobre la <span class="accent">columna.</span></h1>
+          <p class="lead">Navega por región anatómica, del atlas al sacro. Acércate a cada nivel, compara sistemas y arma tu cotización.</p>
+        </div>
+        <div class="at-search" role="search">
+          <label class="at-search__field">
+            <span class="sr-only">Buscar en el catálogo</span>
+            <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" data-at-q placeholder="Busca producto, marca, abordaje o nivel (ej. TLIF, L4)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="at-results" aria-autocomplete="list">
+            <button type="button" class="at-search__clear" data-at-clear aria-label="Borrar búsqueda"><i class="ph ph-x"></i></button>
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <ul class="at-results" id="at-results" data-at-results role="listbox" aria-label="Resultados" hidden></ul>
+          <div class="at-sugs" data-at-sugs aria-label="Búsquedas frecuentes"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="at-stage" data-at-stage>
+          <span class="at-word" data-at-word aria-hidden="true">COLUMNA</span>
+          <div class="at-canvas" data-at-canvas>
+            <svg class="at-svg" data-at-svg role="img" aria-label="Columna vertebral en vista lateral, de C1 al sacro" preserveAspectRatio="xMidYMid meet"></svg>
+            <svg class="at-lines" data-at-lines aria-hidden="true"></svg>
+            <div class="at-pins" data-at-pins></div>
+            <div class="at-tip" data-at-tip hidden></div>
+            <div class="at-legend" aria-hidden="true" data-no-i18n><span><i></i>Anterior</span><span>Posterior<i></i></span></div>
+            <button type="button" class="at-reset" data-at-reset aria-label="Vista general"><i class="ph ph-arrows-out-simple"></i></button>
+          </div>
+          <aside class="at-panel" data-at-panel aria-live="polite"></aside>
+          <div class="at-bar">
+            <div class="at-bar__ctrl">
+              <button type="button" class="at-ctl" data-at-prev aria-label="Anterior"><i class="ph ph-caret-left"></i></button>
+              <button type="button" class="at-ctl at-ctl--play" data-at-play aria-pressed="false" aria-label="Reproducir recorrido"><i class="ph ph-play"></i></button>
+              <button type="button" class="at-ctl" data-at-next aria-label="Siguiente"><i class="ph ph-caret-right"></i></button>
+            </div>
+            <div class="at-bar__info"><span class="at-counter" data-at-counter></span><span class="at-label" data-at-label></span></div>
+            <div class="at-track" data-at-track></div>
+            <button type="button" class="at-ctl" data-at-full aria-label="Pantalla completa"><i class="ph ph-corners-out"></i></button>
+          </div>
+        </div>
       </div>
     </section>
+
+    <div class="container list-head">
+      <span class="label">Listado completo</span>
+      <h2 class="h2">Todos los productos</h2>
+      <p class="muted">Filtra por zona, subcategoría o marca. También puedes buscar por abordaje, material o nivel.</p>
+    </div>
 
     <section class="container catalog-brands" aria-labelledby="brands-title">
       <div class="catalog-brands__head">
@@ -84,7 +127,7 @@
       <div class="catalog-brands__list" data-brands role="group" aria-label="Filtrar por marca"></div>
     </section>
 
-    <section class="container catalog" style="padding-bottom:2rem">
+    <section class="container catalog" id="listado" style="padding-bottom:2rem">
       <aside class="zone-col" aria-labelledby="zone-col-title">
         <h2 id="zone-col-title" class="zone-col__title"><i class="ph ph-person-simple" aria-hidden="true"></i>Zona anatómica</h2>
         <div class="zone-col__list" data-zone-col role="group" aria-label="Zona anatómica"></div>
@@ -148,6 +191,7 @@
               <a class="btn btn--ghost btn--sm" data-m-wa href="#" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i>WhatsApp</a>
               <a class="btn btn--ghost btn--sm" data-m-info href="/contacto"><i class="ph ph-envelope-simple"></i>Más información</a>
             </div>
+            <button class="btn btn--ghost btn--sm btn--block" type="button" data-m-spine><i class="ph ph-person-simple"></i>Ver en la columna</button>
           </div>
           <p class="p-modal__note"><i class="ph ph-info"></i><span>Producto de uso exclusivo para profesionales de la salud. Consulta disponibilidad, medidas e instrumental con nuestro equipo.</span></p>
           <div class="related"><h3>Productos relacionados</h3><div class="related__list" data-m-related></div></div>
@@ -198,5 +242,6 @@
 
   <script type="module" src="/assets/js/main.js"></script>
   <script type="module" src="/assets/js/catalogo.js"></script>
+  <script type="module" src="/assets/js/atlas.js"></script>
 </body>
 </html>
